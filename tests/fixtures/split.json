@@ -1,0 +1,209 @@
+{
+  "source": "Piet browser interpreter, local execution only. Decimal strings preserve integer precision.",
+  "fixtures": [
+    {
+      "file": "dist/art/piet.png",
+      "fileSha256": "f3ac5bbe48ffcdfa42897d1d3f4c2b561d60f0d3354c6aa51a204a76219eeea7",
+      "ops": [
+        "Read number",
+        "Duplicate",
+        "Push 5",
+        "Divide",
+        "Duplicate",
+        "Write number",
+        "Push 10",
+        "Write character",
+        "Subtract",
+        "Write number"
+      ],
+      "cases": [
+        {
+          "input": "0",
+          "community": "0",
+          "creator": "0",
+          "stdout": "0\n0"
+        },
+        {
+          "input": "1",
+          "community": "0",
+          "creator": "1",
+          "stdout": "0\n1"
+        },
+        {
+          "input": "3",
+          "community": "0",
+          "creator": "3",
+          "stdout": "0\n3"
+        },
+        {
+          "input": "4",
+          "community": "0",
+          "creator": "4",
+          "stdout": "0\n4"
+        },
+        {
+          "input": "5",
+          "community": "1",
+          "creator": "4",
+          "stdout": "1\n4"
+        },
+        {
+          "input": "19",
+          "community": "3",
+          "creator": "16",
+          "stdout": "3\n16"
+        },
+        {
+          "input": "20",
+          "community": "4",
+          "creator": "16",
+          "stdout": "4\n16"
+        },
+        {
+          "input": "99",
+          "community": "19",
+          "creator": "80",
+          "stdout": "19\n80"
+        },
+        {
+          "input": "100",
+          "community": "20",
+          "creator": "80",
+          "stdout": "20\n80"
+        },
+        {
+          "input": "101",
+          "community": "20",
+          "creator": "81",
+          "stdout": "20\n81"
+        },
+        {
+          "input": "102",
+          "community": "20",
+          "creator": "82",
+          "stdout": "20\n82"
+        },
+        {
+          "input": "999999",
+          "community": "199999",
+          "creator": "800000",
+          "stdout": "199999\n800000"
+        },
+        {
+          "input": "9007199254740993",
+          "community": "1801439850948198",
+          "creator": "7205759403792795",
+          "stdout": "1801439850948198\n7205759403792795"
+        },
+        {
+          "input": "18446744073709551615",
+          "community": "3689348814741910323",
+          "creator": "14757395258967641292",
+          "stdout": "3689348814741910323\n14757395258967641292"
+        }
+      ]
+    },
+    {
+      "file": "tests/fixtures/piet-edited.png",
+      "fileSha256": "d2298f9b270ee302616370a309e72b85f3101e8d1c018b6f32eca1c527494025",
+      "ops": [
+        "Read number",
+        "Duplicate",
+        "Push 4",
+        "Divide",
+        "Duplicate",
+        "Write number",
+        "Push 10",
+        "Write character",
+        "Subtract",
+        "Write number"
+      ],
+      "cases": [
+        {
+          "input": "0",
+          "community": "0",
+          "creator": "0",
+          "stdout": "0\n0"
+        },
+        {
+          "input": "1",
+          "community": "0",
+          "creator": "1",
+          "stdout": "0\n1"
+        },
+        {
+          "input": "3",
+          "community": "0",
+          "creator": "3",
+          "stdout": "0\n3"
+        },
+        {
+          "input": "4",
+          "community": "1",
+          "creator": "3",
+          "stdout": "1\n3"
+        },
+        {
+          "input": "5",
+          "community": "1",
+          "creator": "4",
+          "stdout": "1\n4"
+        },
+        {
+          "input": "19",
+          "community": "4",
+          "creator": "15",
+          "stdout": "4\n15"
+        },
+        {
+          "input": "20",
+          "community": "5",
+          "creator": "15",
+          "stdout": "5\n15"
+        },
+        {
+          "input": "99",
+          "community": "24",
+          "creator": "75",
+          "stdout": "24\n75"
+        },
+        {
+          "input": "100",
+          "community": "25",
+          "creator": "75",
+          "stdout": "25\n75"
+        },
+        {
+          "input": "101",
+          "community": "25",
+          "creator": "76",
+          "stdout": "25\n76"
+        },
+        {
+          "input": "102",
+          "community": "25",
+          "creator": "77",
+          "stdout": "25\n77"
+        },
+        {
+          "input": "999999",
+          "community": "249999",
+          "creator": "750000",
+          "stdout": "249999\n750000"
+        },
+        {
+          "input": "9007199254740993",
+          "community": "2251799813685248",
+          "creator": "6755399441055745",
+          "stdout": "2251799813685248\n6755399441055745"
+        },
+        {
+          "input": "18446744073709551615",
+          "community": "4611686018427387903",
+          "creator": "13835058055282163712",
+          "stdout": "4611686018427387903\n13835058055282163712"
+        }
+      ]
+    }
+  ]
+}

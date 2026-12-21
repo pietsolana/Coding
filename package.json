@@ -1,0 +1,23 @@
+{
+  "name": "piet-studio",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "pngjs": "file:vendor/pngjs-7.0.0.tgz"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node tools/serve.mjs",
+    "baseline": "node tools/compare-base.mjs",
+    "backend:test": "node --test \"backend/tests/*.test.mjs\"",
+    "backend:compile": "node backend/cli.mjs compile",
+    "backend:verify": "node backend/verify/local.mjs",
+    "backend:settlement": "node backend/verify/settlement.mjs",
+    "backend:serve": "node backend/service/server.mjs",
+    "browser:check": "node tools/browser-check.mjs",
+    "backend:validator": "bash backend/verify/local-validator.sh",
+    "backend:wallet-flow": "node backend/verify/wallet-flow.mjs",
+    "rewards:pay": "node backend/rewards/payout.mjs",
+    "backend:rewards-flow": "node backend/verify/rewards-flow.mjs"
+  }
+}

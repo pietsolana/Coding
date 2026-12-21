@@ -1,0 +1,22 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.key
+*keypair*.json
+wallet*.json
+id.json
+target/
+.anchor/
+test-ledger/
+.solana/
+.DS_Store
+Thumbs.db
+*.log
+
+# Daily Paint Pay data (submissions, payouts, pictures)
+backend/rewards/data/
+
+# Build output and local tooling
+promo/out/
+evidence/browser-check.log
