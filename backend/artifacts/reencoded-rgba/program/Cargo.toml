@@ -1,0 +1,24 @@
+[package]
+name = "piet-program"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Calculation-only Solana program generated from a Piet picture"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+# No dependencies, by design: the executable contains only this template and
+# the compiler-generated calculation.
+[dependencies]
+
+[profile.release]
+opt-level = 3
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = false
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

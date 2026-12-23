@@ -1,0 +1,23 @@
+Trace (executed path through the pixels)
+  1  Read number       leaves cyan block of 40 at (4, 0), enters (5, 0)
+  2  Duplicate         leaves light yellow block of 12 at (7, 0), enters (8, 0)
+  3  Push 3            leaves light magenta block of 3 at (9, 0), enters (10, 0)
+  4  Divide            leaves magenta block of 18 at (13, 2), enters (14, 2)
+  5  Duplicate         leaves yellow block of 13 at (15, 4), enters (15, 5)
+  6  Write number      leaves magenta block of 10 at (15, 6), enters (15, 7)
+  7  Push 10           leaves dark blue block of 10 at (15, 8), enters (15, 9)
+  8  Write character   leaves light blue block of 15 at (10, 11), enters (9, 11)
+  9  Subtract          leaves dark cyan block of 4 at (8, 11), enters (7, 11)
+ 10  Write number      leaves light blue block of 6 at (5, 11), enters (4, 11)
+     End (blocked)
+
+Calculation (checked i128, floor division)
+  v0 = amount
+  v1 = 3
+  v2 = v0 floor/ v1 (13, 2)
+  v3 = v0 - v2 (8, 11)
+
+Output (return data is u64 little-endian, in this order)
+  return[0] = v2   (Write number (15, 6))
+  "\n" in text output only   (Write character (10, 11))
+  return[1] = v3   (Write number (5, 11))
