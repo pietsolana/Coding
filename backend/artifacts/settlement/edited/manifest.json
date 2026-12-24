@@ -1,0 +1,349 @@
+{
+  "compiler": {
+    "name": "piet-solana-compiler",
+    "version": "0.1.0",
+    "ir": "piet-ir-1",
+    "pixels": "PIETPX1"
+  },
+  "limits": {
+    "png": {
+      "maxFileBytes": 1048576,
+      "maxWidth": 256,
+      "maxHeight": 256,
+      "maxChunks": 4096
+    },
+    "trace": {
+      "maxSteps": 1024,
+      "maxWhiteTravel": 100000
+    },
+    "lower": {
+      "maxStack": 64,
+      "maxOutputs": 32,
+      "maxReads": 1
+    }
+  },
+  "source": {
+    "pngSha256": "d2298f9b270ee302616370a309e72b85f3101e8d1c018b6f32eca1c527494025",
+    "width": 16,
+    "height": 16,
+    "canonicalPixelsSha256": "1a61a0f1c10a4eafd366388aba7bcb77aae968e7e191899b708f9cb861589a0f"
+  },
+  "interface": {
+    "calculate": "data [0, u64 LE amount], no accounts; return data: outputs as u64 LE",
+    "distribute": "data [1]; accounts: vault (writable, owned by the program, no data), then 2 recipient(s) (writable) in output order; return data: amount then outputs as u64 LE",
+    "amount": "vault lamports above its rent-exempt minimum",
+    "conservation": "outputs must add up to exactly the amount, or the transaction fails"
+  },
+  "trace": {
+    "ending": "blocked",
+    "actions": [
+      "Read number",
+      "Duplicate",
+      "Push 4",
+      "Divide",
+      "Duplicate",
+      "Write number",
+      "Push 10",
+      "Write character",
+      "Subtract",
+      "Write number"
+    ],
+    "steps": [
+      {
+        "kind": "op",
+        "op": 14,
+        "name": "Read number",
+        "block": {
+          "colour": 10,
+          "colourName": "cyan",
+          "size": 40
+        },
+        "exit": {
+          "x": 4,
+          "y": 0
+        },
+        "entry": {
+          "x": 5,
+          "y": 0
+        },
+        "dp": 0,
+        "cc": 0
+      },
+      {
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "block": {
+          "colour": 3,
+          "colourName": "light yellow",
+          "size": 12
+        },
+        "exit": {
+          "x": 7,
+          "y": 0
+        },
+        "entry": {
+          "x": 8,
+          "y": 0
+        },
+        "dp": 0,
+        "cc": 0
+      },
+      {
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "block": {
+          "colour": 15,
+          "colourName": "light magenta",
+          "size": 4
+        },
+        "exit": {
+          "x": 9,
+          "y": 0
+        },
+        "entry": {
+          "x": 10,
+          "y": 0
+        },
+        "dp": 0,
+        "cc": 0
+      },
+      {
+        "kind": "op",
+        "op": 6,
+        "name": "Divide",
+        "block": {
+          "colour": 16,
+          "colourName": "magenta",
+          "size": 17
+        },
+        "exit": {
+          "x": 13,
+          "y": 2
+        },
+        "entry": {
+          "x": 14,
+          "y": 2
+        },
+        "dp": 0,
+        "cc": 1
+      },
+      {
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "block": {
+          "colour": 4,
+          "colourName": "yellow",
+          "size": 13
+        },
+        "exit": {
+          "x": 15,
+          "y": 4
+        },
+        "entry": {
+          "x": 15,
+          "y": 5
+        },
+        "dp": 1,
+        "cc": 0
+      },
+      {
+        "kind": "op",
+        "op": 16,
+        "name": "Write number",
+        "block": {
+          "colour": 16,
+          "colourName": "magenta",
+          "size": 10
+        },
+        "exit": {
+          "x": 15,
+          "y": 6
+        },
+        "entry": {
+          "x": 15,
+          "y": 7
+        },
+        "dp": 1,
+        "cc": 0
+      },
+      {
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "block": {
+          "colour": 14,
+          "colourName": "dark blue",
+          "size": 10
+        },
+        "exit": {
+          "x": 15,
+          "y": 8
+        },
+        "entry": {
+          "x": 15,
+          "y": 9
+        },
+        "dp": 1,
+        "cc": 0
+      },
+      {
+        "kind": "op",
+        "op": 17,
+        "name": "Write character",
+        "block": {
+          "colour": 12,
+          "colourName": "light blue",
+          "size": 15
+        },
+        "exit": {
+          "x": 10,
+          "y": 11
+        },
+        "entry": {
+          "x": 9,
+          "y": 11
+        },
+        "dp": 2,
+        "cc": 0
+      },
+      {
+        "kind": "op",
+        "op": 4,
+        "name": "Subtract",
+        "block": {
+          "colour": 11,
+          "colourName": "dark cyan",
+          "size": 4
+        },
+        "exit": {
+          "x": 8,
+          "y": 11
+        },
+        "entry": {
+          "x": 7,
+          "y": 11
+        },
+        "dp": 2,
+        "cc": 0
+      },
+      {
+        "kind": "op",
+        "op": 16,
+        "name": "Write number",
+        "block": {
+          "colour": 12,
+          "colourName": "light blue",
+          "size": 6
+        },
+        "exit": {
+          "x": 5,
+          "y": 11
+        },
+        "entry": {
+          "x": 4,
+          "y": 11
+        },
+        "dp": 2,
+        "cc": 0
+      }
+    ]
+  },
+  "ir": {
+    "values": [
+      {
+        "kind": "input",
+        "at": {
+          "x": 4,
+          "y": 0
+        },
+        "id": 0
+      },
+      {
+        "kind": "const",
+        "value": "4",
+        "id": 1
+      },
+      {
+        "kind": "op",
+        "op": "div",
+        "args": [
+          0,
+          1
+        ],
+        "at": {
+          "x": 13,
+          "y": 2
+        },
+        "id": 2
+      },
+      {
+        "kind": "op",
+        "op": "sub",
+        "args": [
+          0,
+          2
+        ],
+        "at": {
+          "x": 8,
+          "y": 11
+        },
+        "id": 3
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "number",
+        "value": 2,
+        "at": {
+          "x": 15,
+          "y": 6
+        }
+      },
+      {
+        "kind": "char",
+        "code": 10,
+        "at": {
+          "x": 10,
+          "y": 11
+        }
+      },
+      {
+        "kind": "number",
+        "value": 3,
+        "at": {
+          "x": 5,
+          "y": 11
+        }
+      }
+    ]
+  },
+  "textTemplate": [
+    {
+      "number": 0
+    },
+    {
+      "char": 10
+    },
+    {
+      "number": 1
+    }
+  ],
+  "generatedRsSha256": "159cf25a1f7b597cfcd41ce1ab3205898472de67b92446d2e6e2dc779beaf1aa",
+  "crateSha256": "98f055ecc985b4d43b874aa5e6099d9bfc725400ed61c364ada5bf1c5294e645",
+  "kind": "settlement",
+  "recipients": [
+    {
+      "output": 0,
+      "address": "CW9jQp1sntaEeqF5VTNVqeoErLkumCRnuR4f7AVXiSdF"
+    },
+    {
+      "output": 1,
+      "address": "3gbVmFBMJ7Z5kpEZetERWnf3bJcPMvZFWvinN3baNgM7"
+    }
+  ],
+  "recipientsRsSha256": "bf57bb14b9df126188959354c4344be361225ec711e5f81ddc13db2df37eb0b3",
+  "note": "Recipients are throwaway keys from a local test run."
+}

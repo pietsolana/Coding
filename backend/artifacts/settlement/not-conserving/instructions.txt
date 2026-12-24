@@ -1,0 +1,13 @@
+Trace (executed path through the pixels)
+  1  Read number       leaves light red block of 1 at (0, 0), enters (1, 0)
+  2  Duplicate         leaves dark blue block of 1 at (1, 0), enters (2, 0)
+  3  Write number      leaves dark green block of 1 at (2, 0), enters (3, 0)
+  4  Write number      leaves light yellow block of 1 at (3, 0), enters (4, 0)
+     End (blocked)
+
+Calculation (checked i128, floor division)
+  v0 = amount
+
+Output (return data is u64 little-endian, in this order)
+  return[0] = v0   (Write number (2, 0))
+  return[1] = v0   (Write number (3, 0))

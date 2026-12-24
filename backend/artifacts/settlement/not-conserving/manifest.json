@@ -1,0 +1,181 @@
+{
+  "compiler": {
+    "name": "piet-solana-compiler",
+    "version": "0.1.0",
+    "ir": "piet-ir-1",
+    "pixels": "PIETPX1"
+  },
+  "limits": {
+    "png": {
+      "maxFileBytes": 1048576,
+      "maxWidth": 256,
+      "maxHeight": 256,
+      "maxChunks": 4096
+    },
+    "trace": {
+      "maxSteps": 1024,
+      "maxWhiteTravel": 100000
+    },
+    "lower": {
+      "maxStack": 64,
+      "maxOutputs": 32,
+      "maxReads": 1
+    }
+  },
+  "source": {
+    "pngSha256": "3a1f4641ff9b2ed501aab225f7a027f2518c7285d4b0a4ce78e071096e48d6ee",
+    "width": 5,
+    "height": 2,
+    "canonicalPixelsSha256": "0807af55d8c6ab61ac497f0144c6a24fd66267859e4d7122770579c330c5498f"
+  },
+  "interface": {
+    "calculate": "data [0, u64 LE amount], no accounts; return data: outputs as u64 LE",
+    "distribute": "data [1]; accounts: vault (writable, owned by the program, no data), then 2 recipient(s) (writable) in output order; return data: amount then outputs as u64 LE",
+    "amount": "vault lamports above its rent-exempt minimum",
+    "conservation": "outputs must add up to exactly the amount, or the transaction fails"
+  },
+  "trace": {
+    "ending": "blocked",
+    "actions": [
+      "Read number",
+      "Duplicate",
+      "Write number",
+      "Write number"
+    ],
+    "steps": [
+      {
+        "kind": "op",
+        "op": 14,
+        "name": "Read number",
+        "block": {
+          "colour": 0,
+          "colourName": "light red",
+          "size": 1
+        },
+        "exit": {
+          "x": 0,
+          "y": 0
+        },
+        "entry": {
+          "x": 1,
+          "y": 0
+        },
+        "dp": 0,
+        "cc": 0
+      },
+      {
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "block": {
+          "colour": 14,
+          "colourName": "dark blue",
+          "size": 1
+        },
+        "exit": {
+          "x": 1,
+          "y": 0
+        },
+        "entry": {
+          "x": 2,
+          "y": 0
+        },
+        "dp": 0,
+        "cc": 0
+      },
+      {
+        "kind": "op",
+        "op": 16,
+        "name": "Write number",
+        "block": {
+          "colour": 8,
+          "colourName": "dark green",
+          "size": 1
+        },
+        "exit": {
+          "x": 2,
+          "y": 0
+        },
+        "entry": {
+          "x": 3,
+          "y": 0
+        },
+        "dp": 0,
+        "cc": 0
+      },
+      {
+        "kind": "op",
+        "op": 16,
+        "name": "Write number",
+        "block": {
+          "colour": 3,
+          "colourName": "light yellow",
+          "size": 1
+        },
+        "exit": {
+          "x": 3,
+          "y": 0
+        },
+        "entry": {
+          "x": 4,
+          "y": 0
+        },
+        "dp": 0,
+        "cc": 0
+      }
+    ]
+  },
+  "ir": {
+    "values": [
+      {
+        "kind": "input",
+        "at": {
+          "x": 0,
+          "y": 0
+        },
+        "id": 0
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "number",
+        "value": 0,
+        "at": {
+          "x": 2,
+          "y": 0
+        }
+      },
+      {
+        "kind": "number",
+        "value": 0,
+        "at": {
+          "x": 3,
+          "y": 0
+        }
+      }
+    ]
+  },
+  "textTemplate": [
+    {
+      "number": 0
+    },
+    {
+      "number": 1
+    }
+  ],
+  "generatedRsSha256": "03e473044108f833ad68271cbef83afebc345d58b648e3b0f4c3d827499da2f3",
+  "crateSha256": "b89080e4299f6579186ce9070aea045645a49c44bf571a5c5e64428944df74d1",
+  "kind": "settlement",
+  "recipients": [
+    {
+      "output": 0,
+      "address": "CW9jQp1sntaEeqF5VTNVqeoErLkumCRnuR4f7AVXiSdF"
+    },
+    {
+      "output": 1,
+      "address": "3gbVmFBMJ7Z5kpEZetERWnf3bJcPMvZFWvinN3baNgM7"
+    }
+  ],
+  "recipientsRsSha256": "bf57bb14b9df126188959354c4344be361225ec711e5f81ddc13db2df37eb0b3",
+  "note": "Recipients are throwaway keys from a local test run."
+}
