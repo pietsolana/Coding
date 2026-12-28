@@ -1,8 +1,9 @@
 {
   "compiler": {
     "name": "piet-solana-compiler",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "ir": "piet-ir-1",
+    "machineIr": "piet-machine-1",
     "pixels": "PIETPX1"
   },
   "limits": {
@@ -330,6 +331,6 @@
       "number": 1
     }
   ],
-  "generatedRsSha256": "07fdbc988b0a29ffff3ccbd53458dda874cec5c24882e40e195ecc73b54f6c1e",
-  "crateSha256": "de577e0748ae36ef0ab12e2dcee5cf9b86543e54dcb7f7f1c237243def21f0bf"
+  "generatedRsSha256": "452d40f6e69c689de0cac4e6109a8c727611c26496bc1fb28519ed85fe60081f",
+  "crateSha256": "a12b3b4dc854e0b5b4ad7a43c0e380bdbafe96494852b9fe3c74aeefc8d81ca8"
 }

@@ -18,7 +18,7 @@ import {fileURLToPath} from 'node:url'
 import {createHash, createPrivateKey, sign} from 'node:crypto'
 import {compile, compileSettlement} from '../compiler/index.mjs'
 import {b58encode, b58decode} from '../compiler/base58.mjs'
-import {Rpc, buildTx, createAccountIx, keypair as freshKeypair} from '../verify/solana.mjs'
+import {Rpc, buildTx, createAccountIx, keypair as freshKeypair, COMPUTE_BUDGET} from '../verify/solana.mjs'
 import {buildCrate} from '../scripts/build.mjs'
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url))
@@ -223,7 +223,9 @@ async function main() {
       const data = Buffer.alloc(9); data.writeBigUInt64LE(BigInt(o.amount), 1)
       ix = {programId: o.program, accounts: [], data}
     }
-    const c = await sendIx(rpc, [payer], [ix])
+    // Looping programs can need more than the default 200,000 compute units; asking costs nothing extra.
+    const cuLimit = {programId: COMPUTE_BUDGET, accounts: [], data: Buffer.from([2, 0xc0, 0x5c, 0x15, 0x00])} // 1,400,000
+    const c = await sendIx(rpc, [payer], [cuLimit, ix])
     log(json(c))
     record(net, `${cmd}-${c.signature.slice(0, 16)}`, {program: o.program, vault: o.vault ?? null, ...c, returnData: c.returnData?.toString('hex') ?? null})
     if (c.err) process.exitCode = 1

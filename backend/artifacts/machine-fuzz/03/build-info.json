@@ -1,0 +1,14 @@
+{
+  "solanaCli": "4.1.2",
+  "cargoBuildSbf": "4.1.0",
+  "platformTools": "v1.57",
+  "sbfArch": "v3",
+  "rustc": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+  "command": "cargo-build-sbf --tools-version v1.57 --arch v3 -- --locked --offline",
+  "generatedRsSha256": "325c1037b87d14db72430b85226b953159d1cdadc4f414dd850718df484c7cae",
+  "executableSha256": "5e31827ed4d4a235c7021e92a8837edd6e06a0beaa27a3d77be942e60226f73f",
+  "executableBytes": 29288,
+  "reproducible": true,
+  "rebuildExecutableSha256": "5e31827ed4d4a235c7021e92a8837edd6e06a0beaa27a3d77be942e60226f73f",
+  "nativeRustTests": null
+}

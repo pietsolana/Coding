@@ -17,7 +17,8 @@ import {fileURLToPath} from 'node:url'
 import {tmpdir} from 'node:os'
 import {createHash} from 'node:crypto'
 import {compile, evaluate, renderText} from '../compiler/index.mjs'
-import {browser, browserImage, rng} from '../tests/helpers.mjs'
+import {browser, browserImage, rng, toPng} from '../tests/helpers.mjs'
+import {randomMachines, inputText, BROWSER_ERROR} from '../tests/machine-helpers.mjs'
 import {Rpc, keypair, transaction, localProgramAddress, COMPUTE_BUDGET, SYSVAR_CLOCK} from './solana.mjs'
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url))
@@ -94,12 +95,85 @@ check(SOURCES[0].exeSha === SOURCES[3].exeSha && SOURCES[0].exeSha === SOURCES[4
 check(SOURCES[1].exeSha === SOURCES[5].exeSha, 'The renamed copy of the edited PNG must build the edited executable')
 check(new Set([0, 1, 2].map(i => SOURCES[i].exeSha)).size === 3, 'Divisors 5, 4 and 3 must build three different executables')
 
+// ---------------------------------------------------------------- state machines
+// Looping pictures (Pointer, Switch, Roll, several reads). The oracle is the
+// browser interpreter, run on the same reads as text; the compiler's
+// reference evaluation must agree with both.
+const FAULT_CODE = {overflow: 3, 'output-range': 4, 'step-limit': 13, 'stack-limit': 14, 'input-missing': 15, 'output-count': 16,
+  'text-limit': 17, 'invalid-char': 18, 'white-limit': 19, 'input-count': 2}
+const W = (...a) => a.map(BigInt)
+const MACHINES = [
+  {name: 'loop-sum', file: 'backend/tests/fixtures/loop-sum.png', native: true,
+    inputs: [W(0), W(1), W(2), W(3), W(10), W(100), W(101), W(433), W(434), W(435), W(), W(5, 6)]},
+  {name: 'loop-countdown', file: 'backend/tests/fixtures/loop-countdown.png', native: true, inputs: [W(0), W(1), W(3), W(10), W(32), W(33)]},
+  {name: 'loop-split3', file: 'backend/tests/fixtures/loop-split3.png', native: true,
+    inputs: [W(0), W(1), W(2), W(3), W(100), W(101), [U64_MAX], [U64_MAX - 1n], W(123456789)]},
+]
+// Seeded random looping programs, chosen so that between them they use every
+// operation, including Pointer, Switch, Roll, Read character and Write character.
+{
+  rmSync(join(ART, 'machine-fuzz'), {recursive: true, force: true})
+  const have = new Set(), FUZZ_INPUTS = [W(), W(0), W(1, 2, 3), W(5, 65, 7, 9), [U64_MAX, 97n, 1n], W(3, 3, 3, 3, 3, 3, 3, 3)]
+  let k = 0
+  for (const m of randomMachines(rng(777), 600)) {
+    const ops = new Set(m.ir.states.filter(s => s.kind === 'op').map(s => s.op))
+    const runs = FUZZ_INPUTS.map(w => evaluate(m.ir, w))
+    if (!runs.some(r => r.ok && r.numbers.length) || ![...ops].some(o => !have.has(o))) continue
+    ops.forEach(o => have.add(o))
+    const name = `machine-fuzz/${String(++k).padStart(2, '0')}`
+    mkdirSync(join(ART, name), {recursive: true})
+    writeFileSync(join(ART, name, 'source.png'), toPng(m.image))
+    MACHINES.push({name, file: join('backend/artifacts', name, 'source.png'), native: false, inputs: FUZZ_INPUTS, source: m.source})
+    if (k >= 12) break
+  }
+  log(`\n== Random looping programs picked: ${k}, operations covered: ${[...have].sort((a, b) => a - b).join(' ')}`)
+}
+log('== Compile and build state machines (two clean builds each)')
+for (const m of MACHINES) {
+  const bytes = readFileSync(join(ROOT, m.file))
+  const result = compile(bytes)
+  check(result.ir.kind === 'machine', `${m.name}: expected a state machine`)
+  const out = join(ART, m.name)
+  rmSync(join(out, 'program'), {recursive: true, force: true})
+  for (const [f, text] of Object.entries(result.crate)) {
+    mkdirSync(dirname(join(out, 'program', f)), {recursive: true})
+    writeFileSync(join(out, 'program', f), text)
+  }
+  writeFileSync(join(out, 'manifest.json'), json(result.manifest))
+  writeFileSync(join(out, 'instructions.txt'), result.listing)
+  const builds = ['a', 'b'].map(k => {
+    const dir = join(work, m.name.replace('/', '-') + '-' + k)
+    run('bash', [BUILD, join(out, 'program'), dir])
+    return {dir, info: JSON.parse(readFileSync(join(dir, 'build-info.json'), 'utf8')), so: readFileSync(join(dir, 'piet_program.so'))}
+  })
+  copyFileSync(join(builds[0].dir, 'piet_program.so'), join(out, 'piet_program.so'))
+  const reproducible = builds[0].so.equals(builds[1].so)
+  check(reproducible, `${m.name}: clean rebuilds differ`)
+  let nativeRustTests = null
+  if (m.native) {
+    const host = join(work, m.name + '-host')
+    run('cp', ['-R', join(out, 'program'), host])
+    const native = run('bash', ['-lc', `source "$HOME/.cargo/env"; cd "${host}" && cargo test --release --offline --locked 2>&1`])
+    const passed = /test result: ok\. (\d+) passed; 0 failed/.exec(native)
+    check(!!passed, `${m.name}: native cargo test failed\n${native}`)
+    nativeRustTests = passed ? Number(passed[1]) : 0
+  }
+  writeFileSync(join(out, 'build-info.json'), json({...builds[0].info, reproducible, rebuildExecutableSha256: builds[1].info.executableSha256, nativeRustTests}))
+  Object.assign(m, {result, bytes, image: browserImage(bytes), so: builds[0].so, exeSha: sha(builds[0].so), machine: true})
+  log(`  ${m.name.padEnd(24)} ${String(result.ir.states.length).padStart(4)} states  outputs ${result.ir.exact ? 'exactly ' + result.ir.numberOutputs : 'up to ' + result.ir.numberOutputs}  exe ${m.exeSha.slice(0, 16)}  ${m.so.length} B  reproducible=${reproducible}`)
+}
+
 // ---------------------------------------------------------------- validator
 const programs = new Map() // exeSha -> {address, so, sources}
 for (const s of SOURCES) {
   if (!programs.has(s.exeSha)) programs.set(s.exeSha, {address: localProgramAddress(s.exeSha), so: s.so, soPath: join(ART, s.name, 'piet_program.so'), sources: []})
   programs.get(s.exeSha).sources.push(s)
   s.address = programs.get(s.exeSha).address
+}
+for (const m of MACHINES) {
+  if (!programs.has(m.exeSha)) programs.set(m.exeSha, {address: localProgramAddress(m.exeSha), so: m.so, soPath: join(ART, m.name, 'piet_program.so'), sources: [], machine: true})
+  programs.get(m.exeSha).sources.push(m)
+  m.address = programs.get(m.exeSha).address
 }
 const ledger = join(work, 'test-ledger')
 const validatorArgs = ['--ledger', ledger, '--reset', '--quiet', '--bind-address', '127.0.0.1', '--rpc-port', String(RPC_PORT),
@@ -159,6 +233,7 @@ try {
   }
   const u64le = n => { const b = Buffer.alloc(8); b.writeBigUInt64LE(n); return b }
   for (const p of programs.values()) {
+    if (p.machine) continue
     const s = p.sources[0]
     const image = browserImage(s.bytes)
     const fixture = fixtures.find(f => f.fileSha256 === sha(s.bytes))
@@ -174,6 +249,16 @@ try {
     const limit = Buffer.alloc(5); limit[0] = 2; limit.writeUInt32LE(160, 1) // SetComputeUnitLimit(160)
     await send(s, 'compute-limit-160', [{programId: COMPUTE_BUDGET, accounts: [], data: limit}, {programId: p.address, accounts: [], data: u64le(12345n)}], {error: 'ComputationalBudgetExceeded'})
   }
+  // State machines: up to 16 input words, compute limit raised to the 1.4M maximum.
+  const cuMax = Buffer.alloc(5); cuMax[0] = 2; cuMax.writeUInt32LE(1_400_000, 1)
+  for (const m of MACHINES) {
+    for (const words of m.inputs) {
+      const e = evaluate(m.result.ir, words), text = e.reads ? inputText(e.reads) : null
+      await send(m, 'machine', [{programId: COMPUTE_BUDGET, accounts: [], data: cuMax}, {programId: m.address, accounts: [], data: Buffer.concat(words.map(u64le))}],
+        {machine: true, words, compiler: e, browserInput: text, browser: text === null ? null : browser(m.image, text)})
+    }
+    for (const len of [7, 9, 136]) await send(m, `data-length-${len}`, [{programId: m.address, accounts: [], data: Buffer.alloc(len, 1)}], {error: {InstructionError: [0, {Custom: 2}]}})
+  }
   log(`\n== Sent ${pending.length} transactions; reading each back by signature`)
   await rpc.waitFor(pending.map(t => t.signature))
 
@@ -187,6 +272,28 @@ try {
       invoked, err: tx.meta.err, computeUnits: tx.meta.computeUnitsConsumed}
     const where = `${t.source.name} ${t.kind}`
     check(invoked.at(-1) === t.source.address, `${where}: wrong program invoked`)
+    if (t.expect.machine) {
+      const e = t.expect.compiler, b = t.expect.browser, input = t.expect.words.map(String)
+      const retLog = logs.find(l => l.startsWith(`Program return: ${t.source.address} `))
+      const full = retLog ? Buffer.from(retLog.split(' ').at(-1), 'base64') : Buffer.alloc(0)
+      const numbers = Array.from({length: full.length / 8}, (_, i) => full.readBigUInt64LE(i * 8))
+      let pass
+      if (e.ok) {
+        pass = check(tx.meta.err === null, `${where} ${input}: failed ${JSON.stringify(tx.meta.err)}`) &&
+          check(numbers.join() === e.numbers.join(), `${where} ${input}: got [${numbers}] want [${e.numbers}]`) &&
+          check(!b || (b.error === '' && b.output === e.text), `${where} ${input}: browser ${JSON.stringify(b?.output)} ${b?.error} vs ${JSON.stringify(e.text)}`)
+      } else {
+        const want = {InstructionError: [1, {Custom: FAULT_CODE[e.fault]}]}
+        pass = check(JSON.stringify(tx.meta.err) === JSON.stringify(want), `${where} ${input}: expected ${e.fault} ${JSON.stringify(want)}, got ${JSON.stringify(tx.meta.err)}`) &&
+          check(!b || !BROWSER_ERROR[e.fault] || BROWSER_ERROR[e.fault].test(b.error), `${where} ${input}: browser error ${JSON.stringify(b?.error)} for ${e.fault}`)
+      }
+      if (pass) ok++
+      Object.assign(entry, {input, returnDataHex: full.toString('hex'), numbers: numbers.map(String), fault: e.ok ? null : e.fault,
+        expectedNumbers: e.numbers.map(String), steps: e.steps, text: e.ok ? e.text : null, browserInput: t.expect.browserInput,
+        browserStdout: b?.output ?? null, browserError: b?.error ?? null})
+      report.transactions.push(entry)
+      continue
+    }
     if (t.expect.error) {
       const got = JSON.stringify(tx.meta.err)
       const want = t.expect.error === 'ComputationalBudgetExceeded'
@@ -218,9 +325,21 @@ try {
     Object.assign(entry, {input: amount.toString(), returnDataHex: full.toString('hex'), metaReturnDataHex: meta.toString('hex'), metaReturnDataTrimmed: !meta.equals(full), community: numbers?.[0].toString(), creator: numbers?.[1].toString(), stdout: text, browserStdout: t.expect.browser, fixtureStdout: t.expect.fixture ?? null})
     report.transactions.push(entry)
   }
-  const cu = report.transactions.filter(t => t.kind === 'calculate').map(t => t.computeUnits)
+  const cu = report.transactions.filter(t => t.kind === 'calculate').map(t => t.computeUnits)  // straight-line programs
   report.summary = {transactions: pending.length, passed: ok, failed: pending.length - ok, computeUnits: {min: Math.min(...cu), max: Math.max(...cu)}, checkedSlot: await rpc.call('getSlot', [{commitment: 'confirmed'}])}
   log(`  ${ok} of ${pending.length} transactions behaved exactly as expected. Compute units per calculation: ${report.summary.computeUnits.min}-${report.summary.computeUnits.max}`)
+  // Compute units of the state machines, against the steps each run took.
+  const mt = report.transactions.filter(t => t.kind === 'machine')
+  const sumRuns = mt.filter(t => t.source === 'loop-sum' && t.fault === null).sort((a, b) => a.steps - b.steps)
+  const lo = sumRuns[0], hi = sumRuns.at(-1)
+  report.summary.machine = {
+    transactions: mt.length,
+    computeUnits: {min: Math.min(...mt.map(t => t.computeUnits)), max: Math.max(...mt.map(t => t.computeUnits))},
+    loopSum: sumRuns.map(t => ({input: t.input[0], steps: t.steps, computeUnits: t.computeUnits})),
+    computeUnitsPerStep: Number(((hi.computeUnits - lo.computeUnits) / (hi.steps - lo.steps)).toFixed(2)),
+    stepLimitRun: mt.find(t => t.fault === 'step-limit')?.computeUnits ?? null,
+  }
+  log(`  State machines: ${mt.length} transactions, ${report.summary.machine.computeUnits.min}-${report.summary.machine.computeUnits.max} compute units; loop-sum ${report.summary.machine.computeUnitsPerStep} CU per step (${lo.steps} steps ${lo.computeUnits} CU, ${hi.steps} steps ${hi.computeUnits} CU); a run stopped at the 10,000-step limit used ${report.summary.machine.stepLimitRun} CU`)
   for (const name of ['original', 'edited', 'push3']) {
     const t = report.transactions.find(x => x.source === name && x.input === '101')
     log(`  ${name.padEnd(9)} input 101 -> return data ${t.returnDataHex} -> ${JSON.stringify(t.stdout)}  tx ${t.signature.slice(0, 20)}… slot ${t.slot}`)

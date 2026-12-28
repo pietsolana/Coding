@@ -13,6 +13,7 @@ import {tmpdir} from 'node:os'
 import {createHash} from 'node:crypto'
 import {compileSettlement} from '../compiler/index.mjs'
 import {linePicture, toPng} from '../tests/helpers.mjs'
+import {ringPicture, OP} from '../scripts/make-loop-fixtures.mjs'
 import {Rpc, keypair, buildTx, createAccountIx, transferIx, sendAndFetch, localProgramAddress} from './solana.mjs'
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url))
@@ -27,18 +28,28 @@ const check = (ok, what) => { if (!ok) { failures.push(what); log('  FAIL ' + wh
 const work = mkdtempSync(join(tmpdir(), 'piet-settle-'))
 const payer = keypair(), creator = keypair(), community = keypair()
 const recipients = [community.address, creator.address] // output order: community, then creator
+const third = keypair()
+const three = [community.address, creator.address, third.address] // looping 3-way split: a third, a third, the rest
 
 const PROGRAMS = [
   {name: 'original', png: readFileSync(join(ROOT, 'dist/art/piet.png')), divisor: 5n},
   {name: 'edited', png: readFileSync(join(ROOT, 'tests/fixtures/piet-edited.png')), divisor: 4n},
   // Read, Duplicate, Write, Write: both outputs equal the amount, so the sum is 2× the amount.
   {name: 'not-conserving', png: toPng(linePicture([14, 12, 16, 16])), divisor: null},
+  // A loop (Pointer exit, runs twice) that the compiler proves writes 3 numbers.
+  {name: 'loop-split3', png: readFileSync(join(ROOT, 'backend/tests/fixtures/loop-split3.png')), divisor: null, recipients: three},
+  // The same loop, but the last number is the whole amount: 3 outputs, sum ≠ amount.
+  {name: 'loop-not-conserving', divisor: null, recipients: three, png: toPng(ringPicture({
+    init: [OP.readNumber, OP.dup, OP.push, OP.dup, OP.dup, OP.add, OP.add, OP.div, OP.push, OP.dup, OP.add],
+    body: [OP.dup, OP.not, OP.pointer, OP.push, OP.dup, OP.add, OP.push, OP.roll, OP.dup, OP.writeNumber, OP.push, OP.dup, OP.add, OP.push, OP.roll, OP.push, OP.sub],
+    exit: [OP.pop, OP.pop, OP.writeNumber], start: 12}))},
 ]
 
 log('== Compile and build settlement programs (two clean builds each)')
 rmSync(ART, {recursive: true, force: true})
 for (const p of PROGRAMS) {
-  const result = compileSettlement(p.png, recipients)
+  const result = compileSettlement(p.png, p.recipients ?? recipients)
+  if (p.recipients) check(result.ir.kind === 'machine' && result.ir.exact && result.ir.numberOutputs === 3, `${p.name}: compiled as a state machine with exactly 3 outputs`)
   const out = join(ART, p.name)
   for (const [f, text] of Object.entries(result.crate)) { mkdirSync(dirname(join(out, 'program', f)), {recursive: true}); writeFileSync(join(out, 'program', f), text) }
   writeFileSync(join(out, 'manifest.json'), json({...result.manifest, note: 'Recipients are throwaway keys from a local test run.'}))
@@ -61,7 +72,7 @@ const args = ['--ledger', join(work, 'ledger'), '--reset', '--quiet', '--bind-ad
 for (const p of PROGRAMS) args.push('--bpf-program', p.address, p.so)
 const validator = spawn(join(process.env.HOME, '.local/share/solana/install/active_release/bin/solana-test-validator'), args, {stdio: 'ignore'})
 const rpc = new Rpc(`http://127.0.0.1:${RPC_PORT}`)
-const report = {network: 'local solana-test-validator (private, throwaway ledger)', programs: PROGRAMS.map(p => ({name: p.name, address: p.address, executableSha256: p.exeSha})), recipients: {community: community.address, creator: creator.address}, steps: []}
+const report = {network: 'local solana-test-validator (private, throwaway ledger)', programs: PROGRAMS.map(p => ({name: p.name, address: p.address, executableSha256: p.exeSha})), recipients: {community: community.address, creator: creator.address, third: third.address}, steps: []}
 
 try {
   for (let i = 0; ; i++) {
@@ -89,7 +100,7 @@ try {
   const custom = (r, code) => JSON.stringify(r.err) === JSON.stringify({InstructionError: [1, {Custom: code}]})
 
   log('\n== Setup: rent-exempt recipients and one vault per program')
-  await send('fund recipients', [payer], [transferIx(payer.address, creator.address, rentMin), transferIx(payer.address, community.address, rentMin)])
+  await send('fund recipients', [payer], [transferIx(payer.address, creator.address, rentMin), transferIx(payer.address, community.address, rentMin), transferIx(payer.address, third.address, rentMin)])
   for (const p of PROGRAMS) {
     p.vault = keypair()
     const r = await send(`create vault for ${p.name}`, [payer, p.vault], [createAccountIx(payer.address, p.vault.address, rentMin, 0, p.address)])
@@ -144,6 +155,27 @@ try {
   await send('deposit 1000 into non-conserving vault', [payer], [transferIx(payer.address, nc.vault.address, 1000n)])
   const bad = await send('distribute non-conserving', [payer], [distributeIx(nc, nc.vault.address)])
   check(custom(bad, 6) && !bad.delta[nc.vault.address], 'a rule whose outputs do not add up to the amount cannot move funds (NotConserved)')
+
+  log('\n== Looping settlement (state machine)')
+  const loop = PROGRAMS.find(p => p.name === 'loop-split3')
+  for (const deposit of [1_000_000_101n, 101n, 7n, 2n]) {
+    await send(`deposit ${deposit} into loop-split3 vault`, [payer], [transferIx(payer.address, loop.vault.address, deposit)])
+    const r = await send(`distribute loop-split3 (${deposit})`, [payer], [distributeIx(loop, loop.vault.address, three)])
+    const q = deposit / 3n, rest = deposit - 2n * q
+    check(r.err === null && r.delta[loop.vault.address] === -deposit && r.delta[community.address] === q && r.delta[creator.address] === q && r.delta[third.address] === rest &&
+      r.ret?.length === 32 && r.ret.readBigUInt64LE(8) === q && r.ret.readBigUInt64LE(24) === rest,
+      `loop-split3: ${deposit} lamports -> +${q}, +${q}, +${rest} (${r.t.meta.computeUnitsConsumed} CU)`)
+  }
+  const loopSwapped = await send('loop-split3 recipients reordered', [payer], [distributeIx(loop, loop.vault.address, [third.address, creator.address, community.address])])
+  check(custom(loopSwapped, 9), 'loop-split3: recipients in the wrong order are rejected (WrongRecipient)')
+  const lnc = PROGRAMS.find(p => p.name === 'loop-not-conserving')
+  await send('deposit 1000 into loop-not-conserving vault', [payer], [transferIx(payer.address, lnc.vault.address, 1000n)])
+  const lbad = await send('distribute loop-not-conserving', [payer], [distributeIx(lnc, lnc.vault.address, three)])
+  check(custom(lbad, 6) && !lbad.delta[lnc.vault.address], 'a looping rule whose 3 outputs (333, 333, 1000) do not add up cannot move funds (NotConserved)')
+  try {
+    compileSettlement(readFileSync(join(ROOT, 'backend/tests/fixtures/loop-countdown.png')), three)
+    check(false, 'loop-countdown must not compile as a settlement')
+  } catch (e) { check(e.code === 'variable-outputs', 'a loop whose number of outputs depends on the input is refused at compile time (variable-outputs)') }
 
   log('\n== Calculate instruction')
   const calc = await send('calculate 101', [payer], [{programId: p.address, accounts: [], data: Buffer.concat([Buffer.from([0]), (() => { const b = Buffer.alloc(8); b.writeBigUInt64LE(101n); return b })()])}])

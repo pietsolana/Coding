@@ -1,8 +1,9 @@
 {
   "compiler": {
     "name": "piet-solana-compiler",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "ir": "piet-ir-1",
+    "machineIr": "piet-machine-1",
     "pixels": "PIETPX1"
   },
   "limits": {
@@ -331,19 +332,19 @@
       "number": 1
     }
   ],
-  "generatedRsSha256": "159cf25a1f7b597cfcd41ce1ab3205898472de67b92446d2e6e2dc779beaf1aa",
-  "crateSha256": "98f055ecc985b4d43b874aa5e6099d9bfc725400ed61c364ada5bf1c5294e645",
+  "generatedRsSha256": "64cd867b439a6e661f8741bce7c2fef1363733386d634b35ba1a9653b6dce5b9",
+  "crateSha256": "bbed6beba50f7aa195ff6fa083ed0efd7a6006f8bad1fe9b295d7cd6fc209421",
   "kind": "settlement",
   "recipients": [
     {
       "output": 0,
-      "address": "CW9jQp1sntaEeqF5VTNVqeoErLkumCRnuR4f7AVXiSdF"
+      "address": "6d8F75juWu5cPGGm3vKuvHR2YzhbUz6pAmihMqo8ptDf"
     },
     {
       "output": 1,
-      "address": "3gbVmFBMJ7Z5kpEZetERWnf3bJcPMvZFWvinN3baNgM7"
+      "address": "Hn6cfTHY7ih4BUXfXVEL5KfPvpVyvBfg6xt3JqLo1yAw"
     }
   ],
-  "recipientsRsSha256": "bf57bb14b9df126188959354c4344be361225ec711e5f81ddc13db2df37eb0b3",
+  "recipientsRsSha256": "e0908f92dfb5381b809a0584ec5bbd3493a9debc9cb20b9849e0d48a91068894",
   "note": "Recipients are throwaway keys from a local test run."
 }

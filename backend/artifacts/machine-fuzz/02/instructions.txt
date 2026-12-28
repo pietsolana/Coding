@@ -1,0 +1,81 @@
+State machine (77 states; Pointer and Switch choose the next state at run time)
+   0  Push 1            leaves dark magenta block of 1 at (0, 0) [right, left] -> 1
+   1  Read character    leaves light magenta block of 1 at (1, 0) [right, left] -> 2
+   2  Subtract          leaves light blue block of 1 at (2, 0) [right, left] -> 3
+   3  Subtract          leaves magenta block of 1 at (3, 0) [right, left] -> 4
+   4  Duplicate         leaves dark red block of 1 at (4, 0) [right, left] -> 5
+   5  Not               leaves dark blue block of 1 at (5, 0) [right, left] -> 6
+   6  Pointer           leaves red block of 1 at (6, 0) [right, left] -> right:7 down:8 left:9 up:10
+   7  Pop               leaves dark cyan block of 1 at (7, 0) [right, left] -> 11
+   8  Divide            leaves dark cyan block of 1 at (7, 0) [down, left] -> 12
+   9  Switch            leaves dark cyan block of 1 at (7, 0) [left, left] -> same:13 flipped:14
+  10  Pop               leaves dark cyan block of 1 at (7, 0) [right, right] -> 15
+  11  Duplicate         leaves cyan block of 1 at (8, 0) [right, left] -> 16
+  12  Read number       leaves dark magenta block of 1 at (7, 1) [down, left] -> 17
+  13  Roll              leaves red block of 1 at (6, 0) [left, left] -> 18
+  14  Roll              leaves red block of 1 at (6, 0) [left, right] -> 19
+  15  Duplicate         leaves cyan block of 1 at (8, 0) [right, right] -> 20
+  16  Switch            leaves yellow block of 1 at (9, 0) [right, left] -> same:21 flipped:22
+  17  Write number      leaves cyan block of 1 at (7, 2) [down, left] -> 23
+  18  Divide            leaves dark blue block of 1 at (5, 0) [left, left] -> 24
+  19  Divide            leaves dark blue block of 1 at (5, 0) [left, right] -> 25
+  20  Switch            leaves yellow block of 1 at (9, 0) [right, right] -> same:22 flipped:21
+  21  Push 1            leaves light blue block of 1 at (10, 0) [down, right] -> 26
+  22  Push 1            leaves light blue block of 1 at (10, 0) [down, left] -> 27
+  23  End [down, left]
+  24  Write character   leaves dark red block of 1 at (4, 0) [left, left] -> 28
+  25  Write character   leaves dark red block of 1 at (4, 0) [left, right] -> 29
+  26  Subtract          leaves blue block of 1 at (10, 1) [down, right] -> 30
+  27  Subtract          leaves blue block of 1 at (10, 1) [down, left] -> 31
+  28  Write character   leaves magenta block of 1 at (3, 0) [left, left] -> 32
+  29  Write character   leaves magenta block of 1 at (3, 0) [left, right] -> 33
+  30  Switch            leaves dark magenta block of 1 at (10, 2) [down, right] -> same:34 flipped:35
+  31  Switch            leaves dark magenta block of 1 at (10, 2) [down, left] -> same:35 flipped:34
+  32  Add               leaves light blue block of 1 at (2, 0) [left, left] -> 36
+  33  Add               leaves light blue block of 1 at (2, 0) [left, right] -> 37
+  34  Pop               leaves green block of 1 at (10, 3) [down, right] -> 38
+  35  Pop               leaves green block of 1 at (10, 3) [down, left] -> 39
+  36  Pop               leaves light magenta block of 1 at (1, 0) [left, left] -> 40
+  37  Pop               leaves light magenta block of 1 at (1, 0) [left, right] -> 41
+  38  Switch            leaves light green block of 1 at (10, 4) [down, right] -> same:42 flipped:43
+  39  Switch            leaves light green block of 1 at (10, 4) [down, left] -> same:43 flipped:42
+  40  Push 1            leaves dark magenta block of 1 at (0, 0) [right, left] -> 1
+  41  Push 1            leaves dark magenta block of 1 at (0, 0) [right, right] -> 44
+  42  Not               leaves dark magenta block of 1 at (10, 5) [left, left] -> 45
+  43  Not               leaves dark magenta block of 1 at (10, 5) [left, right] -> 46
+  44  Read character    leaves light magenta block of 1 at (1, 0) [right, right] -> 47
+  45  Write number      leaves yellow block of 1 at (9, 5) [left, left] -> 48
+  46  Write number      leaves yellow block of 1 at (9, 5) [left, right] -> 49
+  47  Subtract          leaves light blue block of 1 at (2, 0) [right, right] -> 50
+  48  Pop               leaves dark red block of 1 at (8, 5) [left, left] -> 51
+  49  Pop               leaves dark red block of 1 at (8, 5) [left, right] -> 52
+  50  Subtract          leaves magenta block of 1 at (3, 0) [right, right] -> 53
+  51  Duplicate         leaves red block of 1 at (7, 5) [left, left] -> 54
+  52  Duplicate         leaves red block of 1 at (7, 5) [left, right] -> 55
+  53  Duplicate         leaves dark red block of 1 at (4, 0) [right, right] -> 56
+  54  Roll              leaves blue block of 1 at (6, 5) [left, left] -> 57
+  55  Roll              leaves blue block of 1 at (6, 5) [left, right] -> 58
+  56  Not               leaves dark blue block of 1 at (5, 0) [right, right] -> 59
+  57  Cross white       from (5, 5) to (4, 4) -> 60
+  58  Cross white       from (5, 5) to (4, 4) -> 61
+  59  Pointer           leaves red block of 1 at (6, 0) [right, right] -> right:62 down:63 left:64 up:65
+  60  Switch            leaves yellow block of 1 at (4, 4) [up, right] -> same:66 flipped:67
+  61  Switch            leaves yellow block of 1 at (4, 4) [up, left] -> same:67 flipped:66
+  62  Pop               leaves dark cyan block of 1 at (7, 0) [right, right] -> 15
+  63  Divide            leaves dark cyan block of 1 at (7, 0) [down, right] -> 68
+  64  Switch            leaves dark cyan block of 1 at (7, 0) [left, right] -> same:14 flipped:13
+  65  Pop               leaves dark cyan block of 1 at (7, 0) [right, left] -> 11
+  66  Push 1            leaves light blue block of 1 at (4, 3) [up, right] -> 69
+  67  Push 1            leaves light blue block of 1 at (4, 3) [up, left] -> 70
+  68  Read number       leaves dark magenta block of 1 at (7, 1) [down, right] -> 71
+  69  Not               leaves blue block of 1 at (4, 2) [up, right] -> 72
+  70  Not               leaves blue block of 1 at (4, 2) [up, left] -> 73
+  71  Write number      leaves cyan block of 1 at (7, 2) [down, right] -> 74
+  72  Pop               leaves light red block of 1 at (4, 1) [up, right] -> 75
+  73  Pop               leaves light red block of 1 at (4, 1) [up, left] -> 76
+  74  End [down, right]
+  75  Duplicate         leaves dark red block of 1 at (4, 0) [right, left] -> 5
+  76  Duplicate         leaves dark red block of 1 at (4, 0) [right, right] -> 56
+
+Output: exactly 1 number(s) as u64 little-endian; any other count faults (OutputCount).
+Write character is checked on chain but characters are not returned.

@@ -11,7 +11,7 @@ URL=http://127.0.0.1:18899
 solana-test-validator --ledger "$T/ledger" --reset --quiet --bind-address 127.0.0.1 --rpc-port 18899 \
   --faucet-port 19900 --gossip-port 18000 --dynamic-port-range 18100-18400 >/dev/null 2>&1 &
 VPID=$!
-trap 'status=$?; kill $VPID 2>/dev/null; wait $VPID 2>/dev/null; rm -rf "$T"; exit $status' EXIT
+trap 'status=$?; kill $VPID 2>/dev/null; wait $VPID 2>/dev/null || true; rm -rf "$T"; exit $status' EXIT
 for i in $(seq 1 120); do solana cluster-version --url $URL >/dev/null 2>&1 && break; sleep 0.5; done
 rm -rf backend/deployments/local
 for k in deployer calc settle creator community; do solana-keygen new --no-bip39-passphrase --silent -o "$T/$k.json" >/dev/null; done
