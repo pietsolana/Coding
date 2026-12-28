@@ -3,7 +3,8 @@
 // Keys are read from files you name; none are stored in this repository.
 // On mainnet every command that signs refuses to run without --confirm-mainnet.
 //
-//   deploy      --url U --keypair K --png P [--recipients a,b] [--program-keypair PK] [--final] [--confirm-mainnet]
+//   deploy      --url U --keypair K --png P [--recipients a,b] [--program-keypair PK] [--final | --upgradeable] [--confirm-mainnet]
+//               A fee split (--recipients) is permanent unless --upgradeable; a calculator is upgradeable unless --final.
 //   verify      --url U --program ADDR --png P [--recipients a,b]
 //   create-vault --url U --keypair K --program ADDR [--confirm-mainnet]
 //   distribute  --url U --keypair K --program ADDR --vault V [--confirm-mainnet]
@@ -160,6 +161,8 @@ async function main() {
     if (recipients) result.manifest.recipients.forEach(r => log(`  output ${r.output} -> ${r.address}`))
     log(`  executable  ${so.length} bytes, sha256 ${sha(so)}`)
     log(`  cost        about ${(rent / 1e9).toFixed(6)} SOL program rent (refundable on close) + ~${((rent + 10000) / 1e9).toFixed(6)} SOL temporary buffer + fees`)
+    if (o.final && o.upgradeable) throw new Error('Choose --final or --upgradeable, not both')
+    o.final = o.final || (!!recipients && !o.upgradeable)
     log(`  authority   ${o.final ? 'none (immutable after deploy)' : payer.address + ' (upgradeable)'}`)
     guard(net, o)
     let programKeypairPath = o['program-keypair']
