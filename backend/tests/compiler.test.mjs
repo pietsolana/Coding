@@ -10,6 +10,7 @@ import {compile, evaluate, renderText, CompileError} from '../compiler/index.mjs
 import {trace, actionText} from '../compiler/trace.mjs'
 import {lower} from '../compiler/lower.mjs'
 import {root, read, browser, browserImage, rng, linePicture, toPng, BLACK} from './helpers.mjs'
+import {compareWithBrowser} from './machine-helpers.mjs'
 
 const {fixtures} = JSON.parse(read('tests/fixtures/split.json'))
 const U64_MAX = (1n << 64n) - 1n
@@ -91,7 +92,7 @@ test('Compilation is deterministic and the generated Rust contains only expected
   assert.deepEqual(a.crate, b.crate)
   assert.equal(JSON.stringify(a.manifest, (k, v) => typeof v === 'bigint' ? String(v) : v), JSON.stringify(b.manifest, (k, v) => typeof v === 'bigint' ? String(v) : v))
   const body = a.crate['src/generated.rs'].split('\n').filter(l => !l.startsWith('//'))
-  const allowed = /^(#!\[forbid\(unsafe_code\)\]|#!\[allow\(unused_imports, clippy::all\)\]|use super::\*;|pub const OUTPUT_COUNT: usize = \d+;|#\[inline\(always\)\]|pub fn run\(_?amount: u64, out: &mut \[u64; OUTPUT_COUNT\]\) -> Result<\(\), Fault> \{| {4}let v\d+: i128 = (amount as i128|-?\d+i128|i128::MIN|(add|sub|mul|floor_div|floor_mod)\(v\d+, v\d+\)\?|gt\(v\d+, v\d+\)|not\(v\d+\));| {4}out\[\d+\] = output\(v\d+\)\?;| {4}Ok\(\(\)\)|\}|)$/
+  const allowed = /^(#!\[forbid\(unsafe_code\)\]|#!\[allow\(unused_imports, clippy::all\)\]|use super::\*;|pub const OUTPUT_COUNT: usize = \d+;|#\[inline\(always\)\]|pub fn run\(_?amount: u64, out: &mut \[u64; OUTPUT_COUNT\]\) -> Result<\(\), Fault> \{|pub fn run_data\(data: &\[u8\], out: &mut \[u64; OUTPUT_COUNT\]\) -> Result<usize, Fault> \{| {4}let bytes: \[u8; 8\] = data\.try_into\(\)\.map_err\(\|_\| Fault::InvalidInstructionLength\)\?;| {4}run\(u64::from_le_bytes\(bytes\), out\)\?;| {4}Ok\(OUTPUT_COUNT\)| {4}let v\d+: i128 = (amount as i128|-?\d+i128|i128::MIN|(add|sub|mul|floor_div|floor_mod)\(v\d+, v\d+\)\?|gt\(v\d+, v\d+\)|not\(v\d+\));| {4}out\[\d+\] = output\(v\d+\)\?;| {4}Ok\(\(\)\)|\}|)$/
   for (const line of body) assert.match(line, allowed)
 })
 
@@ -147,7 +148,8 @@ test('Invalid sources are rejected with a code and, where relevant, coordinates'
   rejects(() => compile(corrupt), 'png-corrupt')
 })
 
-test('Unsupported programs are rejected: control flow, cycles, underflow, unsafe division, extra reads', () => {
+test('The straight-line fast path still rejects control flow, cycles, underflow, unsafe division and extra reads', () => {
+  // These go to the state machine in compile(); see backend/tests/machine.test.mjs.
   const at = (fn, code, x, y) => assert.throws(fn, e => e.code === code && e.at?.x === x && e.at?.y === y, code)
   rejects(() => compileImage({width: 1, height: 1, pixels: Uint8Array.of(BLACK)}), 'start-black')
   rejects(() => compileImage({width: 2, height: 1, pixels: Uint8Array.of(0, 1)}), 'cycle')
@@ -203,25 +205,26 @@ test('Differential fuzz: random straight-line programs match the browser exactly
 
 test('Differential fuzz: random pixel edits of the logo match the browser or are rejected', () => {
   const base = browserImage(read('dist/art/piet.png')), r = rng(7)
-  let compiled = 0, changed = 0
+  let compiled = 0, changed = 0, machines = 0
   for (let n = 0; n < 3000; n++) {
     const image = {...base, pixels: Uint8Array.from(base.pixels)}
     for (let k = 1 + r.int(3); k > 0; k--) image.pixels[r.int(256)] = r.int(20)
     let ir
     try { ir = compile(toPng(image)).ir } catch (e) { assert.ok(e instanceof CompileError, e.stack); continue }
     compiled++
-    if (ir.values.find(v => v.kind === 'const')?.value !== 5n) changed++
-    const t = trace(image)
+    if (ir.kind === 'machine') machines++
+    else if (ir.values.find(v => v.kind === 'const')?.value !== 5n) changed++
     for (const amount of [0n, 101n, r.u64()]) {
+      if (ir.kind === 'machine') { compareWithBrowser(assert, ir, image, [amount, 65n, 7n], `edit ${n}`); continue }
       const b = browser(image, amount)
-      assert.deepEqual(t.steps.map(actionText), b.actions)
+      assert.deepEqual(trace(image).steps.map(actionText), b.actions)
       const out = evaluate(ir, amount)
       if (!out.ok) continue
       assert.equal(b.error, '')
       assert.equal(out.text, b.output)
     }
   }
-  assert.ok(compiled > 1000 && changed > 50, `compiled ${compiled}, changed ${changed}`)
+  assert.ok(compiled > 1000 && changed > 50 && machines > 50, `compiled ${compiled}, changed ${changed}, machines ${machines}`)
 })
 
 test('Tracer agrees with the browser on white sliding and turning', () => {

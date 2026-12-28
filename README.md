@@ -53,13 +53,15 @@ flowchart LR
 | --- | --- |
 | **Decode** (`png.mjs`) | The PNG is untrusted input. Size, dimensions and bit depth are checked before any pixels are allocated. Colour-managed, animated and off-palette images are rejected. |
 | **Trace** (`trace.mjs`) | Follows the Piet specification for block selection, codel choosers, white slides and blocked exits. It is checked against the browser interpreter on thousands of random programs. |
-| **Lower** (`lower.mjs`) | Resolves the stack at compile time into straight-line SSA. Arithmetic is i128 with overflow checks, and division is floor division. Programs that need runtime control flow are rejected with the codel that caused it. |
+| **Lower** (`lower.mjs`) | Resolves the stack at compile time into straight-line SSA. Arithmetic is i128 with overflow checks, and division is floor division. This fast path handles pictures whose path never depends on data. |
+| **Machine** (`machine.mjs`) | For everything else (loops, Pointer, Switch, Roll, several reads), lists every reachable block-direction-chooser state and compiles them into a Rust `loop { match state }` over a fixed 64-value stack (`program/src/vm.rs`). It follows the browser's rules, including which instructions are skipped and the 10,000-step limit. It is checked against the browser interpreter on thousands of random looping programs. |
 | **Emit** (`emit.mjs`) | Writes `generated.rs`, which contains only value ids, integer literals and calls to fixed helpers, into a dependency-free program template. |
 
 The program identity is a pure function of the pixels. File names, timestamps and the input amount have no effect, and two lossless encodings of the same pixels compile to the same executable.
 
-**Supported today:** push, pop, add, subtract, multiply, divide and modulo by a non-zero constant, not, greater, duplicate, one numeric input, numeric output and newline output.
-**Rejected with a diagnostic:** pointer, switch, roll, character input, a second input, stack underflow, cycles, and more than 1,024 steps.
+**Supported today (developer preview, local validator only, not deployed):** all 17 Piet operations: push, pop, add, subtract, multiply, divide, modulo, not, greater, pointer, switch, duplicate, roll, read number, read character, write number and write character. Loops are supported. Pictures that were already supported compile to the same executables as before.
+**On-chain rules for looping pictures:** up to 16 u64 input words, read in order by Read number and Read character (one word is one character code); at most 10,000 steps; at most 64 stack values; numbers are checked i128; up to 32 numbers are returned. Characters are checked but not returned. A full 10,000-step run costs about 554,000 compute units (about 55 per step), so long loops need a higher compute-unit limit in the transaction.
+**Rejected with a diagnostic:** pictures that can never finish, never write a number, have more than 2,048 reachable states, or start on black. A settlement also needs a number of outputs the compiler can prove is fixed (see `backend/README.md`).
 
 ## Programs
 

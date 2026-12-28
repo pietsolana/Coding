@@ -8,7 +8,7 @@
 //! data. Anyone may call Distribute. The program takes the vault's balance above
 //! its rent-exempt minimum, runs the compiled calculation on it, checks that the
 //! outputs add up to exactly that amount, and moves the lamports to the compiled
-//! recipients. Nobody holds a key that can move vault funds anywhere else.
+//! recipients. Once the program is Permanent, no key can send vault funds anywhere else.
 //!
 //! Instructions (first byte is the tag):
 //!   0 Calculate   [0, amount: u64 LE]   no accounts      return: outputs
@@ -17,7 +17,7 @@
 #![cfg_attr(target_os = "solana", no_std)]
 
 mod generated;
-mod recipients;
+mod recipients; mod vm; // vm: the Piet machine for looping pictures, as in the calculator program
 #[cfg(target_os = "solana")]
 mod sys;
 
@@ -43,7 +43,7 @@ pub enum Fault {
     /// The vault holds nothing above its rent-exempt minimum.
     NothingToDistribute = 10,
     UnknownInstruction = 11,
-    RentUnavailable = 12,
+    RentUnavailable = 12, StepLimit = 13, StackLimit = 14, InputMissing = 15, OutputCount = 16, OutputLimit = 17, InvalidCharacter = 18, WhitePathLimit = 19, // 13-19: looping pictures (vm.rs), same codes as the calculator program. Kept on one line so line numbers below are unchanged.
 }
 
 #[inline(always)]
