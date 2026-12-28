@@ -1,0 +1,8 @@
+# Check out text with LF on every platform: build inputs and recorded
+# artifacts are compared byte for byte.
+* text=auto eol=lf
+*.png binary
+*.so binary
+*.webp binary
+*.woff binary
+*.woff2 binary
