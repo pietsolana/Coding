@@ -1,0 +1,23 @@
+[package]
+name = "piet-paypool"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Daily Paint Pay vault: operator payouts limited by an on-chain daily cap"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+# No dependencies, by design.
+[dependencies]
+
+[profile.release]
+opt-level = 3
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = false
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
