@@ -1,0 +1,226 @@
+{
+  "network": "local",
+  "genesis": "GKFiWRJvUU1Go1MifQwS5rU7rwE4y7FhRykdxzR2Qpgr",
+  "rpc": "http://127.0.0.1:18899",
+  "day": "2026-12-27",
+  "tokenMint": "3qiRmZb3B5CVKBSwShAEt3RM12fwHGA4cwiUaHomLpHY",
+  "supply": "1000000000",
+  "minHoldBps": 30,
+  "poolLamports": "50000000",
+  "payoutSignature": "5p4zD7F9feQTj23mozYDvuRcJpHqA6QyGbmGLPXYbjuJcRX84ANyQJcc1aadJEw1YG7LcHfRCW955ZHw4C6ArPQV",
+  "slot": 40,
+  "vault": {
+    "program": "7QVRD8FW1n8zojqZzunjxpWZ3oVdUcJDMsYntPKodaRn",
+    "executableSha256": "90aaad09a38d8c9827b0aced4e65fd6a6bf9dfa43d4c86b866488feb07ce80e2",
+    "executableBytes": 18048,
+    "vault": "2sJgDSdAWbbTv4ymCvF7Tm1VQAczw9XhDmVpdhRaNfRK",
+    "owner": "9VQMPKEudeE6saGhue2xdYMn4KeLBfGAPBFjbVShuu24",
+    "operator": "2n5Bc1YXNThaSMv1xntnLawa4dXQLavxUwXxPCxXba4P",
+    "day": "2026-12-26",
+    "payoutSignature": "3dHmmXXTehVBQNuCDqxbFk6BSWr65yhiG19AtrT2TtrYvHxoS63wXL8yDQYJLZwDLkTAA5RUCUE3wj61Ke4bD2bP"
+  },
+  "painters": {
+    "exactly": {
+      "wallet": "9isyjB5WV1hWBPJm5A3YJbtjuM9qXu4LdfUJkgFd2cJd",
+      "held": "3000000",
+      "paidLamports": "25000000"
+    },
+    "whale": {
+      "wallet": "DtQr6yjBisSaegJ8jtGhxrqt5zRV4QVcffBdQGybmw6z",
+      "held": "50000000",
+      "paidLamports": "25000000"
+    },
+    "justUnder": {
+      "wallet": "7EW9gxfcW82Xk5NP6tzf1dpxKD48RFSkFtS1yU3QDe3y",
+      "held": "2999999",
+      "paidLamports": "0"
+    },
+    "copycat": {
+      "wallet": "BVErzqQWTbTx3VFM6uPiP844ZWDvZGRbTptEdzV7wi1T",
+      "held": "5000000",
+      "paidLamports": "0"
+    }
+  },
+  "checks": [
+    {
+      "pass": true,
+      "what": "Token 3qiRmZb3B5CVKBSwShAEt3RM12fwHGA4cwiUaHomLpHY supply 1000000000",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "exactly: painting accepted (Read number, Duplicate, Push 5, Divide, Duplicate, Write number, Push 10, Write character, Subtract, Write number)",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "whale: painting accepted (Read number, Duplicate, Push 4, Divide, Duplicate, Write number, Push 10, Write character, Subtract, Write number)",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "justUnder: painting accepted (Read number, Duplicate, Push 3, Divide, Duplicate, Write number, Push 10, Write character, Subtract, Write number)",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "copycat: a re-encoded copy of the logo is refused as not new",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Today: 3 painters, pool 50000000 lamports",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "A wallet below 0.3% sees that it does not qualify yet",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "One transaction paid the day: 5p4zD7F9feQTj23mozYDvuRcJpHqA6QyGbmGLPXYbjuJcRX84ANyQJcc1aadJEw1YG7LcHfRCW955ZHw4C6ArPQV",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "exactly 0.3%: paid 0.025 SOL",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "5%: paid the same 0.025 SOL (equal split, not by holdings)",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "just under 0.3%: not paid",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "copycat: not paid",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Transaction read back from the chain at slot 40",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Running the payout again sends nothing",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "The public paid wall lists both payouts with their transaction and picture",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Each paid painting is served for the wall",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Vault program 7QVRD8FW1n8zojqZzunjxpWZ3oVdUcJDMsYntPKodaRn deployed and matches the pinned build (18048 bytes, sha256 90aaad09a38d8c98…)",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Vault created and initialised in one transaction: owner, operator, cap 0.03 SOL/day",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Initialising a vault without its own signature is refused",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Re-initialising the vault to take it over is refused",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "A day worth 0.05 SOL is refused before sending: over the 0.03 SOL daily cap",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "The owner raises the cap to 0.06 SOL/day",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Day 2026-12-26 paid from the vault: 0.025 SOL each (3dHmmXXTehVBQNuC…)",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "The vault paid the 0.05 SOL; the operator key paid only the 5,000-lamport fee",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "The program recorded 0.05 SOL spent today (day 20815)",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Operator key trying to pay out 0.010000001 SOL more today: OverDailyCap",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Any other key trying to pay: Unauthorised",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Operator key trying to withdraw: Unauthorised",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Operator key trying to raise its own cap: Unauthorised",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Paying exactly up to the cap is allowed (0.06 SOL spent today)",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "The owner withdraws 0.1 SOL (owner is not limited by the cap)",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Operator key trying to make itself owner: Unauthorised",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Handing the vault to an all-zero key is refused",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "The owner hands the vault to a new owner key",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "The old owner can no longer withdraw",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Withdrawing below the rent reserve is refused",
+      "detail": ""
+    }
+  ]
+}
