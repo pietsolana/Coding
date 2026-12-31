@@ -18,6 +18,7 @@
     "backend:validator": "bash backend/verify/local-validator.sh",
     "backend:wallet-flow": "node backend/verify/wallet-flow.mjs",
     "rewards:pay": "node backend/rewards/payout.mjs",
-    "backend:rewards-flow": "node backend/verify/rewards-flow.mjs"
+    "backend:rewards-flow": "node backend/verify/rewards-flow.mjs",
+    "mcp": "node backend/mcp/server.mjs"
   }
 }

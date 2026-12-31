@@ -1,0 +1,5 @@
+node_modules
+evidence
+backend/artifacts
+backend/deployments
+out

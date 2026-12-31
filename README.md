@@ -29,6 +29,7 @@ This project makes that practical:
 - **Verification**: rebuild any deployed program from its PNG with a pinned toolchain and compare it byte for byte, or inspect any program address on the Verify page.
 - **Daily Paint Pay**: a daily pool shared equally between holders who paint a program nobody has painted before, paid from a vault whose daily limit is enforced on-chain.
 - **A tool for AI assistants**: a read-only MCP server that lets assistants inspect, run, compile and verify paintings. It never signs.
+- **A home page that runs**: everything that moves on it is the interpreter running a real picture, including a live picture painted by Solana mainnet itself and a public wall of paintings people have hung.
 
 ## One pixel, a different program
 
@@ -55,6 +56,20 @@ The only difference is the pixel at (8, 2). Repainting it shrinks the light mage
     <td>This 8 × 6 ring is a countdown. Each lap around the colours prints the next number; when the count reaches zero, a Pointer turns the path out of the ring.<br><br><code>5 → 5, 4, 3, 2, 1</code> in 112 steps.<br><br>Loops, Pointer, Switch, Roll, several inputs and characters all compile to Solana and give the same answers on-chain as in the browser.</td>
   </tr>
 </table>
+
+## The page is the program
+
+Every animation on the home page is the reference interpreter running a real PNG, never decoration:
+
+| Piece | What really happens |
+| --- | --- |
+| **Hero strip** | The bottom of the rainbow is a 42 × 2 program (`dist/art/strip.png`). The pointer walks it, prints `PIET` and stops. |
+| **Loop card** | A countdown ring runs live. Click any pixel to repaint it and the program re-runs and says what changed. |
+| **Gallery** | Hovering a work runs its PNG, with a bar per step and the real output. |
+| **Your name, as a program** | Generates a picture that prints what you type (`dist/namecode.js`), runs it, and only offers it when the output matches exactly. |
+| **Solana is painting** | One square per Solana mainnet slot: the colour is the slot's leader, a skipped slot is black (a wall in Piet). Every 128 slots the picture is run with its first slot as input. Read-only calls to a public node. |
+| **The wall** | Paintings people chose to hang (`backend/wall/`), each run in the browser, one at a time. |
+| **Footer** | Counts the interpreter steps actually run on the page. |
 
 ## How the compiler works
 
@@ -184,6 +199,7 @@ npm run backend:settlement   # the fee-split vault on a private local validator 
 | `backend/compiler/` | PNG decoder, tracer, straight-line lowering, state-machine compiler and Rust emitter |
 | `backend/program/` | The dependency-free calculator program template and loop runtime (Rust) |
 | `backend/settlement/` | The fee-split vault program template (Rust) |
+| `backend/wall/` | The public wall: hangs a painting once, runs it, limits floods; the owner can hide paintings |
 | `backend/deploy/` | Deploy, verify and operate programs; refuses mainnet without confirmation |
 | `backend/verify/` | Local-validator checks and the deploy rehearsal |
 | `backend/artifacts/` | Recorded builds and results from the last local run |
