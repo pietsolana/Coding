@@ -24,11 +24,16 @@ Paint a program in pixels, run it in the browser, and compile the exact same pic
 This project makes that practical:
 
 - **A studio** for painting, stepping through and running Piet programs in the browser, with PNG import and export. It needs no server and no wallet.
-- **A compiler** that reads the actual pixels of a PNG and emits a Solana (sBPF) program with the same behaviour. All 17 Piet commands compile, including loops.
+- **Two compilers** that read the actual pixels of a PNG and emit a Solana (sBPF) program with the same behaviour. All 17 Piet commands compile, including loops. One goes through Rust and the pinned Solana toolchain; the other writes sBPF machine code directly in JavaScript, with no Rust and no LLVM, and also runs in the browser, so the studio shows a picture's machine code changing as you paint.
+- **Refuse to build**: the studio will not build or deploy a fee split that would lose or overpay a single lamport. It shows the amount that breaks it and lights up the colour blocks to blame.
 - **On-chain programs** compiled from pictures: pure calculators, and fee splitters that pay out to recipients fixed in the executable. Fee splits are permanent by default.
+- **Pictures that earn**: a share vault where the percentages come from the pixels and can never change, but each share is a one-of-one token. The vault pays whoever holds the token, so selling it sells that slice of the income.
+- **One program for any picture**: a single Piet machine on Solana (the easel). Upload a painting's pixels once, seal them so they can never change, then send inputs and the program walks the colours itself. No compiler and no new deploy per drawing.
 - **Verification**: rebuild any deployed program from its PNG with a pinned toolchain and compare it byte for byte, or inspect any program address on the Verify page.
+- **The Piet Index**: every known Piet program shown as its painting, with a Run button and a badge from rebuilding it: match, match but changeable, differs or gone.
+- **AI paints programs**: ask for a 70/30 split, a name, a countdown or a sum, and get a working picture that has been run, and for splits compiled, before you see it.
 - **Daily Paint Pay**: a daily pool shared equally between holders who paint a program nobody has painted before, paid from a vault whose daily limit is enforced on-chain.
-- **A tool for AI assistants**: a read-only MCP server that lets assistants inspect, run, compile and verify paintings. It never signs.
+- **A tool for AI assistants**: a read-only MCP server that lets assistants inspect, run, compile, verify and paint programs, and trace a failed transaction back to the colour block that caused it. It never signs.
 - **A home page that runs**: everything that moves on it is the interpreter running a real picture, including a live picture painted by Solana mainnet itself and a public wall of paintings people have hung.
 
 ## One pixel, a different program
@@ -83,6 +88,9 @@ flowchart LR
     M --> E
     E --> F[cargo-build-sbf<br/>pinned toolchain]
     F --> G[sBPF v3<br/>executable]
+    D --> S[Direct sBPF<br/>JavaScript, no LLVM]
+    M --> S
+    S --> G
 ```
 
 | Stage | What it guarantees |
@@ -92,6 +100,7 @@ flowchart LR
 | **Lower** (`lower.mjs`) | Resolves the stack at compile time into straight-line SSA. Arithmetic is i128 with overflow checks, and division is floor division. This fast path handles pictures whose path never depends on data. |
 | **Machine** (`machine.mjs`) | For everything else (loops, Pointer, Switch, Roll, several reads), lists every reachable block-direction-chooser state and compiles them into a Rust `loop { match state }` over a fixed 64-value stack (`program/src/vm.rs`). It follows the browser's rules, including which instructions are skipped and the 10,000-step limit. It is checked against the browser interpreter on thousands of random looping programs. |
 | **Emit** (`emit.mjs`) | Writes `generated.rs`, which contains only value ids, integer literals and calls to fixed helpers, into a dependency-free program template. |
+| **Direct sBPF** (`compiler/sbpf/`) | The second backend. Assembles the same lowered program straight into an sBPF v3 ELF in plain JavaScript: same instruction data, outputs and error codes as the Rust build, deterministic bytes, and a compiler version recorded in the manifest so verify rebuilds with the same one. Loop programs come out about 4× smaller and cost about half the compute units. The Rust path is the default for now (`--backend sbpf` selects this one). |
 
 The program identity is a pure function of the pixels. File names, timestamps and the input amount have no effect, and two lossless encodings of the same pixels compile to the same executable.
 
@@ -107,6 +116,8 @@ The program identity is a pure function of the pixels. File names, timestamps an
 | --- | --- | --- |
 | **Calculator** | Takes the input words as instruction data and returns one u64 per printed number. Moves no funds. | Fee splitter: 720 bytes, 124 compute units |
 | **Settlement** | Fees accumulate in a program-owned vault. Anyone can trigger *distribute*, which runs the compiled rule on the vault balance and pays recipients whose addresses are compiled into the executable. It refuses to move funds unless the outputs add up to exactly the amount available. | Distribute: a few hundred compute units for a straight-line split, about 5,250 for a three-way looping split |
+| **Share vault** | Like settlement, but each share is paid to the current holder of that share's one-of-one SPL token (supply 1, no mint or freeze authority). Distribute is permissionless and conserves every lamport; a share whose holder cannot be paid is skipped and its part stays reserved for it. | 16,616 bytes, no dependencies |
+| **Easel** | One program that runs any picture. A canvas account holds the codels; *Seal* finds the colour blocks on-chain, stores the picture's SHA-256 and freezes it; *Run* executes it exactly like the browser interpreter and returns the numbers it writes. | About 162 compute units per step; pictures up to 256 × 256 |
 | **Pay vault** | Holds the Daily Paint Pay budget. The owner key can withdraw, reconfigure and hand over ownership; the payout key can only pay, and never more than the daily cap by the chain's own clock. | 96-byte account, no dependencies |
 
 Fee splits are deployed **permanent** by default: after deployment no key, including the deployer's, can change where the money goes. Upgradeable is an explicit opt-in.
@@ -146,6 +157,10 @@ claude mcp add piet -- node backend/mcp/server.mjs
 | `is_new` | Whether the program has been submitted to Daily Paint Pay before |
 | `verify_program` | Reads a program address and compares it with a PNG |
 | `explain_error` | Names the program fault behind a failed transaction |
+| `paint_program` | Paints a working picture from a plain request and proves it before returning the PNG |
+| `explain_failure` | Points a failed transaction at the colour block, step and fix |
+
+It also offers prompts (`write_program`, `verify_deployment`, `review_program`) and reference resources.
 
 It only calls read-only RPC methods. It cannot sign, send transactions or read key files.
 
@@ -159,14 +174,21 @@ It only calls read-only RPC methods. It cannot sign, send transactions or read k
 | Deploy and verify from a user's wallet | Verified on a private local validator |
 | Daily Paint Pay | Verified on a private local validator with a real SPL token |
 | Internal security review of the vaults and payout job | Done; fixes applied and covered by tests |
+| Refuse to build (studio blocks fee splits that lose or overdraw lamports, with a counterexample) | Works in the browser; the settlement program also refused both non-conserving pictures on a private local validator |
+| Heartbeat (`GET /api/live`, hero badges, roadmap numbers) | Works locally; falls back to `dist/proof.json` from committed evidence |
+| Benchmark: 80/20 split from the PNG vs the same split hand-written in Rust | Measured on a private local validator: 720 vs 672 bytes, 124 vs 118 compute units, same answers for 8 amounts (`node backend/verify/bench.mjs --measure`) |
+| Direct sBPF compiler and live machine-code view | Verified on a private local validator: 694 of 694 transactions matched the interpreter, 153 of 153 matched the Rust builds |
+| Easel (one program for any picture) | Verified on a private local validator: 152 checks, 0 failures |
+| Share vault (pictures that earn) | Verified on a private local validator: 48 of 48 checks, 24 attacks refused |
+| AI paints programs and the Piet Index | Work in the browser and through the MCP server; Index badges verified on a private local validator |
 | Outside audit | Planned, before real funds |
-| Devnet examples | Next |
+| Local validator, then mainnet | Next. There is no devnet stage: examples are proven on a private local validator, then deployed to mainnet |
 | Mainnet deployment | Not deployed |
 | Project token | Does not exist yet |
 
 Nothing in this repository claims a live deployment. When a program is deployed, its address, deploy transaction and verification result will be listed here.
 
-**Last full run:** 174 of 174 local-validator transactions matched the interpreter, 84 of 84 backend tests with real sBPF builds, 36 of 36 Daily Paint Pay checks and 93 of 93 browser checks. Parts of the code are still being published to this repository.
+**Last full run (31 December 2026):** 174 of 174 local-validator transactions matched the interpreter, 130 of 130 backend tests with real sBPF builds, 694 of 694 direct-sBPF transactions, 152 easel checks, 48 of 48 share-vault checks, 36 of 36 Daily Paint Pay checks, 16 of 16 wallet checks and 105 of 105 browser checks. Parts of the code are still being published to this repository.
 
 ## Getting started
 
@@ -188,8 +210,12 @@ Compiling a picture to an sBPF executable also needs the pinned Solana toolchain
 
 ```sh
 node backend/cli.mjs compile dist/art/piet.png --out out/   # crate, manifest and instruction listing
+node backend/cli.mjs compile dist/art/piet.png --out out/ --backend sbpf   # executable straight from the pixels, no Rust
+node backend/paint/index.mjs "70/30 split" split.png          # paint a working program from a plain request
 npm run backend:verify       # build and run every example on a private local validator (WSL)
 npm run backend:settlement   # the fee-split vault on a private local validator (WSL)
+node backend/verify/shares-flow.mjs   # the share vault on a private local validator (WSL)
+bash backend/easel/local-run.sh       # the easel on a private local validator (WSL)
 ```
 
 ## Repository layout
@@ -197,8 +223,15 @@ npm run backend:settlement   # the fee-split vault on a private local validator 
 | Path | Contents |
 | --- | --- |
 | `backend/compiler/` | PNG decoder, tracer, straight-line lowering, state-machine compiler and Rust emitter |
+| `backend/compiler/sbpf/` | The direct sBPF backend: assembler, ELF writer, code generator and a small VM for tests |
 | `backend/program/` | The dependency-free calculator program template and loop runtime (Rust) |
 | `backend/settlement/` | The fee-split vault program template (Rust) |
+| `backend/shares/` | The share vault: program, client and review notes |
+| `backend/easel/` | The one-program-for-any-picture machine: program, client and review notes |
+| `backend/paypool/`, `backend/rewards/` | The Daily Paint Pay vault program and payout job |
+| `backend/paint/` | Paints working programs from plain requests |
+| `backend/index/` | The Piet Index scanner and API |
+| `backend/mcp/`, `backend/service/` | The MCP server and the HTTP service |
 | `backend/wall/` | The public wall: hangs a painting once, runs it, limits floods; the owner can hide paintings |
 | `backend/deploy/` | Deploy, verify and operate programs; refuses mainnet without confirmation |
 | `backend/verify/` | Local-validator checks and the deploy rehearsal |
