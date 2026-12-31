@@ -1,0 +1,47 @@
+/* Daily pay additions: today's board, the check-before-wallet rows and painting cards. New classes only. */
+.daily-panel .dp-checks{display:grid;gap:6px;margin:12px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--faint)}
+.daily-panel .dp-checks[hidden]{display:none}
+.daily-panel .dp-checks div{display:flex;justify-content:space-between;gap:12px;font-size:.92rem}
+.daily-panel .dp-checks dt{color:var(--mute)}
+.daily-panel .dp-checks dd{margin:0;font-weight:650;text-align:right}
+.daily-panel .dp-yes{color:#0b7a3e}.daily-panel .dp-no{color:#c0182e}
+.daily-panel .dp-why:empty,.daily-panel .dp-token:empty{display:none}
+.daily-panel .dp-check{margin-top:10px}
+.daily-panel .dp-check[hidden]{display:none}
+
+.paid-board{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:22px}
+.paid-board:empty{display:none}
+.paid-board-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.paid-board-head h3{margin:0;font-size:1.1rem;letter-spacing:-.03em;font-weight:660}
+.paid-board-head span{color:var(--mute);font:.86rem var(--mono)}
+.paid-board-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.paid-board-grid div{background:var(--faint);border-radius:12px;padding:14px 16px;min-width:0}
+.paid-board-grid strong{display:block;font-size:clamp(1.15rem,2vw,1.6rem);letter-spacing:-.04em;font-weight:660;line-height:1.15;font-variant-numeric:tabular-nums}
+.paid-board-grid span{color:var(--mute);font-size:.88rem}
+.paid-board-yday{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px;color:var(--mute);font-size:.9rem}
+.paid-board-yday div{display:flex;flex-wrap:wrap;gap:8px}
+.paid-board-yday img{display:block;width:48px;height:48px;border-radius:8px;image-rendering:pixelated;background:var(--faint)}
+.paid-board-yday em{font-style:normal}
+.paid-board-off{margin:0;color:var(--mute)}
+.paid-pic{grid-row:span 2;display:block;line-height:0}
+
+.paid-card{margin-bottom:22px}
+.paid-card[hidden]{display:none}
+.paid-card-inner{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 28px;align-items:start;border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--paper,#fff)}
+.paid-card-close{grid-column:1/-1;font-size:.9rem;color:var(--blue)}
+.paid-card-msg{grid-column:1/-1;margin:0;color:var(--mute)}
+.paid-card-art{background:var(--faint);border-radius:14px;padding:16px;line-height:0}
+.paid-card-art img{image-rendering:pixelated;image-rendering:crisp-edges;max-width:100%;height:auto}
+.paid-card-text h3{margin:0 0 4px;font-size:1.3rem;letter-spacing:-.04em;font-weight:660}
+.paid-card-meta{margin:0 0 14px;color:var(--mute);font-size:.9rem}
+.paid-card-meta code{font-family:var(--mono)}
+.paid-card-run{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:.9rem}
+.paid-card-run input{width:9ch;font:inherit;font-family:var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+.paid-card-out{margin:10px 0 14px;padding:10px 12px;border-radius:10px;background:var(--faint);font:1.05rem var(--mono);white-space:pre-wrap;min-height:2.6em}
+.paid-card-pay{margin:0 0 14px}
+.paid-card-pay a{color:var(--blue)}
+.paid-card-actions{display:flex;flex-wrap:wrap;gap:8px}
+.paid-card-note{margin:8px 0 0;color:var(--mute);font-size:.88rem;word-break:break-all}
+.paid-card-note:empty{display:none}
+@media(max-width:800px){.paid-board-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.paid-card-inner{grid-template-columns:minmax(0,1fr);padding:16px}.paid-card-art{justify-self:start}}

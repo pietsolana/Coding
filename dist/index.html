@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Piet — Code with pixels</title>
+  <meta name="description" content="Make pixel art that runs. Draw, run and download Piet programs as real PNG files in a browser-based studio. Explore the plans for Piet on Solana.">
+  <link rel="icon" type="image/svg+xml" href="art/logo.svg">
+  <link rel="preload" href="fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="art/p.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="additions.css">
+  <link rel="stylesheet" href="rewards.css">
+  <link rel="stylesheet" href="wow.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-pen" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M16 1h4v2h2v2h1v3h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2H9v2H2v-7h2v-2h2v-2h2V9h2V7h2V5h2V3h2zM4 16v4h4v-2H6v-2zm10-9v2h2v2h2V9h-2V7zm2-2v2h2v2h2V7h-2V5z"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path fill="currentColor" d="M19 1h4v4h-2v3h-2v2h-2v2h-2v2h-2v1h-1v-2h-2v-2H8v-1h2V8h2V6h2V4h3V2h2zM6 12h2v2h2v2h2v3h-2v2H7v1H1v-2h2v-3h1v-3h2z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3.8A1.8 1.8 0 0 1 7.7 2.2l13.4 8.3a1.8 1.8 0 0 1 0 3L7.7 21.8A1.8 1.8 0 0 1 5 20.2Z"/></symbol>
+  <symbol id="i-playline" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path fill="currentColor" d="M10 8l6 4-6 4z"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path fill="currentColor" d="M2 9h4V7h2V5h2V3h2v18h-2v-2H8v-2H6v-2H2zM15 8h2v2h-2zm6 0h2v2h-2zm-4 2h4v4h-4zm-2 4h2v2h-2zm6 0h2v2h-2z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path fill="currentColor" d="M2 9h4V7h2V5h2V3h2v18h-2v-2H8v-2H6v-2H2zM15 8h2v2h-2zm2 2h2v4h-2zm-2 4h2v2h-2zm3-10h2v2h-2zm2 2h2v3h-2zm2 3h2v6h-2zm-2 6h2v3h-2zm-2 3h2v2h-2z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 5l14 14m0-14L5 19"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 5h20M2 12h20M2 19h20"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h18l-4 4H1zm-4 7h18l4 4H5zm4 7h18l-4 4H1z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path fill="currentColor" d="M2 2h8v8H2zm12 0h8v8h-8zM2 14h8v8H2zm12 0h8v8h-8z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 6l-6 6 6 6m10-12 6 6-6 6m-3-15-4 18"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" fill="none" d="M4 3h12l4 4v14H4zM8 3v6h8V3M8 21v-7h8v7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1zm10 1v14"/></symbol>
+</svg>
+<a href="#content" class="skip">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="#home" aria-label="Piet home"><img src="art/logo.svg" width="32" height="36" alt="">Piet</a>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="#how">How it works</a><a href="#gallery">Gallery</a><a href="#paid">Daily pay</a><a href="#solana">Solana</a><a href="#verify">Verify</a><a href="#docs">Docs</a>
+    </nav>
+    <div class="head-tools">
+      <button class="audio-btn" id="sound" type="button" title="Turn sound on" aria-label="Turn sound on" aria-pressed="false"><svg class="icon"><use href="#i-audio"/></svg></button>
+      <a class="btn dark compact" href="#studio"><svg class="icon"><use href="#i-brush"/></svg>Open studio</a>
+      <button class="menu-btn" aria-expanded="false" aria-label="Menu" aria-controls="nav"><svg class="icon"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="content">
+  <div id="home">
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <a class="hero-pill" href="#loops"><b>New</b>Loops and all 17 commands now compile to Solana<svg class="icon"><use href="#i-play"/></svg></a>
+          <h1 id="headline">Code with<img src="art/pixels.svg" width="431" height="120" alt="pixels."></h1>
+          <p>In Piet, the image is the program. Paint with pixels, run your code in the browser and save it as a PNG.</p>
+          <div class="actions">
+            <a class="btn primary" href="#studio" id="paint"><svg class="icon"><use href="#i-pen"/></svg>Start painting</a>
+            <a class="btn outline" href="#how"><svg class="icon"><use href="#i-playline"/></svg>How it works</a>
+          </div>
+        </div>
+        <div class="hero-art" id="exhibit">
+          <div class="scene">
+            <div class="shade"></div>
+            <span class="space a"><img alt="" src="art/b-Y.webp"></span>
+            <span class="space b"><img alt="" src="art/b-C.webp"></span>
+            <span class="space c"><img alt="" src="art/b-P.webp"></span>
+            <span class="space d"><img alt="" src="art/b-V.webp"></span>
+            <span class="space e"><img alt="" src="art/b-G.webp"></span>
+            <span class="space f"><img alt="" src="art/b-O.webp"></span>
+            <i class="twinkle t1"></i><i class="twinkle t2"></i><i class="twinkle t3"></i>
+            <button type="button" id="sculpture" class="sculpture" aria-label="Show next sculpture">
+              <img src="art/p.webp" id="statue" fetchpriority="high" width="1000" height="1000" alt="A letter P built from glossy, multicoloured cubes">
+            </button>
+            <span class="mouse-pixel"><img src="art/cursor.svg" alt=""><i></i></span>
+          </div>
+          <div class="switcher" role="group" aria-label="Choose a sculpture and its starter program">
+            <button type="button" aria-pressed="true" data-art="p" aria-label="Piet logo" title="Piet logo"><img src="art/ico-p.svg" alt=""></button>
+            <button type="button" aria-pressed="false" data-art="heart" aria-label="Heart" title="Heart"><img src="art/ico-heart.svg" alt=""></button>
+            <button type="button" aria-pressed="false" data-art="bot" aria-label="Robot" title="Robot"><img src="art/ico-bot.svg" alt=""></button>
+            <button type="button" aria-pressed="false" data-art="flower" aria-label="Flower" title="Flower"><img src="art/ico-flower.svg" alt=""></button>
+          </div>
+        </div>
+      </div>
+      <div class="spectrum" aria-hidden="true"><canvas id="frieze"></canvas></div>
+    </section>
+    <section class="wrap feature section" id="how">
+      <div class="feature-intro">
+        <div class="kicker"><svg class="icon"><use href="#i-code"/></svg>How it works</div>
+        <h2>The logo is<br> the code.</h2>
+        <p>Our P is a 16 × 16 pixel program that splits a fee between a creator and their community. Change one pixel and the split changes.</p>
+        <p class="note">The calculation runs locally. No funds move.</p>
+        <button type="button" class="btn primary flip" aria-pressed="false"><svg class="icon"><use href="#i-pen"/></svg><span>Change one pixel</span></button>
+      </div>
+      <div class="example">
+        <div class="example-top"><div><img src="art/ico-p.svg" alt=""> <span id="filename">piet.png</span></div><a id="example-save" href="art/piet.png" download="piet.png"><svg class="icon"><use href="#i-save"/></svg>Save PNG</a></div>
+        <div class="example-grid">
+          <div class="live-p"><div class="source-area">
+            <canvas width="16" height="16" id="p-logo" aria-label="Source pixels of Piet's fee splitter"></canvas>
+            <button class="flip" id="hotspot" aria-label="Change the highlighted pixel" title="Change the highlighted pixel" aria-pressed="false"></button>
+          </div></div>
+          <div class="calc">
+            <label for="amount">Fee amount</label>
+            <div class="amount-box"><input id="amount" value="100" maxlength="6" type="text" inputmode="numeric" autocomplete="off" aria-describedby="fee-note"><span>units</span></div>
+            <div class="result" aria-live="polite">
+              <span>Creator</span><output id="creator" for="amount"></output>
+              <span>Community</span><output id="community" for="amount"></output>
+            </div>
+            <div class="split-bar"><span></span></div>
+            <div id="fee-note"></div>
+          </div>
+        </div>
+        <div class="example-bottom"><span>16 × 16 px</span><a id="inspect" href="#studio/p"><svg class="icon"><use href="#i-grid"/></svg>Edit in studio</a></div>
+      </div>
+    </section>
+    <section class="loops section" id="loops" aria-labelledby="loops-title">
+      <div class="wrap feature">
+        <div class="feature-intro reveal">
+          <div class="kicker"><svg class="icon"><use href="#i-code"/></svg>New · Loops</div>
+          <h2 id="loops-title">Pictures that<br> go round.</h2>
+          <p>This 8 × 6 ring is a countdown. Each lap around the colours prints the next number, then the program finds the way out. Loops, Pointer, Switch, Roll and all 17 Piet commands now compile to Solana.</p>
+          <p class="note">Running live in your browser with the same interpreter as the studio.</p>
+          <div class="loop-stats" id="loop-stats">
+            <div><b data-count="17">17</b><span>of 17 Piet commands</span></div>
+            <div><b data-count="174">174</b><span>test transactions matched</span></div>
+            <div><b data-count="720">720</b><span>bytes for the fee splitter</span></div>
+            <div><b data-count="124">124</b><span>compute units per split</span></div>
+          </div>
+        </div>
+        <div class="example loop-card reveal">
+          <div class="example-top"><div><img src="art/ico-p.svg" alt=""> <span>loop.png</span></div><span class="loop-live"><i></i>Live</span></div>
+          <div class="loop-grid">
+            <div class="loop-stage"><canvas id="loop-canvas" width="8" height="6" aria-label="An 8 by 6 pixel Piet program shaped like a ring"></canvas><canvas id="loop-fx" aria-hidden="true"></canvas></div>
+            <div class="loop-side">
+              <label class="loop-label">Count down from</label>
+              <div class="loop-input"><button type="button" id="loop-less" aria-label="Fewer">−</button><output id="loop-n">5</output><button type="button" id="loop-more" aria-label="More">+</button></div>
+              <div class="loop-label">Output</div>
+              <div class="loop-out" id="loop-out" aria-live="polite"></div>
+              <div class="loop-label">Stack</div>
+              <div class="loop-stack" id="loop-stack"></div>
+              <div class="loop-action" id="loop-action">Start</div>
+            </div>
+          </div>
+          <div class="example-bottom"><span id="loop-meta">Lap 0 · 0 steps</span><a href="#docs/solana"><svg class="icon"><use href="#i-book"/></svg>What compiles</a></div>
+        </div>
+      </div>
+    </section>
+    <div class="proof-band" aria-label="What is proven">
+      <div class="proof-track">
+        <span>Byte-for-byte verified</span><span>Reproducible builds</span><span>Fee splits permanent by default</span><span>17 of 17 commands</span><span>Loops on Solana</span><span>Your wallet deploys, not ours</span><span>Read-only AI tool</span><span>No keys on our servers</span>
+        <span aria-hidden="true">Byte-for-byte verified</span><span aria-hidden="true">Reproducible builds</span><span aria-hidden="true">Fee splits permanent by default</span><span aria-hidden="true">17 of 17 commands</span><span aria-hidden="true">Loops on Solana</span><span aria-hidden="true">Your wallet deploys, not ours</span><span aria-hidden="true">Read-only AI tool</span><span aria-hidden="true">No keys on our servers</span>
+      </div>
+    </div>
+    <section id="gallery" class="gallery-section section">
+      <div class="wrap">
+        <div class="kicker"><svg class="icon"><use href="#i-grid"/></svg>Gallery</div>
+        <div class="gallery-heading"><h2>Art you can run.</h2><p>Pick a program to open it in the studio.</p></div>
+        <div id="works"></div>
+      </div>
+    </section>
+    <section class="yours section" id="yours" aria-labelledby="yours-title">
+      <div class="wrap feature">
+        <div class="feature-intro reveal">
+          <div class="kicker"><svg class="icon"><use href="#i-pen"/></svg>Make one</div>
+          <h2 id="yours-title">Your name,<br> as a program.</h2>
+          <p>Type up to 16 characters. Piet paints a picture that prints them, then runs it right here to prove it works. Keep the PNG and open it in the studio or any Piet interpreter.</p>
+          <p class="note">Each letter is built from blocks: their sizes multiply and add up to the letter’s code. Black rows are walls that steer the pointer down the picture.</p>
+        </div>
+        <div class="example name-card reveal">
+          <div class="example-top"><div><img src="art/ico-p.svg" alt=""> <span id="name-file">piet.png</span></div><span id="name-size" class="name-size"></span></div>
+          <form class="name-form" id="name-form" autocomplete="off">
+            <label for="name-in" class="loop-label">Your text</label>
+            <div class="name-row"><input id="name-in" maxlength="16" value="Piet" spellcheck="false" aria-describedby="name-msg"><button class="btn primary" type="submit"><svg class="icon"><use href="#i-play"/></svg>Paint it</button></div>
+            <p class="name-msg" id="name-msg" aria-live="polite"></p>
+          </form>
+          <div class="name-stage"><canvas id="name-png" aria-label="The generated Piet program"></canvas><canvas id="name-fx" aria-hidden="true"></canvas></div>
+          <div class="name-out" id="name-out" aria-live="polite"></div>
+          <div class="example-bottom"><span id="name-meta">Ready</span><span class="name-actions"><button type="button" id="name-hang" hidden><svg class="icon"><use href="#i-grid"/></svg>Hang on the wall</button><a id="name-save" href="#" download="piet.png"><svg class="icon"><use href="#i-save"/></svg>Download PNG</a></span></div>
+        </div>
+      </div>
+    </section>
+    <section class="wall section" id="wall" aria-labelledby="wall-title">
+      <div class="wrap">
+        <div class="kicker"><svg class="icon"><use href="#i-grid"/></svg>The wall</div>
+        <div class="gallery-heading"><h2 id="wall-title">Painted by people.</h2><p>Every painting here was hung by someone. One at a time, each one runs.</p></div>
+        <div id="wall-grid" class="wall-grid" aria-live="polite"></div>
+        <p id="wall-note" class="wall-note">Loading the wall…</p>
+      </div>
+    </section>
+    <section id="paid" class="paid-section section">
+      <div class="wrap">
+        <div class="kicker"><svg class="icon"><use href="#i-brush"/></svg>Daily pay</div>
+        <div class="gallery-heading"><h2>Paid to painters.</h2><p id="paid-sub">Paint something new each day and share the daily pool.</p></div>
+        <div id="paid-card" class="paid-card" aria-live="polite" hidden></div>
+        <div id="paid-board" class="paid-board"></div>
+        <div id="paid-stats" class="paid-stats"></div>
+        <div id="paid-list" class="paid-list"></div>
+        <a class="btn dark compact paid-cta" href="#studio/blank"><svg class="icon"><use href="#i-brush"/></svg>Paint today’s entry</a>
+      </div>
+    </section>
+    <section class="live section" id="live" aria-labelledby="live-title">
+      <div class="wrap feature">
+        <div class="feature-intro reveal">
+          <div class="kicker"><i class="live-dot"></i>Live · Solana mainnet</div>
+          <h2 id="live-title">Solana is<br> painting.</h2>
+          <p>Every slot on Solana mainnet adds one square. Its colour comes from the validator that led the slot, so each four-slot turn paints a block. A skipped slot is black, which in Piet is a wall. Every 128 slots the picture is finished, and our interpreter runs it with its first slot number as the input.</p>
+          <p class="note">Read-only requests to a public mainnet node. The colours are our mapping; the slots, leaders and skips are real.</p>
+        </div>
+        <div class="example live-card reveal">
+          <div class="example-top"><div><span class="live-badge"><i></i>Live</span> <span id="live-now-label">Connecting to mainnet…</span></div></div>
+          <div class="live-grid">
+            <div><canvas id="live-now" class="live-canvas" aria-label="The picture Solana is painting now"></canvas></div>
+            <div class="live-side">
+              <div class="loop-label" id="live-last-label">Last finished picture</div>
+              <canvas id="live-last" class="live-canvas small" aria-label="The last finished picture, running"></canvas>
+              <div class="loop-stack" id="live-stack"></div>
+              <p class="live-result" id="live-result" aria-live="polite">Waiting for the first finished picture.</p>
+            </div>
+          </div>
+          <div class="example-bottom"><span id="live-status" class="live-status">Starts when you scroll here</span><a href="#verify"><svg class="icon"><use href="#i-sol"/></svg>Verify a program</a></div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap solana section" id="solana">
+      <div class="sol-picture"><img src="art/sol.webp" width="816" height="816" loading="lazy" alt="Solana symbol in turquoise, blue and violet blocks"></div>
+      <div class="sol-copy">
+        <div class="kicker"><svg class="icon"><use href="#i-sol"/></svg>Piet on Solana</div>
+        <h2>From PNG<br> to Solana.</h2>
+        <p>Our goal is to turn a drawing into a Solana program anyone can verify from the original PNG.</p>
+        <div class="stages">
+          <details><summary>Browser interpreter <span>Available</span></summary><p>Paint and run Piet locally. Download the PNG, reopen it in the studio or test it with another Piet interpreter.</p></details>
+          <details><summary>Solana compiler <span>Developer preview</span></summary><p>Piet programs, including loops and all 17 commands, compile into Solana programs. They run and settle on a local test validator. The studio shows whether your drawing fits the compiler.</p></details>
+          <details><summary>Onchain verification <span>Ready, not deployed</span></summary><p>Rebuild a program from its original PNG and compare it with the executable at a Solana address. No Piet program is live on a public network yet.</p></details>
+        </div>
+        <div class="roadmap">
+          <h3>Roadmap</h3>
+          <div class="stages">
+            <details><summary>Compiler and local verification <span data-state="done">Done</span></summary><p>Piet programs compile to reproducible Solana programs. Each build is checked byte for byte against the PNG on a private local validator.</p></details>
+            <details><summary>Deploy from this page with your wallet <span data-state="done">Done</span></summary><p>Your own wallet uploads and creates the program. Tested on a private local validator. Nothing has been deployed to a public network.</p></details>
+            <details><summary>Daily pay vault with an onchain daily cap <span data-state="done">Done locally</span></summary><p>The vault program refuses any payout above its daily cap. Tested on a private local validator only.</p></details>
+            <details><summary>Loops and all 17 Piet commands <span data-state="done">Done locally</span></summary><p>Loops, Pointer, Switch, Roll, several inputs and characters compile and run on a private local validator, checked against this site’s interpreter.</p></details>
+            <details><summary>Independent review of the vault programs <span data-state="active">In progress</span></summary><p>An internal review by a separate reviewer is done and its fixes are in. An outside review of the settlement and Daily pay vault programs comes before they handle real funds.</p></details>
+            <details><summary>Devnet examples <span>Next</span></summary><p>Deploy the example programs to devnet so anyone can rebuild them from the PNG and check them on the <a href="#verify">Verify</a> page.</p></details>
+            <details><summary>Mainnet <span>Planned</span></summary><p>Only after the review and the devnet examples. No Piet program is live on mainnet.</p></details>
+            <details><summary>Token <span>Planned</span></summary><p>No Piet token exists yet. Treat any token that claims to be Piet’s as unofficial.</p></details>
+          </div>
+          <p class="roadmap-note">Last verified 28 December 2026 on a private local validator. <a href="https://github.com/pietsolana/Coding" target="_blank" rel="noopener">Evidence on GitHub</a></p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div hidden id="studio"></div>
+  <div hidden id="docs"></div>
+  <div hidden id="verify"></div>
+</main>
+<footer class="site-foot">
+  <div class="wrap footer-row">
+    <a class="brand" aria-label="Piet home" href="#home"><img src="art/logo.svg" width="32" height="36" alt="">Piet</a>
+    <nav aria-label="Footer"><a href="#studio">Studio</a><a href="#gallery">Gallery</a><a href="#docs">Docs</a><a href="#verify">Verify</a><a href="https://www.dangermouse.net/esoteric/piet.html" target="_blank" rel="noopener">Original language</a><a href="https://github.com/pietsolana/Coding" target="_blank" rel="noopener">GitHub</a></nav>
+    <button class="to-top" type="button">Back to top</button>
+  </div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
