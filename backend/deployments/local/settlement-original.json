@@ -1,0 +1,457 @@
+{
+  "kind": "settlement",
+  "cluster": "local",
+  "genesis": "XEGuZ8y2tWCz2xvQPskP7cZ74tBGQVFKNYtKqBXqzXn",
+  "rpc": "http://127.0.0.1:18899",
+  "programId": "52GRY692tzhX94kxhvCewmcRMCYG3HejBcQD5zQUTpf5",
+  "deploySignature": "2roJbwcgs96kZmvWpsnWEwbhFiE7VLi7bigdExUM4HuwtBkJ2YawYCUcXzHFGSXVit2ib55srtyLnSC8FevKJQMN",
+  "deploySlot": 34,
+  "deployErr": null,
+  "deployer": "AYaUMAc7RtNieNpVufebUpDF4DAnTzufDQsp5EykLsbk",
+  "verification": {
+    "network": "local",
+    "genesis": "XEGuZ8y2tWCz2xvQPskP7cZ74tBGQVFKNYtKqBXqzXn",
+    "program": "52GRY692tzhX94kxhvCewmcRMCYG3HejBcQD5zQUTpf5",
+    "status": "match",
+    "rebuiltExecutableSha256": "6c21a8e6a413b8c57efae71881d7aa08c90bc41ef6e33a121f4589bf08f1555b",
+    "deployedExecutableSha256": "6c21a8e6a413b8c57efae71881d7aa08c90bc41ef6e33a121f4589bf08f1555b",
+    "deployedBytes": 7272,
+    "buildBytes": 7272,
+    "toolchain": {
+      "solanaCli": "4.1.2",
+      "cargoBuildSbf": "4.1.0",
+      "platformTools": "v1.57",
+      "sbfArch": "v3",
+      "rustc": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "command": "cargo-build-sbf --tools-version v1.57 --arch v3 -- --locked --offline",
+      "generatedRsSha256": "99664758234627a0b81f148da56456e91b0dda4bedc9a9ec3b69fcfcd2431997",
+      "executableSha256": "6c21a8e6a413b8c57efae71881d7aa08c90bc41ef6e33a121f4589bf08f1555b",
+      "executableBytes": 7272
+    },
+    "upgradeAuthority": null,
+    "immutable": true,
+    "lastDeploySlot": "34",
+    "checkedSlot": 36,
+    "source": {
+      "pngSha256": "f3ac5bbe48ffcdfa42897d1d3f4c2b561d60f0d3354c6aa51a204a76219eeea7",
+      "width": 16,
+      "height": 16,
+      "canonicalPixelsSha256": "d73cca40a5573bcb7dff32e7ab0a228b7157e836197e37f2445698b1a36ad545"
+    },
+    "rule": [
+      "Read number",
+      "Duplicate",
+      "Push 5",
+      "Divide",
+      "Duplicate",
+      "Write number",
+      "Push 10",
+      "Write character",
+      "Subtract",
+      "Write number"
+    ],
+    "recipients": [
+      {
+        "output": 0,
+        "address": "9eiTnQEz9p2k4ZQioF9Y5waCzHxVZmv21zQEhRjBEvXz"
+      },
+      {
+        "output": 1,
+        "address": "BRei7LSHnosaf92HuEKGC5V2vJk68NYW32QgwWWdmFfp"
+      }
+    ],
+    "note": "Recipients are compiled into the executable, so a match also verifies them."
+  },
+  "invocations": [
+    {
+      "amount": "100",
+      "signature": "3uyYnNTLsoJhYoGEUt82esSx1tL1W1bj4J67w6g4PDggDua4188kkPez9KfRjsLDmKDmyNvMfo2KjbGaqPVnJq8y",
+      "slot": 39,
+      "err": null,
+      "invoked": [
+        "52GRY692tzhX94kxhvCewmcRMCYG3HejBcQD5zQUTpf5"
+      ],
+      "returnDataHex": "14000000000000005000000000000000",
+      "outputs": [
+        "20",
+        "80"
+      ],
+      "computeUnits": 150
+    },
+    {
+      "amount": "101",
+      "signature": "2G1nHz6j5BWQEGZYj3P9S9FVWk98Kiw5sXVVVquGZsKwqdYNmYHhHWowVUSsqGbGiVgNgTzzjAgeAic7sFR4xb9f",
+      "slot": 40,
+      "err": null,
+      "invoked": [
+        "52GRY692tzhX94kxhvCewmcRMCYG3HejBcQD5zQUTpf5"
+      ],
+      "returnDataHex": "14000000000000005100000000000000",
+      "outputs": [
+        "20",
+        "81"
+      ],
+      "computeUnits": 150
+    }
+  ],
+  "manifest": {
+    "compiler": {
+      "name": "piet-solana-compiler",
+      "version": "0.2.0",
+      "ir": "piet-ir-1",
+      "machineIr": "piet-machine-1",
+      "pixels": "PIETPX1"
+    },
+    "limits": {
+      "png": {
+        "maxFileBytes": 1048576,
+        "maxWidth": 256,
+        "maxHeight": 256,
+        "maxChunks": 4096
+      },
+      "trace": {
+        "maxSteps": 1024,
+        "maxWhiteTravel": 100000
+      },
+      "lower": {
+        "maxStack": 64,
+        "maxOutputs": 32,
+        "maxReads": 1
+      }
+    },
+    "source": {
+      "pngSha256": "f3ac5bbe48ffcdfa42897d1d3f4c2b561d60f0d3354c6aa51a204a76219eeea7",
+      "width": 16,
+      "height": 16,
+      "canonicalPixelsSha256": "d73cca40a5573bcb7dff32e7ab0a228b7157e836197e37f2445698b1a36ad545"
+    },
+    "interface": {
+      "calculate": "data [0, u64 LE amount], no accounts; return data: outputs as u64 LE",
+      "distribute": "data [1]; accounts: vault (writable, owned by the program, no data), then 2 recipient(s) (writable) in output order; return data: amount then outputs as u64 LE",
+      "amount": "vault lamports above its rent-exempt minimum",
+      "conservation": "outputs must add up to exactly the amount, or the transaction fails"
+    },
+    "trace": {
+      "ending": "blocked",
+      "actions": [
+        "Read number",
+        "Duplicate",
+        "Push 5",
+        "Divide",
+        "Duplicate",
+        "Write number",
+        "Push 10",
+        "Write character",
+        "Subtract",
+        "Write number"
+      ],
+      "steps": [
+        {
+          "kind": "op",
+          "op": 14,
+          "name": "Read number",
+          "block": {
+            "colour": 10,
+            "colourName": "cyan",
+            "size": 40
+          },
+          "exit": {
+            "x": 4,
+            "y": 0
+          },
+          "entry": {
+            "x": 5,
+            "y": 0
+          },
+          "dp": 0,
+          "cc": 0
+        },
+        {
+          "kind": "op",
+          "op": 12,
+          "name": "Duplicate",
+          "block": {
+            "colour": 3,
+            "colourName": "light yellow",
+            "size": 12
+          },
+          "exit": {
+            "x": 7,
+            "y": 0
+          },
+          "entry": {
+            "x": 8,
+            "y": 0
+          },
+          "dp": 0,
+          "cc": 0
+        },
+        {
+          "kind": "op",
+          "op": 1,
+          "name": "Push",
+          "block": {
+            "colour": 15,
+            "colourName": "light magenta",
+            "size": 5
+          },
+          "exit": {
+            "x": 9,
+            "y": 0
+          },
+          "entry": {
+            "x": 10,
+            "y": 0
+          },
+          "dp": 0,
+          "cc": 0
+        },
+        {
+          "kind": "op",
+          "op": 6,
+          "name": "Divide",
+          "block": {
+            "colour": 16,
+            "colourName": "magenta",
+            "size": 16
+          },
+          "exit": {
+            "x": 13,
+            "y": 2
+          },
+          "entry": {
+            "x": 14,
+            "y": 2
+          },
+          "dp": 0,
+          "cc": 1
+        },
+        {
+          "kind": "op",
+          "op": 12,
+          "name": "Duplicate",
+          "block": {
+            "colour": 4,
+            "colourName": "yellow",
+            "size": 13
+          },
+          "exit": {
+            "x": 15,
+            "y": 4
+          },
+          "entry": {
+            "x": 15,
+            "y": 5
+          },
+          "dp": 1,
+          "cc": 0
+        },
+        {
+          "kind": "op",
+          "op": 16,
+          "name": "Write number",
+          "block": {
+            "colour": 16,
+            "colourName": "magenta",
+            "size": 10
+          },
+          "exit": {
+            "x": 15,
+            "y": 6
+          },
+          "entry": {
+            "x": 15,
+            "y": 7
+          },
+          "dp": 1,
+          "cc": 0
+        },
+        {
+          "kind": "op",
+          "op": 1,
+          "name": "Push",
+          "block": {
+            "colour": 14,
+            "colourName": "dark blue",
+            "size": 10
+          },
+          "exit": {
+            "x": 15,
+            "y": 8
+          },
+          "entry": {
+            "x": 15,
+            "y": 9
+          },
+          "dp": 1,
+          "cc": 0
+        },
+        {
+          "kind": "op",
+          "op": 17,
+          "name": "Write character",
+          "block": {
+            "colour": 12,
+            "colourName": "light blue",
+            "size": 15
+          },
+          "exit": {
+            "x": 10,
+            "y": 11
+          },
+          "entry": {
+            "x": 9,
+            "y": 11
+          },
+          "dp": 2,
+          "cc": 0
+        },
+        {
+          "kind": "op",
+          "op": 4,
+          "name": "Subtract",
+          "block": {
+            "colour": 11,
+            "colourName": "dark cyan",
+            "size": 4
+          },
+          "exit": {
+            "x": 8,
+            "y": 11
+          },
+          "entry": {
+            "x": 7,
+            "y": 11
+          },
+          "dp": 2,
+          "cc": 0
+        },
+        {
+          "kind": "op",
+          "op": 16,
+          "name": "Write number",
+          "block": {
+            "colour": 12,
+            "colourName": "light blue",
+            "size": 6
+          },
+          "exit": {
+            "x": 5,
+            "y": 11
+          },
+          "entry": {
+            "x": 4,
+            "y": 11
+          },
+          "dp": 2,
+          "cc": 0
+        }
+      ]
+    },
+    "ir": {
+      "values": [
+        {
+          "kind": "input",
+          "at": {
+            "x": 4,
+            "y": 0
+          },
+          "id": 0
+        },
+        {
+          "kind": "const",
+          "value": "5",
+          "id": 1
+        },
+        {
+          "kind": "op",
+          "op": "div",
+          "args": [
+            0,
+            1
+          ],
+          "at": {
+            "x": 13,
+            "y": 2
+          },
+          "id": 2
+        },
+        {
+          "kind": "op",
+          "op": "sub",
+          "args": [
+            0,
+            2
+          ],
+          "at": {
+            "x": 8,
+            "y": 11
+          },
+          "id": 3
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "number",
+          "value": 2,
+          "at": {
+            "x": 15,
+            "y": 6
+          }
+        },
+        {
+          "kind": "char",
+          "code": 10,
+          "at": {
+            "x": 10,
+            "y": 11
+          }
+        },
+        {
+          "kind": "number",
+          "value": 3,
+          "at": {
+            "x": 5,
+            "y": 11
+          }
+        }
+      ]
+    },
+    "textTemplate": [
+      {
+        "number": 0
+      },
+      {
+        "char": 10
+      },
+      {
+        "number": 1
+      }
+    ],
+    "generatedRsSha256": "99664758234627a0b81f148da56456e91b0dda4bedc9a9ec3b69fcfcd2431997",
+    "crateSha256": "fd53885263ad95156a27a5d4f18341e9b4b21bbcf6dc239f045593a1712bc419",
+    "kind": "settlement",
+    "recipients": [
+      {
+        "output": 0,
+        "address": "9eiTnQEz9p2k4ZQioF9Y5waCzHxVZmv21zQEhRjBEvXz"
+      },
+      {
+        "output": 1,
+        "address": "BRei7LSHnosaf92HuEKGC5V2vJk68NYW32QgwWWdmFfp"
+      }
+    ],
+    "recipientsRsSha256": "b92e92c7d74302999d6560a9272f716eb8602f7a262f0ce0d8510db084d453f6"
+  },
+  "buildInfo": {
+    "solanaCli": "4.1.2",
+    "cargoBuildSbf": "4.1.0",
+    "platformTools": "v1.57",
+    "sbfArch": "v3",
+    "rustc": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+    "command": "cargo-build-sbf --tools-version v1.57 --arch v3 -- --locked --offline",
+    "generatedRsSha256": "99664758234627a0b81f148da56456e91b0dda4bedc9a9ec3b69fcfcd2431997",
+    "executableSha256": "6c21a8e6a413b8c57efae71881d7aa08c90bc41ef6e33a121f4589bf08f1555b",
+    "executableBytes": 7272
+  }
+}

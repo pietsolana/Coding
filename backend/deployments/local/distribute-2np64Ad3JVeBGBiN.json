@@ -1,0 +1,20 @@
+{
+  "program": "52GRY692tzhX94kxhvCewmcRMCYG3HejBcQD5zQUTpf5",
+  "vault": "nexPG9fWpe4D2c8Dhq6yPdFvYZpY9FziJW8g8wQ2VMb",
+  "signature": "2np64Ad3JVeBGBiNASR2uCNZhWcCf5ryXnq9h9DfNLcYbuaqP9GqEaT7WTggECCJ9eb69HjQtAMS1gM3TzNFC4ou",
+  "slot": 59,
+  "err": null,
+  "fee": 5000,
+  "computeUnits": 839,
+  "invoked": [
+    "ComputeBudget111111111111111111111111111111",
+    "52GRY692tzhX94kxhvCewmcRMCYG3HejBcQD5zQUTpf5"
+  ],
+  "returnData": "65ca9a3b0000000014c2eb0b000000005108af2f00000000",
+  "balanceChanges": {
+    "AYaUMAc7RtNieNpVufebUpDF4DAnTzufDQsp5EykLsbk": -5000,
+    "nexPG9fWpe4D2c8Dhq6yPdFvYZpY9FziJW8g8wQ2VMb": -1000000101,
+    "9eiTnQEz9p2k4ZQioF9Y5waCzHxVZmv21zQEhRjBEvXz": 200000020,
+    "BRei7LSHnosaf92HuEKGC5V2vJk68NYW32QgwWWdmFfp": 800000081
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "network": "local solana-test-validator (private, throwaway ledger)",
+  "genesis": "GKFiWRJvUU1Go1MifQwS5rU7rwE4y7FhRykdxzR2Qpgr",
+  "executableBytes": 7272,
+  "deployment": {
+    "program": "AZkNSRLkz5XxvgfpZPpSqa2SJZh7zP3Uan88Q3ZZToG4",
+    "programData": "5ttVcd9RXGEqxjaTYZCpmoo9vfchDmaBcAJivT8AEjym",
+    "buffer": "BuZwxDwcQLSEcjT376DtSkN9DSniESiEpbtyA3BePBho",
+    "executableBytes": 7272,
+    "upgradeAuthority": "J4UgfTWiMrtSdXALm9UHUN9GEPCCqS39uVrk1TarzBGm",
+    "signatures": {
+      "setup": "4czkcJKrEm4kb2j3wK6wyfQzZXvuTesuebKYt63gkhAdDGiN1iQ9SQjSL4o9zLAf341mG8zVKcJPR5CPGpk31XjC",
+      "writes": [
+        "5fGsa9yPs3uPyxYL1jExLegotCvWnEfPxqBshTXt9mKfFaBcifreNPSEx9kD8ESx8sgQDYUqXKjJroNmeB7Q3sa8",
+        "4maqgqdmYHoqfJLEUbNxeiY6etCzY8qBjHJbCg1gj4wJ9fWLop5jLFNJSywNfyzDPfJonbz2JKkL2Z5DfnQmFVM7",
+        "2VC2X6Xq8wwUFWNGudqMLqKaHcku72MffH6wUZbfxQ6dvSVBdaU639cwXn61rZsbrix8WDDrR89JeCfbdMqjNgWC",
+        "2bDidcdvMuY93ENgxnTknvBmPQQFbFgfFmqo3cb1KamC3uwqG2UnruBWYhdvX6jZzD1jmPidYFd1mUwtcCF5sUcw",
+        "97gz415HzVDDYwEqEi8aC2FMG5uWLQ2CKM8fKHmShuRoWvJWfUoyWGY7DCfZxQ3HvnZMUKvi4Zh8w4JXko5VN9W",
+        "HPKEyNiNzLmyBB8UvtjWJ1BP6YKhYp7pMzfZwg4QawZrsgVeK2v5Le7QU313ZMLbZYJXBHHComeLNh5nyfWuwQA",
+        "62L3WLhqqiCH1AjvdcKPMjVR9HAixTW5wEVVmQ42sKxhhkuh8kn1XWunXBXf8ZW2xm57Yu9d5oV9hU7fHy6kU8TS",
+        "63SeSShnipjKtPHyzrJ4NEfYa8vicfGar7Z3hz3mTFvPrnsaJBJGe6msLzTrxUdyaqesGEGRD78V38DaHDaYo5pK",
+        "3A2sY3kU1wX3TCawVBekdCZRoBQr1FDfPXRbFgi73wiqavGuPEYjgsNaS8QaUdhr61Ncc9a94z8P3HdiKMUVdrqA"
+      ],
+      "deploy": "5KJqVdApiTEGVonm2wykdkCcNywsxSuZRZSVgCw8H3AJRdD4vBuqvBhqvYx55rmgh9sGQyqpNo8Mu35MiPWuQdgp"
+    }
+  },
+  "immutableDeployment": {
+    "program": "2FExrtHufGwMRtxjJDfGcmZ4LmDTAKB3tGkSPHkEXW2h",
+    "programData": "H6KcMi2G1ghK15rZUyuUKN59nMVZJGamEQhPKNU8HA6x",
+    "buffer": "Dc1qhEwBWVsCnnxojMhc5jxzvuc2mgJ3NsrZM955fniW",
+    "executableBytes": 7272,
+    "upgradeAuthority": null,
+    "signatures": {
+      "setup": "3SLkSymPyodcJdomBeGLLrkx7h4sU8kLAs3TpLia5URdvthVenRmhoMRf2ixWR9buw5FuWuuv7Cgn9JdTPVyaGB1",
+      "writes": [
+        "uZaqQ5Acnipo4drJNzCHSB8hiNWkJaov39G31adL7MizSaAqZT9HTKytGQh5vH6PYMyViEzP3WLfvaQjidHft1f",
+        "2xo5yCTKhH6nKhKaFKGUG7azhHV8Vit7mv5htPPaU8ySUEKtdHeifktUp795K1BWrG9d9b7YFwHnN2L6Bk7SL38d",
+        "ZEadSciRn3opcWeRvV7RaGh1vdkKDiyQpb3V4maNFRZhyPu3uCV6q7nz2ELKRspgKi5Vo7fXKJm7HY6v6ZuyXcb",
+        "1zcaUEcKDZFJFhijHi33r51Z71Jin57ox7Epa2qcanCg9ypa5y56tSfhwYGFkPrFgk7F27uHrJruepqKJw89wkA",
+        "2vaLxBkofKqe6X5RLgn9ky82yZHz8a5RMQ2awQg51dLj8cvGMotVcEgGDioPgTCd8bLPFumpddQMhZj3T2dt2EKF",
+        "5QqEdktUP5XV3MmRWYZgNjWWnU7McU3QD7tLH2CrotgtWPtTBvx1hXX2kDsaDukbYRBNnwAbxK5FVv84KeNSTRHB",
+        "32E29Gy86hDRQ6UL5dBZr14amdtrgY1YXErTicLaHBv3GcPak48Mfz4Z12P8ZhwxTze5rTq83eQNASPTSpqh14q1",
+        "omoshmth8q1mbk8FsdS67GwyySJAM5bG5cEFuhz4ZSU4Xsp4tJuF1bCfxfNfgyxBGrK9Au9pyDbk1q51RZ41EmG",
+        "4vRSwFrUvVwXyb2pZYg791LYngL5Tfq3z2YfNLtgBrd9Z9Dkp1AKQV3zkMxxXkX6WRnKjc3JaMfjx9qqfgvvhCEa"
+      ],
+      "deploy": "2LVsEycjFhLHdg4ypM5F2vUAo8HcL17hc5KDpuc4oRz1ze2cuJP2H1NZo1tqApqXQaDiMH23JtSw92NzQdSgJqPM"
+    }
+  },
+  "vault": {
+    "vault": "ExRN9X3t7SiYAYpnd3whNShvvykLqZpYDNYGtmrn72LX",
+    "signature": "2C5NcEJCYjvLw1EaMNZ8vpg3LvqRoEoPoUUhqR6AvhKvgkcp1ZmzAC4RoS1FM5L5QMjsiFc66qpMFKT8HiTwCLSN"
+  },
+  "distributions": [
+    {
+      "signature": "HfyJTQ2ESgvmbPgUqzY84apWkxsBZ7awN5prt5NMuTHDTfGo8Wwevcb8HaDpRDVgwExuW2EsvPNKWGognNxFTq7",
+      "slot": 16,
+      "paid": [
+        {
+          "address": "Bbf9sFPFJ7DXMKebTEtzz2ECCRowKVtVmYvdF7EtufaD",
+          "lamports": 200000020
+        },
+        {
+          "address": "JAyPH52f4WcE4RUpJibnXrS2sitVR3pff94h8SrRyVKK",
+          "lamports": 800000081
+        }
+      ],
+      "vaultChange": -1000000101,
+      "fee": 5000
+    },
+    {
+      "signature": "JXTaicgRYyaudJv6rjADTZ9Lf3tgxPV8Rd66XA7w3ZZfuxYVFZ2HApCyRG3nHmm4B47hGBTEQcTjgpCUjLyC8TA",
+      "slot": 19,
+      "paid": [
+        {
+          "address": "Bbf9sFPFJ7DXMKebTEtzz2ECCRowKVtVmYvdF7EtufaD",
+          "lamports": 20
+        },
+        {
+          "address": "JAyPH52f4WcE4RUpJibnXrS2sitVR3pff94h8SrRyVKK",
+          "lamports": 81
+        }
+      ],
+      "vaultChange": -101,
+      "fee": 5000
+    }
+  ],
+  "results": [
+    {
+      "pass": true,
+      "what": "Built 7272 bytes with the pinned toolchain",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Exactly two wallet approvals were requested",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Wallet spent 0.05302864 SOL (rent kept 0.05295864; upload reserve returned)",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Temporary upload buffer was closed",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Program AZkNSRLkz5XxvgfpZPpSqa2SJZh7zP3Uan88Q3ZZToG4: match",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Upgrade authority is the user wallet, not Piet",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "A different executable is reported as a mismatch",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "A wallet address is reported as unavailable",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Vault ExRN9X3t7SiYAYpnd3whNShvvykLqZpYDNYGtmrn72LX owned by the program, empty",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Deposit of 1.000000101 SOL is available to distribute",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Paid community 200000020, creator 800000081",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Vault paid out exactly the deposit, keeping its rent reserve",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Distributing again with nothing new fails (error 10) and moves nothing",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Swapped recipients are refused by the program",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "Odd amount 101 lamports: community 20, creator 81",
+      "detail": ""
+    },
+    {
+      "pass": true,
+      "what": "A --final style deployment matches and has no upgrade authority",
+      "detail": ""
+    }
+  ]
+}
