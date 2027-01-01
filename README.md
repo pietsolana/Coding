@@ -188,7 +188,7 @@ It only calls read-only RPC methods. It cannot sign, send transactions or read k
 
 Nothing in this repository claims a live deployment. When a program is deployed, its address, deploy transaction and verification result will be listed here.
 
-**Last full run (31 December 2026):** 174 of 174 local-validator transactions matched the interpreter, 130 of 130 backend tests with real sBPF builds, 694 of 694 direct-sBPF transactions, 152 easel checks, 48 of 48 share-vault checks, 36 of 36 Daily Paint Pay checks, 16 of 16 wallet checks and 105 of 105 browser checks. Parts of the code are still being published to this repository.
+**Last full run (31 December 2026):** 174 of 174 local-validator transactions matched the interpreter, 130 of 130 backend tests with real sBPF builds, 694 of 694 direct-sBPF transactions, 152 easel checks, 48 of 48 share-vault checks, 36 of 36 Daily Paint Pay checks, 16 of 16 wallet checks and 105 of 105 browser checks. Every component listed above is in this repository.
 
 ## Getting started
 
