@@ -6,6 +6,7 @@
 //   deploy      --url U --keypair K --png P [--recipients a,b] [--program-keypair PK] [--final | --upgradeable] [--confirm-mainnet]
 //               A fee split (--recipients) is permanent unless --upgradeable; a calculator is upgradeable unless --final.
 //   verify      --url U --program ADDR --png P [--recipients a,b]
+//   --backend sbpf (deploy, verify): build with the direct sBPF backend (no Rust toolchain; calculators only)
 //   create-vault --url U --keypair K --program ADDR [--confirm-mainnet]
 //   distribute  --url U --keypair K --program ADDR --vault V [--confirm-mainnet]
 //   calculate   --url U --keypair K --program ADDR --amount N [--confirm-mainnet]
@@ -21,6 +22,7 @@ import {compile, compileSettlement} from '../compiler/index.mjs'
 import {b58encode, b58decode} from '../compiler/base58.mjs'
 import {Rpc, buildTx, createAccountIx, keypair as freshKeypair, COMPUTE_BUDGET} from '../verify/solana.mjs'
 import {buildCrate} from '../scripts/build.mjs'
+import {compileSbpf} from '../compiler/sbpf-build.mjs'
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url))
 const SOLANA_BIN = join(process.env.HOME ?? '', '.local/share/solana/install/active_release/bin')
@@ -69,7 +71,13 @@ function guard(net, opts) {
 }
 
 /** Builds the exact program for a PNG with the pinned toolchain. */
-export async function build(png, recipients) {
+export async function build(png, recipients, backend = 'rust') {
+  if (backend === 'sbpf') {
+    if (recipients) throw new Error('The direct sBPF backend builds calculators only; build settlements with the Rust backend.')
+    const r = compileSbpf(png)
+    return {result: {manifest: r.manifest}, so: r.so, buildInfo: {backend: r.manifest.backend, executableSha256: r.manifest.executableSha256, executableBytes: r.so.length}}
+  }
+  if (backend !== 'rust') throw new Error('--backend must be rust or sbpf')
   const result = recipients ? compileSettlement(png, recipients) : compile(png)
   const {so, buildInfo} = await buildCrate(result.crate)
   return {result, so, buildInfo}
@@ -90,11 +98,11 @@ export async function deployed(rpc, address) {
 }
 
 /** Compares a deployed program with a fresh build of the PNG: match, mismatch or unavailable. */
-export async function verify(rpc, address, png, recipients) {
+export async function verify(rpc, address, png, recipients, backend = 'rust') {
   const net = await network(rpc)
   const d = await deployed(rpc, address)
   if (d.status !== 'found') return {network: net.name, program: address, status: 'unavailable', reason: d.reason}
-  const {so, result, buildInfo} = await build(png, recipients)
+  const {so, result, buildInfo} = await build(png, recipients, backend)
   const match = d.elf.subarray(0, so.length).equals(so) && d.elf.subarray(so.length).every(b => b === 0)
   return {
     network: net.name, genesis: net.genesis, program: address, status: match ? 'match' : 'mismatch',
@@ -141,7 +149,7 @@ async function main() {
   const recipients = o.recipients ? String(o.recipients).split(',') : null
 
   if (cmd === 'verify') {
-    const v = await verify(rpc, o.program, readFileSync(o.png), recipients)
+    const v = await verify(rpc, o.program, readFileSync(o.png), recipients, o.backend ?? 'rust')
     log(json(v))
     if (v.status !== 'match') process.exitCode = 1
     return
@@ -153,7 +161,7 @@ async function main() {
 
   if (cmd === 'deploy') {
     const png = readFileSync(o.png)
-    const {so, result, buildInfo} = await build(png, recipients)
+    const {so, result, buildInfo} = await build(png, recipients, o.backend ?? 'rust')
     const rent = await rpc.call('getMinimumBalanceForRentExemption', [so.length + 45])
     const name = (o.name ?? (recipients ? 'settlement-' : 'calculator-') + result.manifest.source.canonicalPixelsSha256.slice(0, 12))
     log(`\nPlan: deploy ${recipients ? 'settlement' : 'calculator'} program "${name}" to ${net.name}`)
@@ -180,7 +188,7 @@ async function main() {
     const deployTx = await fetchTx(rpc, out.signature)
     // A program deployed in slot N can be invoked only from slot N+1 onwards.
     for (let i = 0; i < 75 && deployTx?.slot != null && await rpc.call('getSlot', [{commitment: 'confirmed'}]) <= deployTx.slot + 1; i++) await new Promise(r => setTimeout(r, 400))
-    const v = await verify(rpc, programId, png, recipients)
+    const v = await verify(rpc, programId, png, recipients, o.backend ?? 'rust')
     log(`Verification: ${v.status}, authority ${v.upgradeAuthority}, checked at slot ${v.checkedSlot}`)
     // Invoke the calculation for two amounts and read each transaction back.
     const calls = []

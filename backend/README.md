@@ -88,6 +88,34 @@ v3 calls syscalls by murmur3 hash. `program/src/sys.rs` does this the same way a
 
 **Hand-made looping fixtures** (`tests/fixtures/`, drawn by `scripts/make-loop-fixtures.mjs`): `loop-sum.png` (1 + 2 + … + n), `loop-countdown.png` (n, n−1, …, 1: the output count depends on n, so calculator only) and `loop-split3.png` (a third, a third, the rest, by a loop that runs twice: proved to write 3 numbers, so it can settle).
 
+## Direct sBPF backend (`compiler/sbpf/`): pixels straight to machine code
+
+A second backend, no Rust and no LLVM: pure JavaScript with no dependencies writes the Solana executable directly from the same IR. The Rust path stays the default.
+
+```sh
+node backend/cli.mjs compile dist/art/piet.png --out out/piet --backend sbpf   # piet_program.so, manifest.json, instructions.txt
+node backend/cli.mjs inspect dist/art/piet.png --backend sbpf                  # annotated disassembly
+node backend/deploy/piet-deploy.mjs verify --url <rpc> --program <addr> --png <png> --backend sbpf
+PIET_RPC_PORT=28899 node backend/verify/sbpf-local.mjs                        # Linux/WSL: deploy + run on a private validator
+```
+
+- **Format:** SBPF v3 (`e_flags` 3), the version the pinned 4.1.2 runtime accepts. The file is a 64-byte ELF header, one `PT_LOAD PF_X` header at `0x100000000` and the code: no sections, symbols, paths or timestamps, so the same pixels always give the same bytes. Syscalls are called by murmur3 hash, like `program/src/sys.rs` (`sol_set_return_data` = `0xa226d3eb`).
+- **Behaviour:** the same instruction data, return data and error codes as `program/` (1, 2, 3, 4, 13–19), checked i128 arithmetic, the browser's skipped instructions, the 10,000-step, 64-value stack, 100,000-codel white and 8,192-character limits. Straight-line pictures use interval analysis to drop provably impossible overflow checks and use native 64-bit instructions where the values fit.
+- **Pinned:** the manifest records `backend: {name: "piet-sbpf-direct", version: "1.0.0", sbpf: "v3"}` and the executable SHA-256; `verify --backend sbpf` rebuilds with it. Any change to the generated code bumps the version.
+- **In the browser:** the modules are copied to `dist/compiler/sbpf/` (`scripts/sync-browser-compiler.mjs`, checked by `tests/browser-compiler.test.mjs`); `dist/bytes.js` compiles the studio picture on every pixel.
+- **Settlement:** not yet (calculators only). Settlement programs still use the Rust path.
+
+**Evidence (2026-12-31, local validator only):** `npm test` includes `tests/sbpf.test.mjs` (14 tests: 600 random straight-line pictures, 700 hand-built i128 edge calculations, 400 synthetic op chains, 120 random looping pictures, 300 logo edits with undo, CLI). `verify/sbpf-local.mjs`: 46 pictures (every one `local.mjs` uses plus 34 unseen), all 42 distinct executables deployed with `solana program deploy` and read back byte for byte, **694 of 694** transactions equal to the JS reference, the browser and `split.json`, and **153 of 153** shared transactions identical to the Rust builds (`artifacts/sbpf/local-validator-results.json`).
+
+| Picture | Rust bytes | Direct bytes | Rust CU | Direct CU |
+| --- | --- | --- | --- | --- |
+| Logo (÷5), edited (÷4), Push 3 | 720 | 432 | 124 | 133 |
+| loop-sum (per step) | 26,184 | 6,720 | 55.4 | 26.1 |
+| loop-sum, 9,991 steps | | | 553,471 | 260,712 |
+| loop-split3 (mean) | 36,224 | 9,648 | 4,608 | 2,019 |
+
+**Fixed (31 Dec 2026):** `i128::MIN mod -1` used to fault with Overflow (3) in the Rust template because `checked_rem` refuses it, while the browser and the JS reference give 0. `floor_mod` now returns 0 for any value mod -1 in every Rust program (calculator, settlement, shares, easel), so all three backends agree.
+
 ## Programs
 
 ### Calculator (`program/`)

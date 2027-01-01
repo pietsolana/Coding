@@ -1,0 +1,3198 @@
+{
+  "compiler": {
+    "name": "piet-solana-compiler",
+    "version": "0.2.0",
+    "ir": "piet-ir-1",
+    "machineIr": "piet-machine-1",
+    "pixels": "PIETPX1"
+  },
+  "limits": {
+    "png": {
+      "maxFileBytes": 1048576,
+      "maxWidth": 256,
+      "maxHeight": 256,
+      "maxChunks": 4096
+    },
+    "machine": {
+      "maxStates": 2048,
+      "maxSteps": 10000,
+      "maxWhiteTravel": 100000,
+      "maxStack": 64,
+      "maxInputs": 16,
+      "maxOutputs": 32,
+      "maxText": 8192,
+      "proofConfigurations": 5000
+    }
+  },
+  "source": {
+    "pngSha256": "3e5c6d661d2f676dfe7df1b6c4fcbd5ebbac898265fbffeb3d7f591e5ce9b83c",
+    "width": 11,
+    "height": 6,
+    "canonicalPixelsSha256": "f9f6a63e6b81c27428d6cb1cd06ef03ae228ba72b29d98d1404305209bff5e68"
+  },
+  "interface": {
+    "instructionData": "0 to 16 u64 little-endian words, read in order by Read number and Read character",
+    "accounts": "none",
+    "returnData": "1 × u64 little-endian, in Write number order"
+  },
+  "trace": {
+    "ending": "state-machine",
+    "actions": [
+      "Push 1",
+      "Not",
+      "Read number",
+      "Duplicate",
+      "Not",
+      "Pointer",
+      "Duplicate",
+      "Pop",
+      "Switch",
+      "Duplicate",
+      "Push 1",
+      "Write number",
+      "Roll",
+      "Roll",
+      "Push 1",
+      "Duplicate",
+      "Duplicate",
+      "Divide",
+      "Divide",
+      "Duplicate",
+      "Duplicate",
+      "Modulo",
+      "Modulo",
+      "Duplicate",
+      "Add",
+      "Roll",
+      "Roll",
+      "Add",
+      "Add",
+      "Pop",
+      "Pop",
+      "Add",
+      "Push 1",
+      "Push 1",
+      "Push 1",
+      "Push 1",
+      "Roll",
+      "Not",
+      "Roll",
+      "Add",
+      "Read number",
+      "Add",
+      "Push 1",
+      "Duplicate",
+      "Push 1",
+      "Duplicate",
+      "Not",
+      "Duplicate",
+      "Add",
+      "Pointer",
+      "Add",
+      "Push 1",
+      "Duplicate",
+      "Pop",
+      "Switch",
+      "Duplicate",
+      "Push 1",
+      "Roll",
+      "Write number",
+      "Roll",
+      "Push 1",
+      "Duplicate",
+      "Push 1",
+      "Cross white",
+      "Cross white",
+      "Subtract",
+      "Subtract",
+      "Push 1",
+      "Push 1",
+      "Not",
+      "Not",
+      "Pop",
+      "Pop",
+      "Duplicate",
+      "Duplicate"
+    ],
+    "steps": [
+      {
+        "block": 0,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 0,
+        "colourName": "light red",
+        "exit": {
+          "x": 0,
+          "y": 0
+        },
+        "entry": {
+          "x": 1,
+          "y": 0
+        },
+        "next": 1
+      },
+      {
+        "block": 1,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 8,
+        "name": "Not",
+        "size": 1,
+        "colour": 1,
+        "colourName": "red",
+        "exit": {
+          "x": 1,
+          "y": 0
+        },
+        "entry": {
+          "x": 2,
+          "y": 0
+        },
+        "next": 2
+      },
+      {
+        "block": 2,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 14,
+        "name": "Read number",
+        "size": 1,
+        "colour": 6,
+        "colourName": "light green",
+        "exit": {
+          "x": 2,
+          "y": 0
+        },
+        "entry": {
+          "x": 3,
+          "y": 0
+        },
+        "next": 3
+      },
+      {
+        "block": 3,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 2,
+        "colourName": "dark red",
+        "exit": {
+          "x": 3,
+          "y": 0
+        },
+        "entry": {
+          "x": 4,
+          "y": 0
+        },
+        "next": 4
+      },
+      {
+        "block": 4,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 8,
+        "name": "Not",
+        "size": 1,
+        "colour": 14,
+        "colourName": "dark blue",
+        "exit": {
+          "x": 4,
+          "y": 0
+        },
+        "entry": {
+          "x": 5,
+          "y": 0
+        },
+        "next": 5
+      },
+      {
+        "block": 5,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 10,
+        "name": "Pointer",
+        "size": 1,
+        "colour": 1,
+        "colourName": "red",
+        "exit": {
+          "x": 5,
+          "y": 0
+        },
+        "entry": {
+          "x": 6,
+          "y": 0
+        },
+        "next": [
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "block": 6,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 6,
+          "y": 0
+        },
+        "entry": {
+          "x": 7,
+          "y": 0
+        },
+        "next": 10
+      },
+      {
+        "block": 6,
+        "dp": 1,
+        "cc": 0,
+        "kind": "op",
+        "op": 2,
+        "name": "Pop",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 6,
+          "y": 0
+        },
+        "entry": {
+          "x": 6,
+          "y": 1
+        },
+        "next": 11
+      },
+      {
+        "block": 6,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 11,
+        "name": "Switch",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 6,
+          "y": 0
+        },
+        "entry": {
+          "x": 5,
+          "y": 0
+        },
+        "next": [
+          12,
+          13
+        ]
+      },
+      {
+        "block": 6,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 6,
+          "y": 0
+        },
+        "entry": {
+          "x": 7,
+          "y": 0
+        },
+        "next": 14
+      },
+      {
+        "block": 7,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 5,
+        "colourName": "dark yellow",
+        "exit": {
+          "x": 7,
+          "y": 0
+        },
+        "entry": {
+          "x": 8,
+          "y": 0
+        },
+        "next": 15
+      },
+      {
+        "block": 12,
+        "dp": 1,
+        "cc": 0,
+        "kind": "op",
+        "op": 16,
+        "name": "Write number",
+        "size": 1,
+        "colour": 10,
+        "colourName": "cyan",
+        "exit": {
+          "x": 6,
+          "y": 1
+        },
+        "entry": {
+          "x": 6,
+          "y": 2
+        },
+        "next": 16
+      },
+      {
+        "block": 5,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 13,
+        "name": "Roll",
+        "size": 1,
+        "colour": 1,
+        "colourName": "red",
+        "exit": {
+          "x": 5,
+          "y": 0
+        },
+        "entry": {
+          "x": 4,
+          "y": 0
+        },
+        "next": 17
+      },
+      {
+        "block": 5,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 13,
+        "name": "Roll",
+        "size": 1,
+        "colour": 1,
+        "colourName": "red",
+        "exit": {
+          "x": 5,
+          "y": 0
+        },
+        "entry": {
+          "x": 4,
+          "y": 0
+        },
+        "next": 18
+      },
+      {
+        "block": 7,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 5,
+        "colourName": "dark yellow",
+        "exit": {
+          "x": 7,
+          "y": 0
+        },
+        "entry": {
+          "x": 8,
+          "y": 0
+        },
+        "next": 19
+      },
+      {
+        "block": 8,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 3,
+        "colourName": "light yellow",
+        "exit": {
+          "x": 8,
+          "y": 0
+        },
+        "entry": {
+          "x": 9,
+          "y": 0
+        },
+        "next": 20
+      },
+      {
+        "block": 15,
+        "dp": 1,
+        "cc": 0,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 8,
+        "colourName": "dark green",
+        "exit": {
+          "x": 6,
+          "y": 2
+        },
+        "entry": {
+          "x": 6,
+          "y": 3
+        },
+        "next": 21
+      },
+      {
+        "block": 4,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 6,
+        "name": "Divide",
+        "size": 1,
+        "colour": 14,
+        "colourName": "dark blue",
+        "exit": {
+          "x": 4,
+          "y": 0
+        },
+        "entry": {
+          "x": 3,
+          "y": 0
+        },
+        "next": 22
+      },
+      {
+        "block": 4,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 6,
+        "name": "Divide",
+        "size": 1,
+        "colour": 14,
+        "colourName": "dark blue",
+        "exit": {
+          "x": 4,
+          "y": 0
+        },
+        "entry": {
+          "x": 3,
+          "y": 0
+        },
+        "next": 23
+      },
+      {
+        "block": 8,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 3,
+        "colourName": "light yellow",
+        "exit": {
+          "x": 8,
+          "y": 0
+        },
+        "entry": {
+          "x": 9,
+          "y": 0
+        },
+        "next": 24
+      },
+      {
+        "block": 9,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 15,
+        "colourName": "light magenta",
+        "exit": {
+          "x": 9,
+          "y": 0
+        },
+        "entry": {
+          "x": 10,
+          "y": 0
+        },
+        "next": 25
+      },
+      {
+        "block": 3,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 7,
+        "name": "Modulo",
+        "size": 1,
+        "colour": 2,
+        "colourName": "dark red",
+        "exit": {
+          "x": 3,
+          "y": 0
+        },
+        "entry": {
+          "x": 2,
+          "y": 0
+        },
+        "next": 26
+      },
+      {
+        "block": 3,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 7,
+        "name": "Modulo",
+        "size": 1,
+        "colour": 2,
+        "colourName": "dark red",
+        "exit": {
+          "x": 3,
+          "y": 0
+        },
+        "entry": {
+          "x": 2,
+          "y": 0
+        },
+        "next": 27
+      },
+      {
+        "block": 9,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 15,
+        "colourName": "light magenta",
+        "exit": {
+          "x": 9,
+          "y": 0
+        },
+        "entry": {
+          "x": 10,
+          "y": 0
+        },
+        "next": 28
+      },
+      {
+        "block": 10,
+        "dp": 1,
+        "cc": 1,
+        "kind": "op",
+        "op": 3,
+        "name": "Add",
+        "size": 1,
+        "colour": 9,
+        "colourName": "light cyan",
+        "exit": {
+          "x": 10,
+          "y": 0
+        },
+        "entry": {
+          "x": 10,
+          "y": 1
+        },
+        "next": 29
+      },
+      {
+        "block": 2,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 13,
+        "name": "Roll",
+        "size": 1,
+        "colour": 6,
+        "colourName": "light green",
+        "exit": {
+          "x": 2,
+          "y": 0
+        },
+        "entry": {
+          "x": 1,
+          "y": 0
+        },
+        "next": 30
+      },
+      {
+        "block": 2,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 13,
+        "name": "Roll",
+        "size": 1,
+        "colour": 6,
+        "colourName": "light green",
+        "exit": {
+          "x": 2,
+          "y": 0
+        },
+        "entry": {
+          "x": 1,
+          "y": 0
+        },
+        "next": 31
+      },
+      {
+        "block": 10,
+        "dp": 1,
+        "cc": 0,
+        "kind": "op",
+        "op": 3,
+        "name": "Add",
+        "size": 1,
+        "colour": 9,
+        "colourName": "light cyan",
+        "exit": {
+          "x": 10,
+          "y": 0
+        },
+        "entry": {
+          "x": 10,
+          "y": 1
+        },
+        "next": 32
+      },
+      {
+        "block": 13,
+        "dp": 1,
+        "cc": 1,
+        "kind": "op",
+        "op": 3,
+        "name": "Add",
+        "size": 1,
+        "colour": 12,
+        "colourName": "light blue",
+        "exit": {
+          "x": 10,
+          "y": 1
+        },
+        "entry": {
+          "x": 10,
+          "y": 2
+        },
+        "next": 33
+      },
+      {
+        "block": 1,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 2,
+        "name": "Pop",
+        "size": 1,
+        "colour": 1,
+        "colourName": "red",
+        "exit": {
+          "x": 1,
+          "y": 0
+        },
+        "entry": {
+          "x": 0,
+          "y": 0
+        },
+        "next": 34
+      },
+      {
+        "block": 1,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 2,
+        "name": "Pop",
+        "size": 1,
+        "colour": 1,
+        "colourName": "red",
+        "exit": {
+          "x": 1,
+          "y": 0
+        },
+        "entry": {
+          "x": 0,
+          "y": 0
+        },
+        "next": 35
+      },
+      {
+        "block": 13,
+        "dp": 1,
+        "cc": 0,
+        "kind": "op",
+        "op": 3,
+        "name": "Add",
+        "size": 1,
+        "colour": 12,
+        "colourName": "light blue",
+        "exit": {
+          "x": 10,
+          "y": 1
+        },
+        "entry": {
+          "x": 10,
+          "y": 2
+        },
+        "next": 36
+      },
+      {
+        "block": 17,
+        "dp": 1,
+        "cc": 1,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 15,
+        "colourName": "light magenta",
+        "exit": {
+          "x": 10,
+          "y": 2
+        },
+        "entry": {
+          "x": 10,
+          "y": 3
+        },
+        "next": 37
+      },
+      {
+        "block": 0,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 0,
+        "colourName": "light red",
+        "exit": {
+          "x": 0,
+          "y": 0
+        },
+        "entry": {
+          "x": 1,
+          "y": 0
+        },
+        "next": 1
+      },
+      {
+        "block": 0,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 0,
+        "colourName": "light red",
+        "exit": {
+          "x": 0,
+          "y": 0
+        },
+        "entry": {
+          "x": 1,
+          "y": 0
+        },
+        "next": 38
+      },
+      {
+        "block": 17,
+        "dp": 1,
+        "cc": 0,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 15,
+        "colourName": "light magenta",
+        "exit": {
+          "x": 10,
+          "y": 2
+        },
+        "entry": {
+          "x": 10,
+          "y": 3
+        },
+        "next": 39
+      },
+      {
+        "block": 19,
+        "dp": 1,
+        "cc": 1,
+        "kind": "op",
+        "op": 13,
+        "name": "Roll",
+        "size": 1,
+        "colour": 16,
+        "colourName": "magenta",
+        "exit": {
+          "x": 10,
+          "y": 3
+        },
+        "entry": {
+          "x": 10,
+          "y": 4
+        },
+        "next": 40
+      },
+      {
+        "block": 1,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 8,
+        "name": "Not",
+        "size": 1,
+        "colour": 1,
+        "colourName": "red",
+        "exit": {
+          "x": 1,
+          "y": 0
+        },
+        "entry": {
+          "x": 2,
+          "y": 0
+        },
+        "next": 41
+      },
+      {
+        "block": 19,
+        "dp": 1,
+        "cc": 0,
+        "kind": "op",
+        "op": 13,
+        "name": "Roll",
+        "size": 1,
+        "colour": 16,
+        "colourName": "magenta",
+        "exit": {
+          "x": 10,
+          "y": 3
+        },
+        "entry": {
+          "x": 10,
+          "y": 4
+        },
+        "next": 42
+      },
+      {
+        "block": 21,
+        "dp": 1,
+        "cc": 1,
+        "kind": "op",
+        "op": 3,
+        "name": "Add",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 10,
+          "y": 4
+        },
+        "entry": {
+          "x": 10,
+          "y": 5
+        },
+        "next": 43
+      },
+      {
+        "block": 2,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 14,
+        "name": "Read number",
+        "size": 1,
+        "colour": 6,
+        "colourName": "light green",
+        "exit": {
+          "x": 2,
+          "y": 0
+        },
+        "entry": {
+          "x": 3,
+          "y": 0
+        },
+        "next": 44
+      },
+      {
+        "block": 21,
+        "dp": 1,
+        "cc": 0,
+        "kind": "op",
+        "op": 3,
+        "name": "Add",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 10,
+          "y": 4
+        },
+        "entry": {
+          "x": 10,
+          "y": 5
+        },
+        "next": 45
+      },
+      {
+        "block": 28,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 14,
+        "colourName": "dark blue",
+        "exit": {
+          "x": 10,
+          "y": 5
+        },
+        "entry": {
+          "x": 9,
+          "y": 5
+        },
+        "next": 46
+      },
+      {
+        "block": 3,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 2,
+        "colourName": "dark red",
+        "exit": {
+          "x": 3,
+          "y": 0
+        },
+        "entry": {
+          "x": 4,
+          "y": 0
+        },
+        "next": 47
+      },
+      {
+        "block": 28,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 14,
+        "colourName": "dark blue",
+        "exit": {
+          "x": 10,
+          "y": 5
+        },
+        "entry": {
+          "x": 9,
+          "y": 5
+        },
+        "next": 48
+      },
+      {
+        "block": 27,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 12,
+        "colourName": "light blue",
+        "exit": {
+          "x": 9,
+          "y": 5
+        },
+        "entry": {
+          "x": 8,
+          "y": 5
+        },
+        "next": 49
+      },
+      {
+        "block": 4,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 8,
+        "name": "Not",
+        "size": 1,
+        "colour": 14,
+        "colourName": "dark blue",
+        "exit": {
+          "x": 4,
+          "y": 0
+        },
+        "entry": {
+          "x": 5,
+          "y": 0
+        },
+        "next": 50
+      },
+      {
+        "block": 27,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 12,
+        "colourName": "light blue",
+        "exit": {
+          "x": 9,
+          "y": 5
+        },
+        "entry": {
+          "x": 8,
+          "y": 5
+        },
+        "next": 51
+      },
+      {
+        "block": 26,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 3,
+        "name": "Add",
+        "size": 1,
+        "colour": 6,
+        "colourName": "light green",
+        "exit": {
+          "x": 8,
+          "y": 5
+        },
+        "entry": {
+          "x": 7,
+          "y": 5
+        },
+        "next": 52
+      },
+      {
+        "block": 5,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 10,
+        "name": "Pointer",
+        "size": 1,
+        "colour": 1,
+        "colourName": "red",
+        "exit": {
+          "x": 5,
+          "y": 0
+        },
+        "entry": {
+          "x": 6,
+          "y": 0
+        },
+        "next": [
+          53,
+          54,
+          55,
+          56
+        ]
+      },
+      {
+        "block": 26,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 3,
+        "name": "Add",
+        "size": 1,
+        "colour": 6,
+        "colourName": "light green",
+        "exit": {
+          "x": 8,
+          "y": 5
+        },
+        "entry": {
+          "x": 7,
+          "y": 5
+        },
+        "next": 57
+      },
+      {
+        "block": 25,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 9,
+        "colourName": "light cyan",
+        "exit": {
+          "x": 7,
+          "y": 5
+        },
+        "entry": {
+          "x": 6,
+          "y": 5
+        },
+        "next": 58
+      },
+      {
+        "block": 6,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 6,
+          "y": 0
+        },
+        "entry": {
+          "x": 7,
+          "y": 0
+        },
+        "next": 14
+      },
+      {
+        "block": 6,
+        "dp": 1,
+        "cc": 1,
+        "kind": "op",
+        "op": 2,
+        "name": "Pop",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 6,
+          "y": 0
+        },
+        "entry": {
+          "x": 6,
+          "y": 1
+        },
+        "next": 59
+      },
+      {
+        "block": 6,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 11,
+        "name": "Switch",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 6,
+          "y": 0
+        },
+        "entry": {
+          "x": 5,
+          "y": 0
+        },
+        "next": [
+          13,
+          12
+        ]
+      },
+      {
+        "block": 6,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 6,
+          "y": 0
+        },
+        "entry": {
+          "x": 7,
+          "y": 0
+        },
+        "next": 10
+      },
+      {
+        "block": 25,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 9,
+        "colourName": "light cyan",
+        "exit": {
+          "x": 7,
+          "y": 5
+        },
+        "entry": {
+          "x": 6,
+          "y": 5
+        },
+        "next": 60
+      },
+      {
+        "block": 24,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 13,
+        "name": "Roll",
+        "size": 1,
+        "colour": 10,
+        "colourName": "cyan",
+        "exit": {
+          "x": 6,
+          "y": 5
+        },
+        "entry": {
+          "x": 5,
+          "y": 5
+        },
+        "next": 61
+      },
+      {
+        "block": 12,
+        "dp": 1,
+        "cc": 1,
+        "kind": "op",
+        "op": 16,
+        "name": "Write number",
+        "size": 1,
+        "colour": 10,
+        "colourName": "cyan",
+        "exit": {
+          "x": 6,
+          "y": 1
+        },
+        "entry": {
+          "x": 6,
+          "y": 2
+        },
+        "next": 62
+      },
+      {
+        "block": 24,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 13,
+        "name": "Roll",
+        "size": 1,
+        "colour": 10,
+        "colourName": "cyan",
+        "exit": {
+          "x": 6,
+          "y": 5
+        },
+        "entry": {
+          "x": 5,
+          "y": 5
+        },
+        "next": 63
+      },
+      {
+        "block": 23,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 5,
+        "colourName": "dark yellow",
+        "exit": {
+          "x": 5,
+          "y": 5
+        },
+        "entry": {
+          "x": 4,
+          "y": 5
+        },
+        "next": 64
+      },
+      {
+        "block": 15,
+        "dp": 1,
+        "cc": 1,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 8,
+        "colourName": "dark green",
+        "exit": {
+          "x": 6,
+          "y": 2
+        },
+        "entry": {
+          "x": 6,
+          "y": 3
+        },
+        "next": 65
+      },
+      {
+        "block": 23,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 5,
+        "colourName": "dark yellow",
+        "exit": {
+          "x": 5,
+          "y": 5
+        },
+        "entry": {
+          "x": 4,
+          "y": 5
+        },
+        "next": 66
+      },
+      {
+        "block": 22,
+        "dp": 2,
+        "cc": 0,
+        "kind": "white",
+        "travel": 2,
+        "from": {
+          "x": 4,
+          "y": 5
+        },
+        "to": {
+          "x": 3,
+          "y": 4
+        },
+        "next": 67
+      },
+      {
+        "block": 22,
+        "dp": 2,
+        "cc": 1,
+        "kind": "white",
+        "travel": 2,
+        "from": {
+          "x": 4,
+          "y": 5
+        },
+        "to": {
+          "x": 3,
+          "y": 4
+        },
+        "next": 68
+      },
+      {
+        "block": 20,
+        "dp": 3,
+        "cc": 1,
+        "kind": "op",
+        "op": 4,
+        "name": "Subtract",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 3,
+          "y": 4
+        },
+        "entry": {
+          "x": 3,
+          "y": 3
+        },
+        "next": 69
+      },
+      {
+        "block": 20,
+        "dp": 3,
+        "cc": 0,
+        "kind": "op",
+        "op": 4,
+        "name": "Subtract",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 3,
+          "y": 4
+        },
+        "entry": {
+          "x": 3,
+          "y": 3
+        },
+        "next": 70
+      },
+      {
+        "block": 18,
+        "dp": 3,
+        "cc": 1,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 12,
+        "colourName": "light blue",
+        "exit": {
+          "x": 3,
+          "y": 3
+        },
+        "entry": {
+          "x": 3,
+          "y": 2
+        },
+        "next": 71
+      },
+      {
+        "block": 18,
+        "dp": 3,
+        "cc": 0,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 12,
+        "colourName": "light blue",
+        "exit": {
+          "x": 3,
+          "y": 3
+        },
+        "entry": {
+          "x": 3,
+          "y": 2
+        },
+        "next": 72
+      },
+      {
+        "block": 14,
+        "dp": 3,
+        "cc": 1,
+        "kind": "op",
+        "op": 8,
+        "name": "Not",
+        "size": 1,
+        "colour": 13,
+        "colourName": "blue",
+        "exit": {
+          "x": 3,
+          "y": 2
+        },
+        "entry": {
+          "x": 3,
+          "y": 1
+        },
+        "next": 73
+      },
+      {
+        "block": 14,
+        "dp": 3,
+        "cc": 0,
+        "kind": "op",
+        "op": 8,
+        "name": "Not",
+        "size": 1,
+        "colour": 13,
+        "colourName": "blue",
+        "exit": {
+          "x": 3,
+          "y": 2
+        },
+        "entry": {
+          "x": 3,
+          "y": 1
+        },
+        "next": 74
+      },
+      {
+        "block": 11,
+        "dp": 3,
+        "cc": 1,
+        "kind": "op",
+        "op": 2,
+        "name": "Pop",
+        "size": 1,
+        "colour": 0,
+        "colourName": "light red",
+        "exit": {
+          "x": 3,
+          "y": 1
+        },
+        "entry": {
+          "x": 3,
+          "y": 0
+        },
+        "next": 75
+      },
+      {
+        "block": 11,
+        "dp": 3,
+        "cc": 0,
+        "kind": "op",
+        "op": 2,
+        "name": "Pop",
+        "size": 1,
+        "colour": 0,
+        "colourName": "light red",
+        "exit": {
+          "x": 3,
+          "y": 1
+        },
+        "entry": {
+          "x": 3,
+          "y": 0
+        },
+        "next": 76
+      },
+      {
+        "block": 3,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 2,
+        "colourName": "dark red",
+        "exit": {
+          "x": 3,
+          "y": 0
+        },
+        "entry": {
+          "x": 4,
+          "y": 0
+        },
+        "next": 4
+      },
+      {
+        "block": 3,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 2,
+        "colourName": "dark red",
+        "exit": {
+          "x": 3,
+          "y": 0
+        },
+        "entry": {
+          "x": 4,
+          "y": 0
+        },
+        "next": 47
+      }
+    ]
+  },
+  "machine": {
+    "states": 77,
+    "exactOutputs": true,
+    "outputCounts": [
+      1
+    ],
+    "proofComplete": true
+  },
+  "ir": {
+    "kind": "machine",
+    "exact": true,
+    "numberOutputs": 1,
+    "writesCharacters": false,
+    "proof": {
+      "complete": true,
+      "counts": [
+        1
+      ]
+    },
+    "states": [
+      {
+        "block": 0,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 0,
+        "colourName": "light red",
+        "exit": {
+          "x": 0,
+          "y": 0
+        },
+        "entry": {
+          "x": 1,
+          "y": 0
+        },
+        "next": 1
+      },
+      {
+        "block": 1,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 8,
+        "name": "Not",
+        "size": 1,
+        "colour": 1,
+        "colourName": "red",
+        "exit": {
+          "x": 1,
+          "y": 0
+        },
+        "entry": {
+          "x": 2,
+          "y": 0
+        },
+        "next": 2
+      },
+      {
+        "block": 2,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 14,
+        "name": "Read number",
+        "size": 1,
+        "colour": 6,
+        "colourName": "light green",
+        "exit": {
+          "x": 2,
+          "y": 0
+        },
+        "entry": {
+          "x": 3,
+          "y": 0
+        },
+        "next": 3
+      },
+      {
+        "block": 3,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 2,
+        "colourName": "dark red",
+        "exit": {
+          "x": 3,
+          "y": 0
+        },
+        "entry": {
+          "x": 4,
+          "y": 0
+        },
+        "next": 4
+      },
+      {
+        "block": 4,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 8,
+        "name": "Not",
+        "size": 1,
+        "colour": 14,
+        "colourName": "dark blue",
+        "exit": {
+          "x": 4,
+          "y": 0
+        },
+        "entry": {
+          "x": 5,
+          "y": 0
+        },
+        "next": 5
+      },
+      {
+        "block": 5,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 10,
+        "name": "Pointer",
+        "size": 1,
+        "colour": 1,
+        "colourName": "red",
+        "exit": {
+          "x": 5,
+          "y": 0
+        },
+        "entry": {
+          "x": 6,
+          "y": 0
+        },
+        "next": [
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "block": 6,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 6,
+          "y": 0
+        },
+        "entry": {
+          "x": 7,
+          "y": 0
+        },
+        "next": 10
+      },
+      {
+        "block": 6,
+        "dp": 1,
+        "cc": 0,
+        "kind": "op",
+        "op": 2,
+        "name": "Pop",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 6,
+          "y": 0
+        },
+        "entry": {
+          "x": 6,
+          "y": 1
+        },
+        "next": 11
+      },
+      {
+        "block": 6,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 11,
+        "name": "Switch",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 6,
+          "y": 0
+        },
+        "entry": {
+          "x": 5,
+          "y": 0
+        },
+        "next": [
+          12,
+          13
+        ]
+      },
+      {
+        "block": 6,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 6,
+          "y": 0
+        },
+        "entry": {
+          "x": 7,
+          "y": 0
+        },
+        "next": 14
+      },
+      {
+        "block": 7,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 5,
+        "colourName": "dark yellow",
+        "exit": {
+          "x": 7,
+          "y": 0
+        },
+        "entry": {
+          "x": 8,
+          "y": 0
+        },
+        "next": 15
+      },
+      {
+        "block": 12,
+        "dp": 1,
+        "cc": 0,
+        "kind": "op",
+        "op": 16,
+        "name": "Write number",
+        "size": 1,
+        "colour": 10,
+        "colourName": "cyan",
+        "exit": {
+          "x": 6,
+          "y": 1
+        },
+        "entry": {
+          "x": 6,
+          "y": 2
+        },
+        "next": 16
+      },
+      {
+        "block": 5,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 13,
+        "name": "Roll",
+        "size": 1,
+        "colour": 1,
+        "colourName": "red",
+        "exit": {
+          "x": 5,
+          "y": 0
+        },
+        "entry": {
+          "x": 4,
+          "y": 0
+        },
+        "next": 17
+      },
+      {
+        "block": 5,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 13,
+        "name": "Roll",
+        "size": 1,
+        "colour": 1,
+        "colourName": "red",
+        "exit": {
+          "x": 5,
+          "y": 0
+        },
+        "entry": {
+          "x": 4,
+          "y": 0
+        },
+        "next": 18
+      },
+      {
+        "block": 7,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 5,
+        "colourName": "dark yellow",
+        "exit": {
+          "x": 7,
+          "y": 0
+        },
+        "entry": {
+          "x": 8,
+          "y": 0
+        },
+        "next": 19
+      },
+      {
+        "block": 8,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 3,
+        "colourName": "light yellow",
+        "exit": {
+          "x": 8,
+          "y": 0
+        },
+        "entry": {
+          "x": 9,
+          "y": 0
+        },
+        "next": 20
+      },
+      {
+        "block": 15,
+        "dp": 1,
+        "cc": 0,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 8,
+        "colourName": "dark green",
+        "exit": {
+          "x": 6,
+          "y": 2
+        },
+        "entry": {
+          "x": 6,
+          "y": 3
+        },
+        "next": 21
+      },
+      {
+        "block": 4,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 6,
+        "name": "Divide",
+        "size": 1,
+        "colour": 14,
+        "colourName": "dark blue",
+        "exit": {
+          "x": 4,
+          "y": 0
+        },
+        "entry": {
+          "x": 3,
+          "y": 0
+        },
+        "next": 22
+      },
+      {
+        "block": 4,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 6,
+        "name": "Divide",
+        "size": 1,
+        "colour": 14,
+        "colourName": "dark blue",
+        "exit": {
+          "x": 4,
+          "y": 0
+        },
+        "entry": {
+          "x": 3,
+          "y": 0
+        },
+        "next": 23
+      },
+      {
+        "block": 8,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 3,
+        "colourName": "light yellow",
+        "exit": {
+          "x": 8,
+          "y": 0
+        },
+        "entry": {
+          "x": 9,
+          "y": 0
+        },
+        "next": 24
+      },
+      {
+        "block": 9,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 15,
+        "colourName": "light magenta",
+        "exit": {
+          "x": 9,
+          "y": 0
+        },
+        "entry": {
+          "x": 10,
+          "y": 0
+        },
+        "next": 25
+      },
+      {
+        "block": 16,
+        "dp": 1,
+        "cc": 0,
+        "kind": "halt"
+      },
+      {
+        "block": 3,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 7,
+        "name": "Modulo",
+        "size": 1,
+        "colour": 2,
+        "colourName": "dark red",
+        "exit": {
+          "x": 3,
+          "y": 0
+        },
+        "entry": {
+          "x": 2,
+          "y": 0
+        },
+        "next": 26
+      },
+      {
+        "block": 3,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 7,
+        "name": "Modulo",
+        "size": 1,
+        "colour": 2,
+        "colourName": "dark red",
+        "exit": {
+          "x": 3,
+          "y": 0
+        },
+        "entry": {
+          "x": 2,
+          "y": 0
+        },
+        "next": 27
+      },
+      {
+        "block": 9,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 15,
+        "colourName": "light magenta",
+        "exit": {
+          "x": 9,
+          "y": 0
+        },
+        "entry": {
+          "x": 10,
+          "y": 0
+        },
+        "next": 28
+      },
+      {
+        "block": 10,
+        "dp": 1,
+        "cc": 1,
+        "kind": "op",
+        "op": 3,
+        "name": "Add",
+        "size": 1,
+        "colour": 9,
+        "colourName": "light cyan",
+        "exit": {
+          "x": 10,
+          "y": 0
+        },
+        "entry": {
+          "x": 10,
+          "y": 1
+        },
+        "next": 29
+      },
+      {
+        "block": 2,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 13,
+        "name": "Roll",
+        "size": 1,
+        "colour": 6,
+        "colourName": "light green",
+        "exit": {
+          "x": 2,
+          "y": 0
+        },
+        "entry": {
+          "x": 1,
+          "y": 0
+        },
+        "next": 30
+      },
+      {
+        "block": 2,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 13,
+        "name": "Roll",
+        "size": 1,
+        "colour": 6,
+        "colourName": "light green",
+        "exit": {
+          "x": 2,
+          "y": 0
+        },
+        "entry": {
+          "x": 1,
+          "y": 0
+        },
+        "next": 31
+      },
+      {
+        "block": 10,
+        "dp": 1,
+        "cc": 0,
+        "kind": "op",
+        "op": 3,
+        "name": "Add",
+        "size": 1,
+        "colour": 9,
+        "colourName": "light cyan",
+        "exit": {
+          "x": 10,
+          "y": 0
+        },
+        "entry": {
+          "x": 10,
+          "y": 1
+        },
+        "next": 32
+      },
+      {
+        "block": 13,
+        "dp": 1,
+        "cc": 1,
+        "kind": "op",
+        "op": 3,
+        "name": "Add",
+        "size": 1,
+        "colour": 12,
+        "colourName": "light blue",
+        "exit": {
+          "x": 10,
+          "y": 1
+        },
+        "entry": {
+          "x": 10,
+          "y": 2
+        },
+        "next": 33
+      },
+      {
+        "block": 1,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 2,
+        "name": "Pop",
+        "size": 1,
+        "colour": 1,
+        "colourName": "red",
+        "exit": {
+          "x": 1,
+          "y": 0
+        },
+        "entry": {
+          "x": 0,
+          "y": 0
+        },
+        "next": 34
+      },
+      {
+        "block": 1,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 2,
+        "name": "Pop",
+        "size": 1,
+        "colour": 1,
+        "colourName": "red",
+        "exit": {
+          "x": 1,
+          "y": 0
+        },
+        "entry": {
+          "x": 0,
+          "y": 0
+        },
+        "next": 35
+      },
+      {
+        "block": 13,
+        "dp": 1,
+        "cc": 0,
+        "kind": "op",
+        "op": 3,
+        "name": "Add",
+        "size": 1,
+        "colour": 12,
+        "colourName": "light blue",
+        "exit": {
+          "x": 10,
+          "y": 1
+        },
+        "entry": {
+          "x": 10,
+          "y": 2
+        },
+        "next": 36
+      },
+      {
+        "block": 17,
+        "dp": 1,
+        "cc": 1,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 15,
+        "colourName": "light magenta",
+        "exit": {
+          "x": 10,
+          "y": 2
+        },
+        "entry": {
+          "x": 10,
+          "y": 3
+        },
+        "next": 37
+      },
+      {
+        "block": 0,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 0,
+        "colourName": "light red",
+        "exit": {
+          "x": 0,
+          "y": 0
+        },
+        "entry": {
+          "x": 1,
+          "y": 0
+        },
+        "next": 1
+      },
+      {
+        "block": 0,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 0,
+        "colourName": "light red",
+        "exit": {
+          "x": 0,
+          "y": 0
+        },
+        "entry": {
+          "x": 1,
+          "y": 0
+        },
+        "next": 38
+      },
+      {
+        "block": 17,
+        "dp": 1,
+        "cc": 0,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 15,
+        "colourName": "light magenta",
+        "exit": {
+          "x": 10,
+          "y": 2
+        },
+        "entry": {
+          "x": 10,
+          "y": 3
+        },
+        "next": 39
+      },
+      {
+        "block": 19,
+        "dp": 1,
+        "cc": 1,
+        "kind": "op",
+        "op": 13,
+        "name": "Roll",
+        "size": 1,
+        "colour": 16,
+        "colourName": "magenta",
+        "exit": {
+          "x": 10,
+          "y": 3
+        },
+        "entry": {
+          "x": 10,
+          "y": 4
+        },
+        "next": 40
+      },
+      {
+        "block": 1,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 8,
+        "name": "Not",
+        "size": 1,
+        "colour": 1,
+        "colourName": "red",
+        "exit": {
+          "x": 1,
+          "y": 0
+        },
+        "entry": {
+          "x": 2,
+          "y": 0
+        },
+        "next": 41
+      },
+      {
+        "block": 19,
+        "dp": 1,
+        "cc": 0,
+        "kind": "op",
+        "op": 13,
+        "name": "Roll",
+        "size": 1,
+        "colour": 16,
+        "colourName": "magenta",
+        "exit": {
+          "x": 10,
+          "y": 3
+        },
+        "entry": {
+          "x": 10,
+          "y": 4
+        },
+        "next": 42
+      },
+      {
+        "block": 21,
+        "dp": 1,
+        "cc": 1,
+        "kind": "op",
+        "op": 3,
+        "name": "Add",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 10,
+          "y": 4
+        },
+        "entry": {
+          "x": 10,
+          "y": 5
+        },
+        "next": 43
+      },
+      {
+        "block": 2,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 14,
+        "name": "Read number",
+        "size": 1,
+        "colour": 6,
+        "colourName": "light green",
+        "exit": {
+          "x": 2,
+          "y": 0
+        },
+        "entry": {
+          "x": 3,
+          "y": 0
+        },
+        "next": 44
+      },
+      {
+        "block": 21,
+        "dp": 1,
+        "cc": 0,
+        "kind": "op",
+        "op": 3,
+        "name": "Add",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 10,
+          "y": 4
+        },
+        "entry": {
+          "x": 10,
+          "y": 5
+        },
+        "next": 45
+      },
+      {
+        "block": 28,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 14,
+        "colourName": "dark blue",
+        "exit": {
+          "x": 10,
+          "y": 5
+        },
+        "entry": {
+          "x": 9,
+          "y": 5
+        },
+        "next": 46
+      },
+      {
+        "block": 3,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 2,
+        "colourName": "dark red",
+        "exit": {
+          "x": 3,
+          "y": 0
+        },
+        "entry": {
+          "x": 4,
+          "y": 0
+        },
+        "next": 47
+      },
+      {
+        "block": 28,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 14,
+        "colourName": "dark blue",
+        "exit": {
+          "x": 10,
+          "y": 5
+        },
+        "entry": {
+          "x": 9,
+          "y": 5
+        },
+        "next": 48
+      },
+      {
+        "block": 27,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 12,
+        "colourName": "light blue",
+        "exit": {
+          "x": 9,
+          "y": 5
+        },
+        "entry": {
+          "x": 8,
+          "y": 5
+        },
+        "next": 49
+      },
+      {
+        "block": 4,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 8,
+        "name": "Not",
+        "size": 1,
+        "colour": 14,
+        "colourName": "dark blue",
+        "exit": {
+          "x": 4,
+          "y": 0
+        },
+        "entry": {
+          "x": 5,
+          "y": 0
+        },
+        "next": 50
+      },
+      {
+        "block": 27,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 12,
+        "colourName": "light blue",
+        "exit": {
+          "x": 9,
+          "y": 5
+        },
+        "entry": {
+          "x": 8,
+          "y": 5
+        },
+        "next": 51
+      },
+      {
+        "block": 26,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 3,
+        "name": "Add",
+        "size": 1,
+        "colour": 6,
+        "colourName": "light green",
+        "exit": {
+          "x": 8,
+          "y": 5
+        },
+        "entry": {
+          "x": 7,
+          "y": 5
+        },
+        "next": 52
+      },
+      {
+        "block": 5,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 10,
+        "name": "Pointer",
+        "size": 1,
+        "colour": 1,
+        "colourName": "red",
+        "exit": {
+          "x": 5,
+          "y": 0
+        },
+        "entry": {
+          "x": 6,
+          "y": 0
+        },
+        "next": [
+          53,
+          54,
+          55,
+          56
+        ]
+      },
+      {
+        "block": 26,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 3,
+        "name": "Add",
+        "size": 1,
+        "colour": 6,
+        "colourName": "light green",
+        "exit": {
+          "x": 8,
+          "y": 5
+        },
+        "entry": {
+          "x": 7,
+          "y": 5
+        },
+        "next": 57
+      },
+      {
+        "block": 25,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 9,
+        "colourName": "light cyan",
+        "exit": {
+          "x": 7,
+          "y": 5
+        },
+        "entry": {
+          "x": 6,
+          "y": 5
+        },
+        "next": 58
+      },
+      {
+        "block": 6,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 6,
+          "y": 0
+        },
+        "entry": {
+          "x": 7,
+          "y": 0
+        },
+        "next": 14
+      },
+      {
+        "block": 6,
+        "dp": 1,
+        "cc": 1,
+        "kind": "op",
+        "op": 2,
+        "name": "Pop",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 6,
+          "y": 0
+        },
+        "entry": {
+          "x": 6,
+          "y": 1
+        },
+        "next": 59
+      },
+      {
+        "block": 6,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 11,
+        "name": "Switch",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 6,
+          "y": 0
+        },
+        "entry": {
+          "x": 5,
+          "y": 0
+        },
+        "next": [
+          13,
+          12
+        ]
+      },
+      {
+        "block": 6,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 6,
+          "y": 0
+        },
+        "entry": {
+          "x": 7,
+          "y": 0
+        },
+        "next": 10
+      },
+      {
+        "block": 25,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 9,
+        "colourName": "light cyan",
+        "exit": {
+          "x": 7,
+          "y": 5
+        },
+        "entry": {
+          "x": 6,
+          "y": 5
+        },
+        "next": 60
+      },
+      {
+        "block": 24,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 13,
+        "name": "Roll",
+        "size": 1,
+        "colour": 10,
+        "colourName": "cyan",
+        "exit": {
+          "x": 6,
+          "y": 5
+        },
+        "entry": {
+          "x": 5,
+          "y": 5
+        },
+        "next": 61
+      },
+      {
+        "block": 12,
+        "dp": 1,
+        "cc": 1,
+        "kind": "op",
+        "op": 16,
+        "name": "Write number",
+        "size": 1,
+        "colour": 10,
+        "colourName": "cyan",
+        "exit": {
+          "x": 6,
+          "y": 1
+        },
+        "entry": {
+          "x": 6,
+          "y": 2
+        },
+        "next": 62
+      },
+      {
+        "block": 24,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 13,
+        "name": "Roll",
+        "size": 1,
+        "colour": 10,
+        "colourName": "cyan",
+        "exit": {
+          "x": 6,
+          "y": 5
+        },
+        "entry": {
+          "x": 5,
+          "y": 5
+        },
+        "next": 63
+      },
+      {
+        "block": 23,
+        "dp": 2,
+        "cc": 0,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 5,
+        "colourName": "dark yellow",
+        "exit": {
+          "x": 5,
+          "y": 5
+        },
+        "entry": {
+          "x": 4,
+          "y": 5
+        },
+        "next": 64
+      },
+      {
+        "block": 15,
+        "dp": 1,
+        "cc": 1,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 8,
+        "colourName": "dark green",
+        "exit": {
+          "x": 6,
+          "y": 2
+        },
+        "entry": {
+          "x": 6,
+          "y": 3
+        },
+        "next": 65
+      },
+      {
+        "block": 23,
+        "dp": 2,
+        "cc": 1,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 5,
+        "colourName": "dark yellow",
+        "exit": {
+          "x": 5,
+          "y": 5
+        },
+        "entry": {
+          "x": 4,
+          "y": 5
+        },
+        "next": 66
+      },
+      {
+        "block": 22,
+        "dp": 2,
+        "cc": 0,
+        "kind": "white",
+        "travel": 2,
+        "from": {
+          "x": 4,
+          "y": 5
+        },
+        "to": {
+          "x": 3,
+          "y": 4
+        },
+        "next": 67
+      },
+      {
+        "block": 16,
+        "dp": 1,
+        "cc": 1,
+        "kind": "halt"
+      },
+      {
+        "block": 22,
+        "dp": 2,
+        "cc": 1,
+        "kind": "white",
+        "travel": 2,
+        "from": {
+          "x": 4,
+          "y": 5
+        },
+        "to": {
+          "x": 3,
+          "y": 4
+        },
+        "next": 68
+      },
+      {
+        "block": 20,
+        "dp": 3,
+        "cc": 1,
+        "kind": "op",
+        "op": 4,
+        "name": "Subtract",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 3,
+          "y": 4
+        },
+        "entry": {
+          "x": 3,
+          "y": 3
+        },
+        "next": 69
+      },
+      {
+        "block": 20,
+        "dp": 3,
+        "cc": 0,
+        "kind": "op",
+        "op": 4,
+        "name": "Subtract",
+        "size": 1,
+        "colour": 11,
+        "colourName": "dark cyan",
+        "exit": {
+          "x": 3,
+          "y": 4
+        },
+        "entry": {
+          "x": 3,
+          "y": 3
+        },
+        "next": 70
+      },
+      {
+        "block": 18,
+        "dp": 3,
+        "cc": 1,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 12,
+        "colourName": "light blue",
+        "exit": {
+          "x": 3,
+          "y": 3
+        },
+        "entry": {
+          "x": 3,
+          "y": 2
+        },
+        "next": 71
+      },
+      {
+        "block": 18,
+        "dp": 3,
+        "cc": 0,
+        "kind": "op",
+        "op": 1,
+        "name": "Push",
+        "size": 1,
+        "colour": 12,
+        "colourName": "light blue",
+        "exit": {
+          "x": 3,
+          "y": 3
+        },
+        "entry": {
+          "x": 3,
+          "y": 2
+        },
+        "next": 72
+      },
+      {
+        "block": 14,
+        "dp": 3,
+        "cc": 1,
+        "kind": "op",
+        "op": 8,
+        "name": "Not",
+        "size": 1,
+        "colour": 13,
+        "colourName": "blue",
+        "exit": {
+          "x": 3,
+          "y": 2
+        },
+        "entry": {
+          "x": 3,
+          "y": 1
+        },
+        "next": 73
+      },
+      {
+        "block": 14,
+        "dp": 3,
+        "cc": 0,
+        "kind": "op",
+        "op": 8,
+        "name": "Not",
+        "size": 1,
+        "colour": 13,
+        "colourName": "blue",
+        "exit": {
+          "x": 3,
+          "y": 2
+        },
+        "entry": {
+          "x": 3,
+          "y": 1
+        },
+        "next": 74
+      },
+      {
+        "block": 11,
+        "dp": 3,
+        "cc": 1,
+        "kind": "op",
+        "op": 2,
+        "name": "Pop",
+        "size": 1,
+        "colour": 0,
+        "colourName": "light red",
+        "exit": {
+          "x": 3,
+          "y": 1
+        },
+        "entry": {
+          "x": 3,
+          "y": 0
+        },
+        "next": 75
+      },
+      {
+        "block": 11,
+        "dp": 3,
+        "cc": 0,
+        "kind": "op",
+        "op": 2,
+        "name": "Pop",
+        "size": 1,
+        "colour": 0,
+        "colourName": "light red",
+        "exit": {
+          "x": 3,
+          "y": 1
+        },
+        "entry": {
+          "x": 3,
+          "y": 0
+        },
+        "next": 76
+      },
+      {
+        "block": 3,
+        "dp": 0,
+        "cc": 0,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 2,
+        "colourName": "dark red",
+        "exit": {
+          "x": 3,
+          "y": 0
+        },
+        "entry": {
+          "x": 4,
+          "y": 0
+        },
+        "next": 4
+      },
+      {
+        "block": 3,
+        "dp": 0,
+        "cc": 1,
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "size": 1,
+        "colour": 2,
+        "colourName": "dark red",
+        "exit": {
+          "x": 3,
+          "y": 0
+        },
+        "entry": {
+          "x": 4,
+          "y": 0
+        },
+        "next": 47
+      }
+    ]
+  },
+  "textTemplate": "numbers",
+  "backend": {
+    "name": "piet-sbpf-direct",
+    "version": "1.0.0",
+    "sbpf": "v3",
+    "abi": "piet-calculator-1"
+  },
+  "build": "node backend/cli.mjs compile <png> --out <dir> --backend sbpf (piet-sbpf-direct 1.0.0); no Rust, no LLVM",
+  "executableSha256": "c3206bdf132ad7fb3c0baba4d7797a4aad639c85f036e6de26226bc3427df13f",
+  "executableBytes": 6720,
+  "instructions": 825,
+  "routines": [
+    "i128divmod",
+    "push",
+    "pop",
+    "add",
+    "sub",
+    "div",
+    "mod",
+    "not",
+    "dup",
+    "roll",
+    "read",
+    "wnum",
+    "ptr",
+    "sw",
+    "finish"
+  ]
+}

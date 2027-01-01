@@ -1,0 +1,72 @@
+Trace (executed path through the pixels)
+  1  Read number       leaves cyan block of 40 at (4, 0), enters (5, 0)
+  2  Duplicate         leaves light yellow block of 12 at (7, 0), enters (8, 0)
+  3  Push 4            leaves light magenta block of 4 at (9, 0), enters (10, 0)
+  4  Divide            leaves magenta block of 17 at (13, 2), enters (14, 2)
+  5  Duplicate         leaves yellow block of 13 at (15, 4), enters (15, 5)
+  6  Write number      leaves magenta block of 10 at (15, 6), enters (15, 7)
+  7  Push 10           leaves dark blue block of 10 at (15, 8), enters (15, 9)
+  8  Write character   leaves light blue block of 15 at (10, 11), enters (9, 11)
+  9  Subtract          leaves dark cyan block of 4 at (8, 11), enters (7, 11)
+ 10  Write number      leaves light blue block of 6 at (5, 11), enters (4, 11)
+     End (blocked)
+
+Calculation (checked i128, floor division)
+  v0 = amount
+  v1 = 4
+  v2 = v0 floor/ v1 (13, 2)
+  v3 = v0 - v2 (8, 11)
+
+Output (return data is u64 little-endian, in this order)
+  return[0] = v2   (Write number (15, 6))
+  "\n" in text output only   (Write character (10, 11))
+  return[1] = v3   (Write number (5, 11))
+
+sBPF v3 machine code (direct backend)
+; entry: no accounts (fault 1), exactly 8 bytes of data (fault 2)
+    0:  b7 00 00 00 01 00 00 00                          mov64 r0, 0x1
+    1:  79 12 00 00 00 00 00 00                          ldxdw r2, [r1 + 0x0]
+    2:  55 02 1f 00 00 00 00 00                          jne r2, 0x0, +31   ; -> 34
+    3:  b7 00 00 00 02 00 00 00                          mov64 r0, 0x2
+    4:  79 12 08 00 00 00 00 00                          ldxdw r2, [r1 + 0x8]
+    5:  55 02 1c 00 08 00 00 00                          jne r2, 0x8, +28   ; -> 34
+    6:  18 09 00 00 00 00 00 00 00 00 00 00 03 00 00 00  lddw r9, 0x300000000
+; v0 = amount
+    8:  79 12 10 00 00 00 00 00                          ldxdw r2, [r1 + 0x10]
+    9:  7b 29 60 01 00 00 00 00                          stxdw [r9 + 0x160], r2
+; v2 = div(v0, v1) at (13, 2)
+   10:  79 92 60 01 00 00 00 00                          ldxdw r2, [r9 + 0x160]
+   11:  37 02 00 00 04 00 00 00                          div64 r2, 0x4
+   12:  7b 29 80 01 00 00 00 00                          stxdw [r9 + 0x180], r2
+; v3 = sub(v0, v2) at (8, 11)
+   13:  79 92 60 01 00 00 00 00                          ldxdw r2, [r9 + 0x160]
+   14:  b7 03 00 00 00 00 00 00                          mov64 r3, 0x0
+   15:  79 94 80 01 00 00 00 00                          ldxdw r4, [r9 + 0x180]
+   16:  b7 05 00 00 00 00 00 00                          mov64 r5, 0x0
+   17:  3d 42 01 00 00 00 00 00                          jge r2, r4, +1   ; -> 19
+   18:  17 03 00 00 01 00 00 00                          sub64 r3, 0x1
+   19:  1f 42 00 00 00 00 00 00                          sub64 r2, r4
+   20:  1f 53 00 00 00 00 00 00                          sub64 r3, r5
+   21:  7b 29 90 01 00 00 00 00                          stxdw [r9 + 0x190], r2
+   22:  7b 39 98 01 00 00 00 00                          stxdw [r9 + 0x198], r3
+; return[0] = v2 (Write number at (15, 6))
+   23:  79 92 80 01 00 00 00 00                          ldxdw r2, [r9 + 0x180]
+   24:  7b 29 60 00 00 00 00 00                          stxdw [r9 + 0x60], r2
+; return[1] = v3 (Write number at (5, 11))
+   25:  79 93 98 01 00 00 00 00                          ldxdw r3, [r9 + 0x198]
+   26:  55 03 0a 00 00 00 00 00                          jne r3, 0x0, +10   ; -> 37
+   27:  79 92 90 01 00 00 00 00                          ldxdw r2, [r9 + 0x190]
+   28:  7b 29 68 00 00 00 00 00                          stxdw [r9 + 0x68], r2
+; sol_set_return_data(2 x u64)
+   29:  bf 91 00 00 00 00 00 00                          mov64 r1, r9
+   30:  07 01 00 00 60 00 00 00                          add64 r1, 0x60
+   31:  b7 02 00 00 10 00 00 00                          mov64 r2, 0x10
+   32:  85 00 00 00 eb d3 26 a2                          syscall sol_set_return_data
+   33:  b7 00 00 00 00 00 00 00                          mov64 r0, 0x0
+   34:  95 00 00 00 00 00 00 00                          exit
+; fault 3: overflow
+   35:  b7 00 00 00 03 00 00 00                          mov64 r0, 0x3
+   36:  95 00 00 00 00 00 00 00                          exit
+; fault 4: output out of range
+   37:  b7 00 00 00 04 00 00 00                          mov64 r0, 0x4
+   38:  95 00 00 00 00 00 00 00                          exit

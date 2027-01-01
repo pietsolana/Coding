@@ -1,0 +1,996 @@
+State machine (77 states; Pointer and Switch choose the next state at run time)
+   0  Push 1            leaves dark magenta block of 1 at (0, 0) [right, left] -> 1
+   1  Read character    leaves light magenta block of 1 at (1, 0) [right, left] -> 2
+   2  Subtract          leaves light blue block of 1 at (2, 0) [right, left] -> 3
+   3  Subtract          leaves magenta block of 1 at (3, 0) [right, left] -> 4
+   4  Duplicate         leaves dark red block of 1 at (4, 0) [right, left] -> 5
+   5  Not               leaves dark blue block of 1 at (5, 0) [right, left] -> 6
+   6  Pointer           leaves red block of 1 at (6, 0) [right, left] -> right:7 down:8 left:9 up:10
+   7  Pop               leaves dark cyan block of 1 at (7, 0) [right, left] -> 11
+   8  Divide            leaves dark cyan block of 1 at (7, 0) [down, left] -> 12
+   9  Switch            leaves dark cyan block of 1 at (7, 0) [left, left] -> same:13 flipped:14
+  10  Pop               leaves dark cyan block of 1 at (7, 0) [right, right] -> 15
+  11  Duplicate         leaves cyan block of 1 at (8, 0) [right, left] -> 16
+  12  Read number       leaves dark magenta block of 1 at (7, 1) [down, left] -> 17
+  13  Roll              leaves red block of 1 at (6, 0) [left, left] -> 18
+  14  Roll              leaves red block of 1 at (6, 0) [left, right] -> 19
+  15  Duplicate         leaves cyan block of 1 at (8, 0) [right, right] -> 20
+  16  Switch            leaves yellow block of 1 at (9, 0) [right, left] -> same:21 flipped:22
+  17  Write number      leaves cyan block of 1 at (7, 2) [down, left] -> 23
+  18  Divide            leaves dark blue block of 1 at (5, 0) [left, left] -> 24
+  19  Divide            leaves dark blue block of 1 at (5, 0) [left, right] -> 25
+  20  Switch            leaves yellow block of 1 at (9, 0) [right, right] -> same:22 flipped:21
+  21  Push 1            leaves light blue block of 1 at (10, 0) [down, right] -> 26
+  22  Push 1            leaves light blue block of 1 at (10, 0) [down, left] -> 27
+  23  End [down, left]
+  24  Write character   leaves dark red block of 1 at (4, 0) [left, left] -> 28
+  25  Write character   leaves dark red block of 1 at (4, 0) [left, right] -> 29
+  26  Subtract          leaves blue block of 1 at (10, 1) [down, right] -> 30
+  27  Subtract          leaves blue block of 1 at (10, 1) [down, left] -> 31
+  28  Write character   leaves magenta block of 1 at (3, 0) [left, left] -> 32
+  29  Write character   leaves magenta block of 1 at (3, 0) [left, right] -> 33
+  30  Switch            leaves dark magenta block of 1 at (10, 2) [down, right] -> same:34 flipped:35
+  31  Switch            leaves dark magenta block of 1 at (10, 2) [down, left] -> same:35 flipped:34
+  32  Add               leaves light blue block of 1 at (2, 0) [left, left] -> 36
+  33  Add               leaves light blue block of 1 at (2, 0) [left, right] -> 37
+  34  Pop               leaves green block of 1 at (10, 3) [down, right] -> 38
+  35  Pop               leaves green block of 1 at (10, 3) [down, left] -> 39
+  36  Pop               leaves light magenta block of 1 at (1, 0) [left, left] -> 40
+  37  Pop               leaves light magenta block of 1 at (1, 0) [left, right] -> 41
+  38  Switch            leaves light green block of 1 at (10, 4) [down, right] -> same:42 flipped:43
+  39  Switch            leaves light green block of 1 at (10, 4) [down, left] -> same:43 flipped:42
+  40  Push 1            leaves dark magenta block of 1 at (0, 0) [right, left] -> 1
+  41  Push 1            leaves dark magenta block of 1 at (0, 0) [right, right] -> 44
+  42  Not               leaves dark magenta block of 1 at (10, 5) [left, left] -> 45
+  43  Not               leaves dark magenta block of 1 at (10, 5) [left, right] -> 46
+  44  Read character    leaves light magenta block of 1 at (1, 0) [right, right] -> 47
+  45  Write number      leaves yellow block of 1 at (9, 5) [left, left] -> 48
+  46  Write number      leaves yellow block of 1 at (9, 5) [left, right] -> 49
+  47  Subtract          leaves light blue block of 1 at (2, 0) [right, right] -> 50
+  48  Pop               leaves dark red block of 1 at (8, 5) [left, left] -> 51
+  49  Pop               leaves dark red block of 1 at (8, 5) [left, right] -> 52
+  50  Subtract          leaves magenta block of 1 at (3, 0) [right, right] -> 53
+  51  Duplicate         leaves red block of 1 at (7, 5) [left, left] -> 54
+  52  Duplicate         leaves red block of 1 at (7, 5) [left, right] -> 55
+  53  Duplicate         leaves dark red block of 1 at (4, 0) [right, right] -> 56
+  54  Roll              leaves blue block of 1 at (6, 5) [left, left] -> 57
+  55  Roll              leaves blue block of 1 at (6, 5) [left, right] -> 58
+  56  Not               leaves dark blue block of 1 at (5, 0) [right, right] -> 59
+  57  Cross white       from (5, 5) to (4, 4) -> 60
+  58  Cross white       from (5, 5) to (4, 4) -> 61
+  59  Pointer           leaves red block of 1 at (6, 0) [right, right] -> right:62 down:63 left:64 up:65
+  60  Switch            leaves yellow block of 1 at (4, 4) [up, right] -> same:66 flipped:67
+  61  Switch            leaves yellow block of 1 at (4, 4) [up, left] -> same:67 flipped:66
+  62  Pop               leaves dark cyan block of 1 at (7, 0) [right, right] -> 15
+  63  Divide            leaves dark cyan block of 1 at (7, 0) [down, right] -> 68
+  64  Switch            leaves dark cyan block of 1 at (7, 0) [left, right] -> same:14 flipped:13
+  65  Pop               leaves dark cyan block of 1 at (7, 0) [right, left] -> 11
+  66  Push 1            leaves light blue block of 1 at (4, 3) [up, right] -> 69
+  67  Push 1            leaves light blue block of 1 at (4, 3) [up, left] -> 70
+  68  Read number       leaves dark magenta block of 1 at (7, 1) [down, right] -> 71
+  69  Not               leaves blue block of 1 at (4, 2) [up, right] -> 72
+  70  Not               leaves blue block of 1 at (4, 2) [up, left] -> 73
+  71  Write number      leaves cyan block of 1 at (7, 2) [down, right] -> 74
+  72  Pop               leaves light red block of 1 at (4, 1) [up, right] -> 75
+  73  Pop               leaves light red block of 1 at (4, 1) [up, left] -> 76
+  74  End [down, right]
+  75  Duplicate         leaves dark red block of 1 at (4, 0) [right, left] -> 5
+  76  Duplicate         leaves dark red block of 1 at (4, 0) [right, right] -> 56
+
+Output: exactly 1 number(s) as u64 little-endian; any other count faults (OutputCount).
+Write character is checked on chain but characters are not returned.
+
+sBPF v3 machine code (direct backend)
+; entry: no accounts (fault 1), 0 to 16 whole u64 words (fault 2)
+    0:  b7 00 00 00 01 00 00 00                          mov64 r0, 0x1
+    1:  79 12 00 00 00 00 00 00                          ldxdw r2, [r1 + 0x0]
+    2:  55 02 80 01 00 00 00 00                          jne r2, 0x0, +384   ; -> 387
+    3:  b7 00 00 00 02 00 00 00                          mov64 r0, 0x2
+    4:  79 12 08 00 00 00 00 00                          ldxdw r2, [r1 + 0x8]
+    5:  bf 23 00 00 00 00 00 00                          mov64 r3, r2
+    6:  57 03 00 00 07 00 00 00                          and64 r3, 0x7
+    7:  55 03 7b 01 00 00 00 00                          jne r3, 0x0, +379   ; -> 387
+    8:  25 02 7a 01 80 00 00 00                          jgt r2, 0x80, +378   ; -> 387
+    9:  18 09 00 00 00 00 00 00 00 00 00 00 03 00 00 00  lddw r9, 0x300000000
+   11:  77 02 00 00 03 00 00 00                          rsh64 r2, 0x3
+   12:  7b 29 10 00 00 00 00 00                          stxdw [r9 + 0x10], r2
+   13:  07 01 00 00 10 00 00 00                          add64 r1, 0x10
+   14:  7b 19 18 00 00 00 00 00                          stxdw [r9 + 0x18], r1
+   15:  7a 09 00 00 00 00 00 00                          stdw [r9 + 0x0], 0x0
+   16:  7a 09 08 00 00 00 00 00                          stdw [r9 + 0x8], 0x0
+   17:  7a 09 20 00 00 00 00 00                          stdw [r9 + 0x20], 0x0
+   18:  7a 09 28 00 00 00 00 00                          stdw [r9 + 0x28], 0x0
+   19:  b7 06 00 00 00 00 00 00                          mov64 r6, 0x0
+   20:  b7 07 00 00 00 00 00 00                          mov64 r7, 0x0
+; state 0: Push 1 at (0, 0)
+   21:  35 06 6e 01 10 27 00 00                          jge r6, 0x2710, +366   ; -> 388
+   22:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+   23:  b7 01 00 00 01 00 00 00                          mov64 r1, 0x1
+   24:  85 10 00 00 e3 01 00 00                          call +483   ; -> 508
+   25:  55 00 69 01 00 00 00 00                          jne r0, 0x0, +361   ; -> 387
+; state 1: Read character at (1, 0)
+   26:  35 06 69 01 10 27 00 00                          jge r6, 0x2710, +361   ; -> 388
+   27:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+   28:  85 10 00 00 a0 02 00 00                          call +672   ; -> 701
+   29:  55 00 65 01 00 00 00 00                          jne r0, 0x0, +357   ; -> 387
+; state 2: Subtract at (2, 0)
+   30:  35 06 65 01 10 27 00 00                          jge r6, 0x2710, +357   ; -> 388
+   31:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+   32:  85 10 00 00 09 02 00 00                          call +521   ; -> 554
+   33:  55 00 61 01 00 00 00 00                          jne r0, 0x0, +353   ; -> 387
+; state 3: Subtract at (3, 0)
+   34:  35 06 61 01 10 27 00 00                          jge r6, 0x2710, +353   ; -> 388
+   35:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+   36:  85 10 00 00 05 02 00 00                          call +517   ; -> 554
+   37:  55 00 5d 01 00 00 00 00                          jne r0, 0x0, +349   ; -> 387
+; state 4: Duplicate at (4, 0)
+   38:  35 06 5d 01 10 27 00 00                          jge r6, 0x2710, +349   ; -> 388
+   39:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+   40:  85 10 00 00 41 02 00 00                          call +577   ; -> 618
+   41:  55 00 59 01 00 00 00 00                          jne r0, 0x0, +345   ; -> 387
+; state 5: Not at (5, 0)
+   42:  35 06 59 01 10 27 00 00                          jge r6, 0x2710, +345   ; -> 388
+   43:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+   44:  85 10 00 00 2d 02 00 00                          call +557   ; -> 602
+; state 6: Pointer at (6, 0)
+   45:  35 06 56 01 10 27 00 00                          jge r6, 0x2710, +342   ; -> 388
+   46:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+   47:  b7 01 00 00 00 00 00 00                          mov64 r1, 0x0
+   48:  85 10 00 00 e0 02 00 00                          call +736   ; -> 785
+   49:  15 00 03 00 00 00 00 00                          jeq r0, 0x0, +3   ; -> 53
+   50:  15 00 06 00 01 00 00 00                          jeq r0, 0x1, +6   ; -> 57
+   51:  15 00 0a 00 02 00 00 00                          jeq r0, 0x2, +10   ; -> 62
+   52:  05 00 0e 00 00 00 00 00                          ja +14   ; -> 67
+; state 7: Pop at (7, 0)
+   53:  35 06 4e 01 10 27 00 00                          jge r6, 0x2710, +334   ; -> 388
+   54:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+   55:  85 10 00 00 d1 01 00 00                          call +465   ; -> 521
+   56:  05 00 0e 00 00 00 00 00                          ja +14   ; -> 71
+; state 8: Divide at (7, 0)
+   57:  35 06 4a 01 10 27 00 00                          jge r6, 0x2710, +330   ; -> 388
+   58:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+   59:  85 10 00 00 09 02 00 00                          call +521   ; -> 581
+   60:  55 00 46 01 00 00 00 00                          jne r0, 0x0, +326   ; -> 387
+   61:  05 00 0e 00 00 00 00 00                          ja +14   ; -> 76
+; state 9: Switch at (7, 0)
+   62:  35 06 45 01 10 27 00 00                          jge r6, 0x2710, +325   ; -> 388
+   63:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+   64:  85 10 00 00 dd 02 00 00                          call +733   ; -> 798
+   65:  55 00 13 00 00 00 00 00                          jne r0, 0x0, +19   ; -> 85
+   66:  05 00 0e 00 00 00 00 00                          ja +14   ; -> 81
+; state 10: Pop at (7, 0)
+   67:  35 06 40 01 10 27 00 00                          jge r6, 0x2710, +320   ; -> 388
+   68:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+   69:  85 10 00 00 c3 01 00 00                          call +451   ; -> 521
+   70:  05 00 12 00 00 00 00 00                          ja +18   ; -> 89
+; state 11: Duplicate at (8, 0)
+   71:  35 06 3c 01 10 27 00 00                          jge r6, 0x2710, +316   ; -> 388
+   72:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+   73:  85 10 00 00 20 02 00 00                          call +544   ; -> 618
+   74:  55 00 38 01 00 00 00 00                          jne r0, 0x0, +312   ; -> 387
+   75:  05 00 12 00 00 00 00 00                          ja +18   ; -> 94
+; state 12: Read number at (7, 1)
+   76:  35 06 37 01 10 27 00 00                          jge r6, 0x2710, +311   ; -> 388
+   77:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+   78:  85 10 00 00 6e 02 00 00                          call +622   ; -> 701
+   79:  55 00 33 01 00 00 00 00                          jne r0, 0x0, +307   ; -> 387
+   80:  05 00 12 00 00 00 00 00                          ja +18   ; -> 99
+; state 13: Roll at (6, 0)
+   81:  35 06 32 01 10 27 00 00                          jge r6, 0x2710, +306   ; -> 388
+   82:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+   83:  85 10 00 00 26 02 00 00                          call +550   ; -> 634
+   84:  05 00 13 00 00 00 00 00                          ja +19   ; -> 104
+; state 14: Roll at (6, 0)
+   85:  35 06 2e 01 10 27 00 00                          jge r6, 0x2710, +302   ; -> 388
+   86:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+   87:  85 10 00 00 22 02 00 00                          call +546   ; -> 634
+   88:  05 00 14 00 00 00 00 00                          ja +20   ; -> 109
+; state 15: Duplicate at (8, 0)
+   89:  35 06 2a 01 10 27 00 00                          jge r6, 0x2710, +298   ; -> 388
+   90:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+   91:  85 10 00 00 0e 02 00 00                          call +526   ; -> 618
+   92:  55 00 26 01 00 00 00 00                          jne r0, 0x0, +294   ; -> 387
+   93:  05 00 14 00 00 00 00 00                          ja +20   ; -> 114
+; state 16: Switch at (9, 0)
+   94:  35 06 25 01 10 27 00 00                          jge r6, 0x2710, +293   ; -> 388
+   95:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+   96:  85 10 00 00 bd 02 00 00                          call +701   ; -> 798
+   97:  55 00 1b 00 00 00 00 00                          jne r0, 0x0, +27   ; -> 125
+   98:  05 00 14 00 00 00 00 00                          ja +20   ; -> 119
+; state 17: Write number at (7, 2)
+   99:  35 06 20 01 10 27 00 00                          jge r6, 0x2710, +288   ; -> 388
+  100:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  101:  85 10 00 00 70 02 00 00                          call +624   ; -> 726
+  102:  55 00 1c 01 00 00 00 00                          jne r0, 0x0, +284   ; -> 387
+  103:  05 00 1b 00 00 00 00 00                          ja +27   ; -> 131
+; state 18: Divide at (5, 0)
+  104:  35 06 1b 01 10 27 00 00                          jge r6, 0x2710, +283   ; -> 388
+  105:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  106:  85 10 00 00 da 01 00 00                          call +474   ; -> 581
+  107:  55 00 17 01 00 00 00 00                          jne r0, 0x0, +279   ; -> 387
+  108:  05 00 19 00 00 00 00 00                          ja +25   ; -> 134
+; state 19: Divide at (5, 0)
+  109:  35 06 16 01 10 27 00 00                          jge r6, 0x2710, +278   ; -> 388
+  110:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  111:  85 10 00 00 d5 01 00 00                          call +469   ; -> 581
+  112:  55 00 12 01 00 00 00 00                          jne r0, 0x0, +274   ; -> 387
+  113:  05 00 19 00 00 00 00 00                          ja +25   ; -> 139
+; state 20: Switch at (9, 0)
+  114:  35 06 11 01 10 27 00 00                          jge r6, 0x2710, +273   ; -> 388
+  115:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  116:  85 10 00 00 a9 02 00 00                          call +681   ; -> 798
+  117:  55 00 01 00 00 00 00 00                          jne r0, 0x0, +1   ; -> 119
+  118:  05 00 06 00 00 00 00 00                          ja +6   ; -> 125
+; state 21: Push 1 at (10, 0)
+  119:  35 06 0c 01 10 27 00 00                          jge r6, 0x2710, +268   ; -> 388
+  120:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  121:  b7 01 00 00 01 00 00 00                          mov64 r1, 0x1
+  122:  85 10 00 00 81 01 00 00                          call +385   ; -> 508
+  123:  55 00 07 01 00 00 00 00                          jne r0, 0x0, +263   ; -> 387
+  124:  05 00 13 00 00 00 00 00                          ja +19   ; -> 144
+; state 22: Push 1 at (10, 0)
+  125:  35 06 06 01 10 27 00 00                          jge r6, 0x2710, +262   ; -> 388
+  126:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  127:  b7 01 00 00 01 00 00 00                          mov64 r1, 0x1
+  128:  85 10 00 00 7b 01 00 00                          call +379   ; -> 508
+  129:  55 00 01 01 00 00 00 00                          jne r0, 0x0, +257   ; -> 387
+  130:  05 00 12 00 00 00 00 00                          ja +18   ; -> 149
+; state 23: halt
+  131:  35 06 00 01 10 27 00 00                          jge r6, 0x2710, +256   ; -> 388
+  132:  85 10 00 00 a4 02 00 00                          call +676   ; -> 809
+  133:  95 00 00 00 00 00 00 00                          exit
+; state 24: Write character at (4, 0)
+  134:  35 06 fd 00 10 27 00 00                          jge r6, 0x2710, +253   ; -> 388
+  135:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  136:  85 10 00 00 6e 02 00 00                          call +622   ; -> 759
+  137:  55 00 f9 00 00 00 00 00                          jne r0, 0x0, +249   ; -> 387
+  138:  05 00 0f 00 00 00 00 00                          ja +15   ; -> 154
+; state 25: Write character at (4, 0)
+  139:  35 06 f8 00 10 27 00 00                          jge r6, 0x2710, +248   ; -> 388
+  140:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  141:  85 10 00 00 69 02 00 00                          call +617   ; -> 759
+  142:  55 00 f4 00 00 00 00 00                          jne r0, 0x0, +244   ; -> 387
+  143:  05 00 0f 00 00 00 00 00                          ja +15   ; -> 159
+; state 26: Subtract at (10, 1)
+  144:  35 06 f3 00 10 27 00 00                          jge r6, 0x2710, +243   ; -> 388
+  145:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  146:  85 10 00 00 97 01 00 00                          call +407   ; -> 554
+  147:  55 00 ef 00 00 00 00 00                          jne r0, 0x0, +239   ; -> 387
+  148:  05 00 0f 00 00 00 00 00                          ja +15   ; -> 164
+; state 27: Subtract at (10, 1)
+  149:  35 06 ee 00 10 27 00 00                          jge r6, 0x2710, +238   ; -> 388
+  150:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  151:  85 10 00 00 92 01 00 00                          call +402   ; -> 554
+  152:  55 00 ea 00 00 00 00 00                          jne r0, 0x0, +234   ; -> 387
+  153:  05 00 0f 00 00 00 00 00                          ja +15   ; -> 169
+; state 28: Write character at (3, 0)
+  154:  35 06 e9 00 10 27 00 00                          jge r6, 0x2710, +233   ; -> 388
+  155:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  156:  85 10 00 00 5a 02 00 00                          call +602   ; -> 759
+  157:  55 00 e5 00 00 00 00 00                          jne r0, 0x0, +229   ; -> 387
+  158:  05 00 0f 00 00 00 00 00                          ja +15   ; -> 174
+; state 29: Write character at (3, 0)
+  159:  35 06 e4 00 10 27 00 00                          jge r6, 0x2710, +228   ; -> 388
+  160:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  161:  85 10 00 00 55 02 00 00                          call +597   ; -> 759
+  162:  55 00 e0 00 00 00 00 00                          jne r0, 0x0, +224   ; -> 387
+  163:  05 00 0f 00 00 00 00 00                          ja +15   ; -> 179
+; state 30: Switch at (10, 2)
+  164:  35 06 df 00 10 27 00 00                          jge r6, 0x2710, +223   ; -> 388
+  165:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  166:  85 10 00 00 77 02 00 00                          call +631   ; -> 798
+  167:  55 00 14 00 00 00 00 00                          jne r0, 0x0, +20   ; -> 188
+  168:  05 00 0f 00 00 00 00 00                          ja +15   ; -> 184
+; state 31: Switch at (10, 2)
+  169:  35 06 da 00 10 27 00 00                          jge r6, 0x2710, +218   ; -> 388
+  170:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  171:  85 10 00 00 72 02 00 00                          call +626   ; -> 798
+  172:  55 00 0b 00 00 00 00 00                          jne r0, 0x0, +11   ; -> 184
+  173:  05 00 0e 00 00 00 00 00                          ja +14   ; -> 188
+; state 32: Add at (2, 0)
+  174:  35 06 d5 00 10 27 00 00                          jge r6, 0x2710, +213   ; -> 388
+  175:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  176:  85 10 00 00 5e 01 00 00                          call +350   ; -> 527
+  177:  55 00 d1 00 00 00 00 00                          jne r0, 0x0, +209   ; -> 387
+  178:  05 00 0d 00 00 00 00 00                          ja +13   ; -> 192
+; state 33: Add at (2, 0)
+  179:  35 06 d0 00 10 27 00 00                          jge r6, 0x2710, +208   ; -> 388
+  180:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  181:  85 10 00 00 59 01 00 00                          call +345   ; -> 527
+  182:  55 00 cc 00 00 00 00 00                          jne r0, 0x0, +204   ; -> 387
+  183:  05 00 0c 00 00 00 00 00                          ja +12   ; -> 196
+; state 34: Pop at (10, 3)
+  184:  35 06 cb 00 10 27 00 00                          jge r6, 0x2710, +203   ; -> 388
+  185:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  186:  85 10 00 00 4e 01 00 00                          call +334   ; -> 521
+  187:  05 00 0c 00 00 00 00 00                          ja +12   ; -> 200
+; state 35: Pop at (10, 3)
+  188:  35 06 c7 00 10 27 00 00                          jge r6, 0x2710, +199   ; -> 388
+  189:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  190:  85 10 00 00 4a 01 00 00                          call +330   ; -> 521
+  191:  05 00 0d 00 00 00 00 00                          ja +13   ; -> 205
+; state 36: Pop at (1, 0)
+  192:  35 06 c3 00 10 27 00 00                          jge r6, 0x2710, +195   ; -> 388
+  193:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  194:  85 10 00 00 46 01 00 00                          call +326   ; -> 521
+  195:  05 00 0e 00 00 00 00 00                          ja +14   ; -> 210
+; state 37: Pop at (1, 0)
+  196:  35 06 bf 00 10 27 00 00                          jge r6, 0x2710, +191   ; -> 388
+  197:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  198:  85 10 00 00 42 01 00 00                          call +322   ; -> 521
+  199:  05 00 10 00 00 00 00 00                          ja +16   ; -> 216
+; state 38: Switch at (10, 4)
+  200:  35 06 bb 00 10 27 00 00                          jge r6, 0x2710, +187   ; -> 388
+  201:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  202:  85 10 00 00 53 02 00 00                          call +595   ; -> 798
+  203:  55 00 16 00 00 00 00 00                          jne r0, 0x0, +22   ; -> 226
+  204:  05 00 11 00 00 00 00 00                          ja +17   ; -> 222
+; state 39: Switch at (10, 4)
+  205:  35 06 b6 00 10 27 00 00                          jge r6, 0x2710, +182   ; -> 388
+  206:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  207:  85 10 00 00 4e 02 00 00                          call +590   ; -> 798
+  208:  55 00 0d 00 00 00 00 00                          jne r0, 0x0, +13   ; -> 222
+  209:  05 00 10 00 00 00 00 00                          ja +16   ; -> 226
+; state 40: Push 1 at (0, 0)
+  210:  35 06 b1 00 10 27 00 00                          jge r6, 0x2710, +177   ; -> 388
+  211:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  212:  b7 01 00 00 01 00 00 00                          mov64 r1, 0x1
+  213:  85 10 00 00 26 01 00 00                          call +294   ; -> 508
+  214:  55 00 ac 00 00 00 00 00                          jne r0, 0x0, +172   ; -> 387
+  215:  05 00 42 ff 00 00 00 00                          ja -190   ; -> 26
+; state 41: Push 1 at (0, 0)
+  216:  35 06 ab 00 10 27 00 00                          jge r6, 0x2710, +171   ; -> 388
+  217:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  218:  b7 01 00 00 01 00 00 00                          mov64 r1, 0x1
+  219:  85 10 00 00 20 01 00 00                          call +288   ; -> 508
+  220:  55 00 a6 00 00 00 00 00                          jne r0, 0x0, +166   ; -> 387
+  221:  05 00 08 00 00 00 00 00                          ja +8   ; -> 230
+; state 42: Not at (10, 5)
+  222:  35 06 a5 00 10 27 00 00                          jge r6, 0x2710, +165   ; -> 388
+  223:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  224:  85 10 00 00 79 01 00 00                          call +377   ; -> 602
+  225:  05 00 09 00 00 00 00 00                          ja +9   ; -> 235
+; state 43: Not at (10, 5)
+  226:  35 06 a1 00 10 27 00 00                          jge r6, 0x2710, +161   ; -> 388
+  227:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  228:  85 10 00 00 75 01 00 00                          call +373   ; -> 602
+  229:  05 00 0a 00 00 00 00 00                          ja +10   ; -> 240
+; state 44: Read character at (1, 0)
+  230:  35 06 9d 00 10 27 00 00                          jge r6, 0x2710, +157   ; -> 388
+  231:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  232:  85 10 00 00 d4 01 00 00                          call +468   ; -> 701
+  233:  55 00 99 00 00 00 00 00                          jne r0, 0x0, +153   ; -> 387
+  234:  05 00 0a 00 00 00 00 00                          ja +10   ; -> 245
+; state 45: Write number at (9, 5)
+  235:  35 06 98 00 10 27 00 00                          jge r6, 0x2710, +152   ; -> 388
+  236:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  237:  85 10 00 00 e8 01 00 00                          call +488   ; -> 726
+  238:  55 00 94 00 00 00 00 00                          jne r0, 0x0, +148   ; -> 387
+  239:  05 00 0a 00 00 00 00 00                          ja +10   ; -> 250
+; state 46: Write number at (9, 5)
+  240:  35 06 93 00 10 27 00 00                          jge r6, 0x2710, +147   ; -> 388
+  241:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  242:  85 10 00 00 e3 01 00 00                          call +483   ; -> 726
+  243:  55 00 8f 00 00 00 00 00                          jne r0, 0x0, +143   ; -> 387
+  244:  05 00 09 00 00 00 00 00                          ja +9   ; -> 254
+; state 47: Subtract at (2, 0)
+  245:  35 06 8e 00 10 27 00 00                          jge r6, 0x2710, +142   ; -> 388
+  246:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  247:  85 10 00 00 32 01 00 00                          call +306   ; -> 554
+  248:  55 00 8a 00 00 00 00 00                          jne r0, 0x0, +138   ; -> 387
+  249:  05 00 08 00 00 00 00 00                          ja +8   ; -> 258
+; state 48: Pop at (8, 5)
+  250:  35 06 89 00 10 27 00 00                          jge r6, 0x2710, +137   ; -> 388
+  251:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  252:  85 10 00 00 0c 01 00 00                          call +268   ; -> 521
+  253:  05 00 09 00 00 00 00 00                          ja +9   ; -> 263
+; state 49: Pop at (8, 5)
+  254:  35 06 85 00 10 27 00 00                          jge r6, 0x2710, +133   ; -> 388
+  255:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  256:  85 10 00 00 08 01 00 00                          call +264   ; -> 521
+  257:  05 00 0a 00 00 00 00 00                          ja +10   ; -> 268
+; state 50: Subtract at (3, 0)
+  258:  35 06 81 00 10 27 00 00                          jge r6, 0x2710, +129   ; -> 388
+  259:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  260:  85 10 00 00 25 01 00 00                          call +293   ; -> 554
+  261:  55 00 7d 00 00 00 00 00                          jne r0, 0x0, +125   ; -> 387
+  262:  05 00 0a 00 00 00 00 00                          ja +10   ; -> 273
+; state 51: Duplicate at (7, 5)
+  263:  35 06 7c 00 10 27 00 00                          jge r6, 0x2710, +124   ; -> 388
+  264:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  265:  85 10 00 00 60 01 00 00                          call +352   ; -> 618
+  266:  55 00 78 00 00 00 00 00                          jne r0, 0x0, +120   ; -> 387
+  267:  05 00 0a 00 00 00 00 00                          ja +10   ; -> 278
+; state 52: Duplicate at (7, 5)
+  268:  35 06 77 00 10 27 00 00                          jge r6, 0x2710, +119   ; -> 388
+  269:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  270:  85 10 00 00 5b 01 00 00                          call +347   ; -> 618
+  271:  55 00 73 00 00 00 00 00                          jne r0, 0x0, +115   ; -> 387
+  272:  05 00 09 00 00 00 00 00                          ja +9   ; -> 282
+; state 53: Duplicate at (4, 0)
+  273:  35 06 72 00 10 27 00 00                          jge r6, 0x2710, +114   ; -> 388
+  274:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  275:  85 10 00 00 56 01 00 00                          call +342   ; -> 618
+  276:  55 00 6e 00 00 00 00 00                          jne r0, 0x0, +110   ; -> 387
+  277:  05 00 08 00 00 00 00 00                          ja +8   ; -> 286
+; state 54: Roll at (6, 5)
+  278:  35 06 6d 00 10 27 00 00                          jge r6, 0x2710, +109   ; -> 388
+  279:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  280:  85 10 00 00 61 01 00 00                          call +353   ; -> 634
+  281:  05 00 08 00 00 00 00 00                          ja +8   ; -> 290
+; state 55: Roll at (6, 5)
+  282:  35 06 69 00 10 27 00 00                          jge r6, 0x2710, +105   ; -> 388
+  283:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  284:  85 10 00 00 5d 01 00 00                          call +349   ; -> 634
+  285:  05 00 09 00 00 00 00 00                          ja +9   ; -> 295
+; state 56: Not at (5, 0)
+  286:  35 06 65 00 10 27 00 00                          jge r6, 0x2710, +101   ; -> 388
+  287:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  288:  85 10 00 00 39 01 00 00                          call +313   ; -> 602
+  289:  05 00 0a 00 00 00 00 00                          ja +10   ; -> 300
+; state 57: white from (5, 5)
+  290:  35 06 61 00 10 27 00 00                          jge r6, 0x2710, +97   ; -> 388
+  291:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  292:  07 07 00 00 02 00 00 00                          add64 r7, 0x2
+  293:  25 07 60 00 a0 86 01 00                          jgt r7, 0x186a0, +96   ; -> 390
+  294:  05 00 0d 00 00 00 00 00                          ja +13   ; -> 308
+; state 58: white from (5, 5)
+  295:  35 06 5c 00 10 27 00 00                          jge r6, 0x2710, +92   ; -> 388
+  296:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  297:  07 07 00 00 02 00 00 00                          add64 r7, 0x2
+  298:  25 07 5b 00 a0 86 01 00                          jgt r7, 0x186a0, +91   ; -> 390
+  299:  05 00 0d 00 00 00 00 00                          ja +13   ; -> 313
+; state 59: Pointer at (6, 0)
+  300:  35 06 57 00 10 27 00 00                          jge r6, 0x2710, +87   ; -> 388
+  301:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  302:  b7 01 00 00 00 00 00 00                          mov64 r1, 0x0
+  303:  85 10 00 00 e1 01 00 00                          call +481   ; -> 785
+  304:  15 00 0d 00 00 00 00 00                          jeq r0, 0x0, +13   ; -> 318
+  305:  15 00 10 00 01 00 00 00                          jeq r0, 0x1, +16   ; -> 322
+  306:  15 00 14 00 02 00 00 00                          jeq r0, 0x2, +20   ; -> 327
+  307:  05 00 18 00 00 00 00 00                          ja +24   ; -> 332
+; state 60: Switch at (4, 4)
+  308:  35 06 4f 00 10 27 00 00                          jge r6, 0x2710, +79   ; -> 388
+  309:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  310:  85 10 00 00 e7 01 00 00                          call +487   ; -> 798
+  311:  55 00 1e 00 00 00 00 00                          jne r0, 0x0, +30   ; -> 342
+  312:  05 00 17 00 00 00 00 00                          ja +23   ; -> 336
+; state 61: Switch at (4, 4)
+  313:  35 06 4a 00 10 27 00 00                          jge r6, 0x2710, +74   ; -> 388
+  314:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  315:  85 10 00 00 e2 01 00 00                          call +482   ; -> 798
+  316:  55 00 13 00 00 00 00 00                          jne r0, 0x0, +19   ; -> 336
+  317:  05 00 18 00 00 00 00 00                          ja +24   ; -> 342
+; state 62: Pop at (7, 0)
+  318:  35 06 45 00 10 27 00 00                          jge r6, 0x2710, +69   ; -> 388
+  319:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  320:  85 10 00 00 c8 00 00 00                          call +200   ; -> 521
+  321:  05 00 17 ff 00 00 00 00                          ja -233   ; -> 89
+; state 63: Divide at (7, 0)
+  322:  35 06 41 00 10 27 00 00                          jge r6, 0x2710, +65   ; -> 388
+  323:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  324:  85 10 00 00 00 01 00 00                          call +256   ; -> 581
+  325:  55 00 3d 00 00 00 00 00                          jne r0, 0x0, +61   ; -> 387
+  326:  05 00 15 00 00 00 00 00                          ja +21   ; -> 348
+; state 64: Switch at (7, 0)
+  327:  35 06 3c 00 10 27 00 00                          jge r6, 0x2710, +60   ; -> 388
+  328:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  329:  85 10 00 00 d4 01 00 00                          call +468   ; -> 798
+  330:  55 00 06 ff 00 00 00 00                          jne r0, 0x0, -250   ; -> 81
+  331:  05 00 09 ff 00 00 00 00                          ja -247   ; -> 85
+; state 65: Pop at (7, 0)
+  332:  35 06 37 00 10 27 00 00                          jge r6, 0x2710, +55   ; -> 388
+  333:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  334:  85 10 00 00 ba 00 00 00                          call +186   ; -> 521
+  335:  05 00 f7 fe 00 00 00 00                          ja -265   ; -> 71
+; state 66: Push 1 at (4, 3)
+  336:  35 06 33 00 10 27 00 00                          jge r6, 0x2710, +51   ; -> 388
+  337:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  338:  b7 01 00 00 01 00 00 00                          mov64 r1, 0x1
+  339:  85 10 00 00 a8 00 00 00                          call +168   ; -> 508
+  340:  55 00 2e 00 00 00 00 00                          jne r0, 0x0, +46   ; -> 387
+  341:  05 00 0b 00 00 00 00 00                          ja +11   ; -> 353
+; state 67: Push 1 at (4, 3)
+  342:  35 06 2d 00 10 27 00 00                          jge r6, 0x2710, +45   ; -> 388
+  343:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  344:  b7 01 00 00 01 00 00 00                          mov64 r1, 0x1
+  345:  85 10 00 00 a2 00 00 00                          call +162   ; -> 508
+  346:  55 00 28 00 00 00 00 00                          jne r0, 0x0, +40   ; -> 387
+  347:  05 00 09 00 00 00 00 00                          ja +9   ; -> 357
+; state 68: Read number at (7, 1)
+  348:  35 06 27 00 10 27 00 00                          jge r6, 0x2710, +39   ; -> 388
+  349:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  350:  85 10 00 00 5e 01 00 00                          call +350   ; -> 701
+  351:  55 00 23 00 00 00 00 00                          jne r0, 0x0, +35   ; -> 387
+  352:  05 00 08 00 00 00 00 00                          ja +8   ; -> 361
+; state 69: Not at (4, 2)
+  353:  35 06 22 00 10 27 00 00                          jge r6, 0x2710, +34   ; -> 388
+  354:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  355:  85 10 00 00 f6 00 00 00                          call +246   ; -> 602
+  356:  05 00 09 00 00 00 00 00                          ja +9   ; -> 366
+; state 70: Not at (4, 2)
+  357:  35 06 1e 00 10 27 00 00                          jge r6, 0x2710, +30   ; -> 388
+  358:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  359:  85 10 00 00 f2 00 00 00                          call +242   ; -> 602
+  360:  05 00 09 00 00 00 00 00                          ja +9   ; -> 370
+; state 71: Write number at (7, 2)
+  361:  35 06 1a 00 10 27 00 00                          jge r6, 0x2710, +26   ; -> 388
+  362:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  363:  85 10 00 00 6a 01 00 00                          call +362   ; -> 726
+  364:  55 00 16 00 00 00 00 00                          jne r0, 0x0, +22   ; -> 387
+  365:  05 00 08 00 00 00 00 00                          ja +8   ; -> 374
+; state 72: Pop at (4, 1)
+  366:  35 06 15 00 10 27 00 00                          jge r6, 0x2710, +21   ; -> 388
+  367:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  368:  85 10 00 00 98 00 00 00                          call +152   ; -> 521
+  369:  05 00 07 00 00 00 00 00                          ja +7   ; -> 377
+; state 73: Pop at (4, 1)
+  370:  35 06 11 00 10 27 00 00                          jge r6, 0x2710, +17   ; -> 388
+  371:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  372:  85 10 00 00 94 00 00 00                          call +148   ; -> 521
+  373:  05 00 08 00 00 00 00 00                          ja +8   ; -> 382
+; state 74: halt
+  374:  35 06 0d 00 10 27 00 00                          jge r6, 0x2710, +13   ; -> 388
+  375:  85 10 00 00 b1 01 00 00                          call +433   ; -> 809
+  376:  95 00 00 00 00 00 00 00                          exit
+; state 75: Duplicate at (4, 0)
+  377:  35 06 0a 00 10 27 00 00                          jge r6, 0x2710, +10   ; -> 388
+  378:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  379:  85 10 00 00 ee 00 00 00                          call +238   ; -> 618
+  380:  55 00 06 00 00 00 00 00                          jne r0, 0x0, +6   ; -> 387
+  381:  05 00 ac fe 00 00 00 00                          ja -340   ; -> 42
+; state 76: Duplicate at (4, 0)
+  382:  35 06 05 00 10 27 00 00                          jge r6, 0x2710, +5   ; -> 388
+  383:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  384:  85 10 00 00 e9 00 00 00                          call +233   ; -> 618
+  385:  55 00 01 00 00 00 00 00                          jne r0, 0x0, +1   ; -> 387
+  386:  05 00 9b ff 00 00 00 00                          ja -101   ; -> 286
+  387:  95 00 00 00 00 00 00 00                          exit
+; fault 13: step limit
+  388:  b7 00 00 00 0d 00 00 00                          mov64 r0, 0xd
+  389:  95 00 00 00 00 00 00 00                          exit
+; fault 19: white-slide limit
+  390:  b7 00 00 00 13 00 00 00                          mov64 r0, 0x13
+  391:  95 00 00 00 00 00 00 00                          exit
+; routine i128divmod
+  392:  7b 3a f8 ff 00 00 00 00                          stxdw [r10 - 0x8], r3
+  393:  7b 4a f0 ff 00 00 00 00                          stxdw [r10 - 0x10], r4
+  394:  79 16 00 00 00 00 00 00                          ldxdw r6, [r1 + 0x0]
+  395:  79 17 08 00 00 00 00 00                          ldxdw r7, [r1 + 0x8]
+  396:  79 28 00 00 00 00 00 00                          ldxdw r8, [r2 + 0x0]
+  397:  79 29 08 00 00 00 00 00                          ldxdw r9, [r2 + 0x8]
+  398:  7b 7a e8 ff 00 00 00 00                          stxdw [r10 - 0x18], r7
+  399:  7b 9a e0 ff 00 00 00 00                          stxdw [r10 - 0x20], r9
+  400:  75 07 04 00 00 00 00 00                          jsge r7, 0x0, +4   ; -> 405
+  401:  87 07 00 00 00 00 00 00                          neg64 r7
+  402:  15 06 01 00 00 00 00 00                          jeq r6, 0x0, +1   ; -> 404
+  403:  17 07 00 00 01 00 00 00                          sub64 r7, 0x1
+  404:  87 06 00 00 00 00 00 00                          neg64 r6
+  405:  75 09 04 00 00 00 00 00                          jsge r9, 0x0, +4   ; -> 410
+  406:  87 09 00 00 00 00 00 00                          neg64 r9
+  407:  15 08 01 00 00 00 00 00                          jeq r8, 0x0, +1   ; -> 409
+  408:  17 09 00 00 01 00 00 00                          sub64 r9, 0x1
+  409:  87 08 00 00 00 00 00 00                          neg64 r8
+  410:  55 07 08 00 00 00 00 00                          jne r7, 0x0, +8   ; -> 419
+  411:  55 09 07 00 00 00 00 00                          jne r9, 0x0, +7   ; -> 419
+  412:  bf 60 00 00 00 00 00 00                          mov64 r0, r6
+  413:  3f 80 00 00 00 00 00 00                          div64 r0, r8
+  414:  bf 62 00 00 00 00 00 00                          mov64 r2, r6
+  415:  9f 82 00 00 00 00 00 00                          mod64 r2, r8
+  416:  b7 01 00 00 00 00 00 00                          mov64 r1, 0x0
+  417:  b7 03 00 00 00 00 00 00                          mov64 r3, 0x0
+  418:  05 00 25 00 00 00 00 00                          ja +37   ; -> 456
+  419:  b7 00 00 00 00 00 00 00                          mov64 r0, 0x0
+  420:  b7 01 00 00 00 00 00 00                          mov64 r1, 0x0
+  421:  b7 02 00 00 00 00 00 00                          mov64 r2, 0x0
+  422:  b7 03 00 00 00 00 00 00                          mov64 r3, 0x0
+  423:  b7 04 00 00 80 00 00 00                          mov64 r4, 0x80
+  424:  55 07 03 00 00 00 00 00                          jne r7, 0x0, +3   ; -> 428
+  425:  bf 67 00 00 00 00 00 00                          mov64 r7, r6
+  426:  b7 06 00 00 00 00 00 00                          mov64 r6, 0x0
+  427:  b7 04 00 00 40 00 00 00                          mov64 r4, 0x40
+  428:  67 03 00 00 01 00 00 00                          lsh64 r3, 0x1
+  429:  bf 25 00 00 00 00 00 00                          mov64 r5, r2
+  430:  77 05 00 00 3f 00 00 00                          rsh64 r5, 0x3f
+  431:  4f 53 00 00 00 00 00 00                          or64 r3, r5
+  432:  67 02 00 00 01 00 00 00                          lsh64 r2, 0x1
+  433:  bf 75 00 00 00 00 00 00                          mov64 r5, r7
+  434:  77 05 00 00 3f 00 00 00                          rsh64 r5, 0x3f
+  435:  4f 52 00 00 00 00 00 00                          or64 r2, r5
+  436:  67 07 00 00 01 00 00 00                          lsh64 r7, 0x1
+  437:  bf 65 00 00 00 00 00 00                          mov64 r5, r6
+  438:  77 05 00 00 3f 00 00 00                          rsh64 r5, 0x3f
+  439:  4f 57 00 00 00 00 00 00                          or64 r7, r5
+  440:  67 06 00 00 01 00 00 00                          lsh64 r6, 0x1
+  441:  67 01 00 00 01 00 00 00                          lsh64 r1, 0x1
+  442:  bf 05 00 00 00 00 00 00                          mov64 r5, r0
+  443:  77 05 00 00 3f 00 00 00                          rsh64 r5, 0x3f
+  444:  4f 51 00 00 00 00 00 00                          or64 r1, r5
+  445:  67 00 00 00 01 00 00 00                          lsh64 r0, 0x1
+  446:  2d 93 02 00 00 00 00 00                          jgt r3, r9, +2   ; -> 449
+  447:  ad 93 06 00 00 00 00 00                          jlt r3, r9, +6   ; -> 454
+  448:  ad 82 05 00 00 00 00 00                          jlt r2, r8, +5   ; -> 454
+  449:  3d 82 01 00 00 00 00 00                          jge r2, r8, +1   ; -> 451
+  450:  17 03 00 00 01 00 00 00                          sub64 r3, 0x1
+  451:  1f 82 00 00 00 00 00 00                          sub64 r2, r8
+  452:  1f 93 00 00 00 00 00 00                          sub64 r3, r9
+  453:  47 00 00 00 01 00 00 00                          or64 r0, 0x1
+  454:  17 04 00 00 01 00 00 00                          sub64 r4, 0x1
+  455:  55 04 e4 ff 00 00 00 00                          jne r4, 0x0, -28   ; -> 428
+  456:  79 a4 e8 ff 00 00 00 00                          ldxdw r4, [r10 - 0x18]
+  457:  79 a5 e0 ff 00 00 00 00                          ldxdw r5, [r10 - 0x20]
+  458:  af 45 00 00 00 00 00 00                          xor64 r5, r4
+  459:  c5 05 0a 00 00 00 00 00                          jslt r5, 0x0, +10   ; -> 470
+  460:  79 a5 f0 ff 00 00 00 00                          ldxdw r5, [r10 - 0x10]
+  461:  55 05 02 00 00 00 00 00                          jne r5, 0x0, +2   ; -> 464
+  462:  c5 01 2b 00 00 00 00 00                          jslt r1, 0x0, +43   ; -> 506
+  463:  05 00 20 00 00 00 00 00                          ja +32   ; -> 496
+  464:  75 04 24 00 00 00 00 00                          jsge r4, 0x0, +36   ; -> 501
+  465:  87 03 00 00 00 00 00 00                          neg64 r3
+  466:  15 02 01 00 00 00 00 00                          jeq r2, 0x0, +1   ; -> 468
+  467:  17 03 00 00 01 00 00 00                          sub64 r3, 0x1
+  468:  87 02 00 00 00 00 00 00                          neg64 r2
+  469:  05 00 1f 00 00 00 00 00                          ja +31   ; -> 501
+  470:  87 01 00 00 00 00 00 00                          neg64 r1
+  471:  15 00 01 00 00 00 00 00                          jeq r0, 0x0, +1   ; -> 473
+  472:  17 01 00 00 01 00 00 00                          sub64 r1, 0x1
+  473:  87 00 00 00 00 00 00 00                          neg64 r0
+  474:  55 02 02 00 00 00 00 00                          jne r2, 0x0, +2   ; -> 477
+  475:  55 03 01 00 00 00 00 00                          jne r3, 0x0, +1   ; -> 477
+  476:  05 00 11 00 00 00 00 00                          ja +17   ; -> 494
+  477:  55 00 01 00 00 00 00 00                          jne r0, 0x0, +1   ; -> 479
+  478:  17 01 00 00 01 00 00 00                          sub64 r1, 0x1
+  479:  17 00 00 00 01 00 00 00                          sub64 r0, 0x1
+  480:  bf 84 00 00 00 00 00 00                          mov64 r4, r8
+  481:  bf 95 00 00 00 00 00 00                          mov64 r5, r9
+  482:  3d 24 01 00 00 00 00 00                          jge r4, r2, +1   ; -> 484
+  483:  17 05 00 00 01 00 00 00                          sub64 r5, 0x1
+  484:  1f 24 00 00 00 00 00 00                          sub64 r4, r2
+  485:  1f 35 00 00 00 00 00 00                          sub64 r5, r3
+  486:  bf 42 00 00 00 00 00 00                          mov64 r2, r4
+  487:  bf 53 00 00 00 00 00 00                          mov64 r3, r5
+  488:  79 a5 e0 ff 00 00 00 00                          ldxdw r5, [r10 - 0x20]
+  489:  75 05 04 00 00 00 00 00                          jsge r5, 0x0, +4   ; -> 494
+  490:  87 03 00 00 00 00 00 00                          neg64 r3
+  491:  15 02 01 00 00 00 00 00                          jeq r2, 0x0, +1   ; -> 493
+  492:  17 03 00 00 01 00 00 00                          sub64 r3, 0x1
+  493:  87 02 00 00 00 00 00 00                          neg64 r2
+  494:  79 a5 f0 ff 00 00 00 00                          ldxdw r5, [r10 - 0x10]
+  495:  55 05 05 00 00 00 00 00                          jne r5, 0x0, +5   ; -> 501
+  496:  79 a4 f8 ff 00 00 00 00                          ldxdw r4, [r10 - 0x8]
+  497:  7b 04 00 00 00 00 00 00                          stxdw [r4 + 0x0], r0
+  498:  7b 14 08 00 00 00 00 00                          stxdw [r4 + 0x8], r1
+  499:  b7 00 00 00 00 00 00 00                          mov64 r0, 0x0
+  500:  95 00 00 00 00 00 00 00                          exit
+  501:  79 a4 f8 ff 00 00 00 00                          ldxdw r4, [r10 - 0x8]
+  502:  7b 24 00 00 00 00 00 00                          stxdw [r4 + 0x0], r2
+  503:  7b 34 08 00 00 00 00 00                          stxdw [r4 + 0x8], r3
+  504:  b7 00 00 00 00 00 00 00                          mov64 r0, 0x0
+  505:  95 00 00 00 00 00 00 00                          exit
+  506:  b7 00 00 00 03 00 00 00                          mov64 r0, 0x3
+  507:  95 00 00 00 00 00 00 00                          exit
+; routine push
+  508:  79 92 00 00 00 00 00 00                          ldxdw r2, [r9 + 0x0]
+  509:  35 02 09 00 40 00 00 00                          jge r2, 0x40, +9   ; -> 519
+  510:  bf 23 00 00 00 00 00 00                          mov64 r3, r2
+  511:  67 03 00 00 04 00 00 00                          lsh64 r3, 0x4
+  512:  0f 93 00 00 00 00 00 00                          add64 r3, r9
+  513:  7b 13 60 01 00 00 00 00                          stxdw [r3 + 0x160], r1
+  514:  7a 03 68 01 00 00 00 00                          stdw [r3 + 0x168], 0x0
+  515:  07 02 00 00 01 00 00 00                          add64 r2, 0x1
+  516:  7b 29 00 00 00 00 00 00                          stxdw [r9 + 0x0], r2
+  517:  b7 00 00 00 00 00 00 00                          mov64 r0, 0x0
+  518:  95 00 00 00 00 00 00 00                          exit
+  519:  b7 00 00 00 0e 00 00 00                          mov64 r0, 0xe
+  520:  95 00 00 00 00 00 00 00                          exit
+; routine pop
+  521:  79 92 00 00 00 00 00 00                          ldxdw r2, [r9 + 0x0]
+  522:  15 02 02 00 00 00 00 00                          jeq r2, 0x0, +2   ; -> 525
+  523:  17 02 00 00 01 00 00 00                          sub64 r2, 0x1
+  524:  7b 29 00 00 00 00 00 00                          stxdw [r9 + 0x0], r2
+  525:  b7 00 00 00 00 00 00 00                          mov64 r0, 0x0
+  526:  95 00 00 00 00 00 00 00                          exit
+; routine add
+  527:  79 92 00 00 00 00 00 00                          ldxdw r2, [r9 + 0x0]
+  528:  a5 02 15 00 02 00 00 00                          jlt r2, 0x2, +21   ; -> 550
+  529:  bf 21 00 00 00 00 00 00                          mov64 r1, r2
+  530:  67 01 00 00 04 00 00 00                          lsh64 r1, 0x4
+  531:  0f 91 00 00 00 00 00 00                          add64 r1, r9
+  532:  79 13 40 01 00 00 00 00                          ldxdw r3, [r1 + 0x140]
+  533:  79 14 48 01 00 00 00 00                          ldxdw r4, [r1 + 0x148]
+  534:  79 15 50 01 00 00 00 00                          ldxdw r5, [r1 + 0x150]
+  535:  79 16 58 01 00 00 00 00                          ldxdw r6, [r1 + 0x158]
+  536:  bf 47 00 00 00 00 00 00                          mov64 r7, r4
+  537:  0f 53 00 00 00 00 00 00                          add64 r3, r5
+  538:  3d 53 01 00 00 00 00 00                          jge r3, r5, +1   ; -> 540
+  539:  07 04 00 00 01 00 00 00                          add64 r4, 0x1
+  540:  0f 64 00 00 00 00 00 00                          add64 r4, r6
+  541:  bf 68 00 00 00 00 00 00                          mov64 r8, r6
+  542:  af 48 00 00 00 00 00 00                          xor64 r8, r4
+  543:  af 47 00 00 00 00 00 00                          xor64 r7, r4
+  544:  5f 87 00 00 00 00 00 00                          and64 r7, r8
+  545:  c5 07 06 00 00 00 00 00                          jslt r7, 0x0, +6   ; -> 552
+  546:  7b 31 40 01 00 00 00 00                          stxdw [r1 + 0x140], r3
+  547:  7b 41 48 01 00 00 00 00                          stxdw [r1 + 0x148], r4
+  548:  17 02 00 00 01 00 00 00                          sub64 r2, 0x1
+  549:  7b 29 00 00 00 00 00 00                          stxdw [r9 + 0x0], r2
+  550:  b7 00 00 00 00 00 00 00                          mov64 r0, 0x0
+  551:  95 00 00 00 00 00 00 00                          exit
+  552:  b7 00 00 00 03 00 00 00                          mov64 r0, 0x3
+  553:  95 00 00 00 00 00 00 00                          exit
+; routine sub
+  554:  79 92 00 00 00 00 00 00                          ldxdw r2, [r9 + 0x0]
+  555:  a5 02 15 00 02 00 00 00                          jlt r2, 0x2, +21   ; -> 577
+  556:  bf 21 00 00 00 00 00 00                          mov64 r1, r2
+  557:  67 01 00 00 04 00 00 00                          lsh64 r1, 0x4
+  558:  0f 91 00 00 00 00 00 00                          add64 r1, r9
+  559:  79 13 40 01 00 00 00 00                          ldxdw r3, [r1 + 0x140]
+  560:  79 14 48 01 00 00 00 00                          ldxdw r4, [r1 + 0x148]
+  561:  79 15 50 01 00 00 00 00                          ldxdw r5, [r1 + 0x150]
+  562:  79 16 58 01 00 00 00 00                          ldxdw r6, [r1 + 0x158]
+  563:  bf 47 00 00 00 00 00 00                          mov64 r7, r4
+  564:  3d 53 01 00 00 00 00 00                          jge r3, r5, +1   ; -> 566
+  565:  17 04 00 00 01 00 00 00                          sub64 r4, 0x1
+  566:  1f 53 00 00 00 00 00 00                          sub64 r3, r5
+  567:  1f 64 00 00 00 00 00 00                          sub64 r4, r6
+  568:  bf 78 00 00 00 00 00 00                          mov64 r8, r7
+  569:  af 68 00 00 00 00 00 00                          xor64 r8, r6
+  570:  af 47 00 00 00 00 00 00                          xor64 r7, r4
+  571:  5f 87 00 00 00 00 00 00                          and64 r7, r8
+  572:  c5 07 06 00 00 00 00 00                          jslt r7, 0x0, +6   ; -> 579
+  573:  7b 31 40 01 00 00 00 00                          stxdw [r1 + 0x140], r3
+  574:  7b 41 48 01 00 00 00 00                          stxdw [r1 + 0x148], r4
+  575:  17 02 00 00 01 00 00 00                          sub64 r2, 0x1
+  576:  7b 29 00 00 00 00 00 00                          stxdw [r9 + 0x0], r2
+  577:  b7 00 00 00 00 00 00 00                          mov64 r0, 0x0
+  578:  95 00 00 00 00 00 00 00                          exit
+  579:  b7 00 00 00 03 00 00 00                          mov64 r0, 0x3
+  580:  95 00 00 00 00 00 00 00                          exit
+; routine div
+  581:  79 92 00 00 00 00 00 00                          ldxdw r2, [r9 + 0x0]
+  582:  a5 02 11 00 02 00 00 00                          jlt r2, 0x2, +17   ; -> 600
+  583:  bf 21 00 00 00 00 00 00                          mov64 r1, r2
+  584:  67 01 00 00 04 00 00 00                          lsh64 r1, 0x4
+  585:  0f 91 00 00 00 00 00 00                          add64 r1, r9
+  586:  07 01 00 00 40 01 00 00                          add64 r1, 0x140
+  587:  79 13 10 00 00 00 00 00                          ldxdw r3, [r1 + 0x10]
+  588:  79 14 18 00 00 00 00 00                          ldxdw r4, [r1 + 0x18]
+  589:  4f 43 00 00 00 00 00 00                          or64 r3, r4
+  590:  15 03 09 00 00 00 00 00                          jeq r3, 0x0, +9   ; -> 600
+  591:  bf 12 00 00 00 00 00 00                          mov64 r2, r1
+  592:  07 02 00 00 10 00 00 00                          add64 r2, 0x10
+  593:  bf 13 00 00 00 00 00 00                          mov64 r3, r1
+  594:  b7 04 00 00 00 00 00 00                          mov64 r4, 0x0
+  595:  85 10 00 00 34 ff ff ff                          call -204   ; -> 392
+  596:  55 00 04 00 00 00 00 00                          jne r0, 0x0, +4   ; -> 601
+  597:  79 92 00 00 00 00 00 00                          ldxdw r2, [r9 + 0x0]
+  598:  17 02 00 00 01 00 00 00                          sub64 r2, 0x1
+  599:  7b 29 00 00 00 00 00 00                          stxdw [r9 + 0x0], r2
+  600:  b7 00 00 00 00 00 00 00                          mov64 r0, 0x0
+  601:  95 00 00 00 00 00 00 00                          exit
+; routine not
+  602:  79 92 00 00 00 00 00 00                          ldxdw r2, [r9 + 0x0]
+  603:  15 02 0c 00 00 00 00 00                          jeq r2, 0x0, +12   ; -> 616
+  604:  bf 21 00 00 00 00 00 00                          mov64 r1, r2
+  605:  67 01 00 00 04 00 00 00                          lsh64 r1, 0x4
+  606:  0f 91 00 00 00 00 00 00                          add64 r1, r9
+  607:  79 13 50 01 00 00 00 00                          ldxdw r3, [r1 + 0x150]
+  608:  79 14 58 01 00 00 00 00                          ldxdw r4, [r1 + 0x158]
+  609:  bf 36 00 00 00 00 00 00                          mov64 r6, r3
+  610:  4f 46 00 00 00 00 00 00                          or64 r6, r4
+  611:  b7 05 00 00 00 00 00 00                          mov64 r5, 0x0
+  612:  55 06 01 00 00 00 00 00                          jne r6, 0x0, +1   ; -> 614
+  613:  b7 05 00 00 01 00 00 00                          mov64 r5, 0x1
+  614:  7b 51 50 01 00 00 00 00                          stxdw [r1 + 0x150], r5
+  615:  7a 01 58 01 00 00 00 00                          stdw [r1 + 0x158], 0x0
+  616:  b7 00 00 00 00 00 00 00                          mov64 r0, 0x0
+  617:  95 00 00 00 00 00 00 00                          exit
+; routine dup
+  618:  79 92 00 00 00 00 00 00                          ldxdw r2, [r9 + 0x0]
+  619:  15 02 0a 00 00 00 00 00                          jeq r2, 0x0, +10   ; -> 630
+  620:  35 02 0b 00 40 00 00 00                          jge r2, 0x40, +11   ; -> 632
+  621:  bf 21 00 00 00 00 00 00                          mov64 r1, r2
+  622:  67 01 00 00 04 00 00 00                          lsh64 r1, 0x4
+  623:  0f 91 00 00 00 00 00 00                          add64 r1, r9
+  624:  79 13 50 01 00 00 00 00                          ldxdw r3, [r1 + 0x150]
+  625:  79 14 58 01 00 00 00 00                          ldxdw r4, [r1 + 0x158]
+  626:  7b 31 60 01 00 00 00 00                          stxdw [r1 + 0x160], r3
+  627:  7b 41 68 01 00 00 00 00                          stxdw [r1 + 0x168], r4
+  628:  07 02 00 00 01 00 00 00                          add64 r2, 0x1
+  629:  7b 29 00 00 00 00 00 00                          stxdw [r9 + 0x0], r2
+  630:  b7 00 00 00 00 00 00 00                          mov64 r0, 0x0
+  631:  95 00 00 00 00 00 00 00                          exit
+  632:  b7 00 00 00 0e 00 00 00                          mov64 r0, 0xe
+  633:  95 00 00 00 00 00 00 00                          exit
+; routine roll
+  634:  79 92 00 00 00 00 00 00                          ldxdw r2, [r9 + 0x0]
+  635:  a5 02 3f 00 02 00 00 00                          jlt r2, 0x2, +63   ; -> 699
+  636:  bf 21 00 00 00 00 00 00                          mov64 r1, r2
+  637:  67 01 00 00 04 00 00 00                          lsh64 r1, 0x4
+  638:  0f 91 00 00 00 00 00 00                          add64 r1, r9
+  639:  79 13 40 01 00 00 00 00                          ldxdw r3, [r1 + 0x140]
+  640:  79 14 48 01 00 00 00 00                          ldxdw r4, [r1 + 0x148]
+  641:  55 04 39 00 00 00 00 00                          jne r4, 0x0, +57   ; -> 699
+  642:  15 03 38 00 00 00 00 00                          jeq r3, 0x0, +56   ; -> 699
+  643:  bf 25 00 00 00 00 00 00                          mov64 r5, r2
+  644:  17 05 00 00 02 00 00 00                          sub64 r5, 0x2
+  645:  2d 53 35 00 00 00 00 00                          jgt r3, r5, +53   ; -> 699
+  646:  7b 59 00 00 00 00 00 00                          stxdw [r9 + 0x0], r5
+  647:  bf 36 00 00 00 00 00 00                          mov64 r6, r3
+  648:  79 17 50 01 00 00 00 00                          ldxdw r7, [r1 + 0x150]
+  649:  79 18 58 01 00 00 00 00                          ldxdw r8, [r1 + 0x158]
+  650:  55 08 03 00 00 00 00 00                          jne r8, 0x0, +3   ; -> 654
+  651:  bf 70 00 00 00 00 00 00                          mov64 r0, r7
+  652:  9f 30 00 00 00 00 00 00                          mod64 r0, r3
+  653:  05 00 0a 00 00 00 00 00                          ja +10   ; -> 664
+  654:  7b 39 50 00 00 00 00 00                          stxdw [r9 + 0x50], r3
+  655:  7a 09 58 00 00 00 00 00                          stdw [r9 + 0x58], 0x0
+  656:  07 01 00 00 50 01 00 00                          add64 r1, 0x150
+  657:  bf 92 00 00 00 00 00 00                          mov64 r2, r9
+  658:  07 02 00 00 50 00 00 00                          add64 r2, 0x50
+  659:  bf 93 00 00 00 00 00 00                          mov64 r3, r9
+  660:  07 03 00 00 40 00 00 00                          add64 r3, 0x40
+  661:  b7 04 00 00 01 00 00 00                          mov64 r4, 0x1
+  662:  85 10 00 00 f1 fe ff ff                          call -271   ; -> 392
+  663:  79 90 40 00 00 00 00 00                          ldxdw r0, [r9 + 0x40]
+  664:  15 00 22 00 00 00 00 00                          jeq r0, 0x0, +34   ; -> 699
+  665:  79 95 00 00 00 00 00 00                          ldxdw r5, [r9 + 0x0]
+  666:  1f 65 00 00 00 00 00 00                          sub64 r5, r6
+  667:  67 05 00 00 04 00 00 00                          lsh64 r5, 0x4
+  668:  0f 95 00 00 00 00 00 00                          add64 r5, r9
+  669:  07 05 00 00 60 01 00 00                          add64 r5, 0x160
+  670:  bf 68 00 00 00 00 00 00                          mov64 r8, r6
+  671:  67 08 00 00 04 00 00 00                          lsh64 r8, 0x4
+  672:  b7 07 00 00 00 00 00 00                          mov64 r7, 0x0
+  673:  bf 51 00 00 00 00 00 00                          mov64 r1, r5
+  674:  0f 71 00 00 00 00 00 00                          add64 r1, r7
+  675:  79 12 00 00 00 00 00 00                          ldxdw r2, [r1 + 0x0]
+  676:  79 13 08 00 00 00 00 00                          ldxdw r3, [r1 + 0x8]
+  677:  bf 91 00 00 00 00 00 00                          mov64 r1, r9
+  678:  0f 71 00 00 00 00 00 00                          add64 r1, r7
+  679:  7b 21 60 05 00 00 00 00                          stxdw [r1 + 0x560], r2
+  680:  7b 31 68 05 00 00 00 00                          stxdw [r1 + 0x568], r3
+  681:  07 07 00 00 10 00 00 00                          add64 r7, 0x10
+  682:  ad 87 f6 ff 00 00 00 00                          jlt r7, r8, -10   ; -> 673
+  683:  b7 07 00 00 00 00 00 00                          mov64 r7, 0x0
+  684:  bf 04 00 00 00 00 00 00                          mov64 r4, r0
+  685:  67 04 00 00 04 00 00 00                          lsh64 r4, 0x4
+  686:  bf 91 00 00 00 00 00 00                          mov64 r1, r9
+  687:  0f 71 00 00 00 00 00 00                          add64 r1, r7
+  688:  79 12 60 05 00 00 00 00                          ldxdw r2, [r1 + 0x560]
+  689:  79 13 68 05 00 00 00 00                          ldxdw r3, [r1 + 0x568]
+  690:  bf 51 00 00 00 00 00 00                          mov64 r1, r5
+  691:  0f 41 00 00 00 00 00 00                          add64 r1, r4
+  692:  7b 21 00 00 00 00 00 00                          stxdw [r1 + 0x0], r2
+  693:  7b 31 08 00 00 00 00 00                          stxdw [r1 + 0x8], r3
+  694:  07 07 00 00 10 00 00 00                          add64 r7, 0x10
+  695:  07 04 00 00 10 00 00 00                          add64 r4, 0x10
+  696:  ad 84 01 00 00 00 00 00                          jlt r4, r8, +1   ; -> 698
+  697:  b7 04 00 00 00 00 00 00                          mov64 r4, 0x0
+  698:  ad 87 f3 ff 00 00 00 00                          jlt r7, r8, -13   ; -> 686
+  699:  b7 00 00 00 00 00 00 00                          mov64 r0, 0x0
+  700:  95 00 00 00 00 00 00 00                          exit
+; routine read
+  701:  79 92 08 00 00 00 00 00                          ldxdw r2, [r9 + 0x8]
+  702:  79 93 10 00 00 00 00 00                          ldxdw r3, [r9 + 0x10]
+  703:  3d 32 12 00 00 00 00 00                          jge r2, r3, +18   ; -> 722
+  704:  79 94 18 00 00 00 00 00                          ldxdw r4, [r9 + 0x18]
+  705:  bf 25 00 00 00 00 00 00                          mov64 r5, r2
+  706:  67 05 00 00 03 00 00 00                          lsh64 r5, 0x3
+  707:  0f 45 00 00 00 00 00 00                          add64 r5, r4
+  708:  79 51 00 00 00 00 00 00                          ldxdw r1, [r5 + 0x0]
+  709:  07 02 00 00 01 00 00 00                          add64 r2, 0x1
+  710:  7b 29 08 00 00 00 00 00                          stxdw [r9 + 0x8], r2
+  711:  79 92 00 00 00 00 00 00                          ldxdw r2, [r9 + 0x0]
+  712:  35 02 0b 00 40 00 00 00                          jge r2, 0x40, +11   ; -> 724
+  713:  bf 23 00 00 00 00 00 00                          mov64 r3, r2
+  714:  67 03 00 00 04 00 00 00                          lsh64 r3, 0x4
+  715:  0f 93 00 00 00 00 00 00                          add64 r3, r9
+  716:  7b 13 60 01 00 00 00 00                          stxdw [r3 + 0x160], r1
+  717:  7a 03 68 01 00 00 00 00                          stdw [r3 + 0x168], 0x0
+  718:  07 02 00 00 01 00 00 00                          add64 r2, 0x1
+  719:  7b 29 00 00 00 00 00 00                          stxdw [r9 + 0x0], r2
+  720:  b7 00 00 00 00 00 00 00                          mov64 r0, 0x0
+  721:  95 00 00 00 00 00 00 00                          exit
+  722:  b7 00 00 00 0f 00 00 00                          mov64 r0, 0xf
+  723:  95 00 00 00 00 00 00 00                          exit
+  724:  b7 00 00 00 0e 00 00 00                          mov64 r0, 0xe
+  725:  95 00 00 00 00 00 00 00                          exit
+; routine wnum
+  726:  79 92 00 00 00 00 00 00                          ldxdw r2, [r9 + 0x0]
+  727:  15 02 19 00 00 00 00 00                          jeq r2, 0x0, +25   ; -> 753
+  728:  17 02 00 00 01 00 00 00                          sub64 r2, 0x1
+  729:  7b 29 00 00 00 00 00 00                          stxdw [r9 + 0x0], r2
+  730:  bf 23 00 00 00 00 00 00                          mov64 r3, r2
+  731:  67 03 00 00 04 00 00 00                          lsh64 r3, 0x4
+  732:  0f 93 00 00 00 00 00 00                          add64 r3, r9
+  733:  79 34 68 01 00 00 00 00                          ldxdw r4, [r3 + 0x168]
+  734:  55 04 14 00 00 00 00 00                          jne r4, 0x0, +20   ; -> 755
+  735:  79 31 60 01 00 00 00 00                          ldxdw r1, [r3 + 0x160]
+  736:  79 95 20 00 00 00 00 00                          ldxdw r5, [r9 + 0x20]
+  737:  35 05 04 00 01 00 00 00                          jge r5, 0x1, +4   ; -> 742
+  738:  bf 56 00 00 00 00 00 00                          mov64 r6, r5
+  739:  67 06 00 00 03 00 00 00                          lsh64 r6, 0x3
+  740:  0f 96 00 00 00 00 00 00                          add64 r6, r9
+  741:  7b 16 60 00 00 00 00 00                          stxdw [r6 + 0x60], r1
+  742:  07 05 00 00 01 00 00 00                          add64 r5, 0x1
+  743:  7b 59 20 00 00 00 00 00                          stxdw [r9 + 0x20], r5
+  744:  b7 06 00 00 01 00 00 00                          mov64 r6, 0x1
+  745:  a5 01 03 00 0a 00 00 00                          jlt r1, 0xa, +3   ; -> 749
+  746:  37 01 00 00 0a 00 00 00                          div64 r1, 0xa
+  747:  07 06 00 00 01 00 00 00                          add64 r6, 0x1
+  748:  05 00 fc ff 00 00 00 00                          ja -4   ; -> 745
+  749:  79 97 28 00 00 00 00 00                          ldxdw r7, [r9 + 0x28]
+  750:  0f 67 00 00 00 00 00 00                          add64 r7, r6
+  751:  7b 79 28 00 00 00 00 00                          stxdw [r9 + 0x28], r7
+  752:  25 07 04 00 00 20 00 00                          jgt r7, 0x2000, +4   ; -> 757
+  753:  b7 00 00 00 00 00 00 00                          mov64 r0, 0x0
+  754:  95 00 00 00 00 00 00 00                          exit
+  755:  b7 00 00 00 04 00 00 00                          mov64 r0, 0x4
+  756:  95 00 00 00 00 00 00 00                          exit
+  757:  b7 00 00 00 11 00 00 00                          mov64 r0, 0x11
+  758:  95 00 00 00 00 00 00 00                          exit
+; routine wchr
+  759:  79 92 00 00 00 00 00 00                          ldxdw r2, [r9 + 0x0]
+  760:  15 02 12 00 00 00 00 00                          jeq r2, 0x0, +18   ; -> 779
+  761:  bf 23 00 00 00 00 00 00                          mov64 r3, r2
+  762:  67 03 00 00 04 00 00 00                          lsh64 r3, 0x4
+  763:  0f 93 00 00 00 00 00 00                          add64 r3, r9
+  764:  79 34 58 01 00 00 00 00                          ldxdw r4, [r3 + 0x158]
+  765:  55 04 11 00 00 00 00 00                          jne r4, 0x0, +17   ; -> 783
+  766:  79 31 50 01 00 00 00 00                          ldxdw r1, [r3 + 0x150]
+  767:  25 01 0f 00 ff ff 10 00                          jgt r1, 0x10ffff, +15   ; -> 783
+  768:  a5 01 01 00 00 d8 00 00                          jlt r1, 0xd800, +1   ; -> 770
+  769:  b5 01 0d 00 ff df 00 00                          jle r1, 0xdfff, +13   ; -> 783
+  770:  17 02 00 00 01 00 00 00                          sub64 r2, 0x1
+  771:  7b 29 00 00 00 00 00 00                          stxdw [r9 + 0x0], r2
+  772:  b7 05 00 00 01 00 00 00                          mov64 r5, 0x1
+  773:  b5 01 01 00 ff ff 00 00                          jle r1, 0xffff, +1   ; -> 775
+  774:  b7 05 00 00 02 00 00 00                          mov64 r5, 0x2
+  775:  79 96 28 00 00 00 00 00                          ldxdw r6, [r9 + 0x28]
+  776:  0f 56 00 00 00 00 00 00                          add64 r6, r5
+  777:  7b 69 28 00 00 00 00 00                          stxdw [r9 + 0x28], r6
+  778:  25 06 02 00 00 20 00 00                          jgt r6, 0x2000, +2   ; -> 781
+  779:  b7 00 00 00 00 00 00 00                          mov64 r0, 0x0
+  780:  95 00 00 00 00 00 00 00                          exit
+  781:  b7 00 00 00 11 00 00 00                          mov64 r0, 0x11
+  782:  95 00 00 00 00 00 00 00                          exit
+  783:  b7 00 00 00 12 00 00 00                          mov64 r0, 0x12
+  784:  95 00 00 00 00 00 00 00                          exit
+; routine ptr
+  785:  bf 10 00 00 00 00 00 00                          mov64 r0, r1
+  786:  79 92 00 00 00 00 00 00                          ldxdw r2, [r9 + 0x0]
+  787:  15 02 09 00 00 00 00 00                          jeq r2, 0x0, +9   ; -> 797
+  788:  17 02 00 00 01 00 00 00                          sub64 r2, 0x1
+  789:  7b 29 00 00 00 00 00 00                          stxdw [r9 + 0x0], r2
+  790:  bf 23 00 00 00 00 00 00                          mov64 r3, r2
+  791:  67 03 00 00 04 00 00 00                          lsh64 r3, 0x4
+  792:  0f 93 00 00 00 00 00 00                          add64 r3, r9
+  793:  79 34 60 01 00 00 00 00                          ldxdw r4, [r3 + 0x160]
+  794:  57 04 00 00 03 00 00 00                          and64 r4, 0x3
+  795:  0f 40 00 00 00 00 00 00                          add64 r0, r4
+  796:  57 00 00 00 03 00 00 00                          and64 r0, 0x3
+  797:  95 00 00 00 00 00 00 00                          exit
+; routine sw
+  798:  b7 00 00 00 00 00 00 00                          mov64 r0, 0x0
+  799:  79 92 00 00 00 00 00 00                          ldxdw r2, [r9 + 0x0]
+  800:  15 02 07 00 00 00 00 00                          jeq r2, 0x0, +7   ; -> 808
+  801:  17 02 00 00 01 00 00 00                          sub64 r2, 0x1
+  802:  7b 29 00 00 00 00 00 00                          stxdw [r9 + 0x0], r2
+  803:  bf 23 00 00 00 00 00 00                          mov64 r3, r2
+  804:  67 03 00 00 04 00 00 00                          lsh64 r3, 0x4
+  805:  0f 93 00 00 00 00 00 00                          add64 r3, r9
+  806:  79 30 60 01 00 00 00 00                          ldxdw r0, [r3 + 0x160]
+  807:  57 00 00 00 01 00 00 00                          and64 r0, 0x1
+  808:  95 00 00 00 00 00 00 00                          exit
+; routine finish
+  809:  79 92 20 00 00 00 00 00                          ldxdw r2, [r9 + 0x20]
+  810:  55 02 06 00 01 00 00 00                          jne r2, 0x1, +6   ; -> 817
+  811:  bf 91 00 00 00 00 00 00                          mov64 r1, r9
+  812:  07 01 00 00 60 00 00 00                          add64 r1, 0x60
+  813:  67 02 00 00 03 00 00 00                          lsh64 r2, 0x3
+  814:  85 00 00 00 eb d3 26 a2                          syscall sol_set_return_data
+  815:  b7 00 00 00 00 00 00 00                          mov64 r0, 0x0
+  816:  95 00 00 00 00 00 00 00                          exit
+  817:  b7 00 00 00 10 00 00 00                          mov64 r0, 0x10
+  818:  95 00 00 00 00 00 00 00                          exit
