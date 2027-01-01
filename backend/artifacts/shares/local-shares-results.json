@@ -1,0 +1,1076 @@
+{
+  "network": "local solana-test-validator (private, throwaway ledger); nothing was sent to any public network",
+  "programs": [
+    {
+      "name": "original",
+      "address": "3tLKq6eHSPszTkYEqoJgSopt9B959yKtvCKZoecejsK9",
+      "executableSha256": "275b85613275294e76fc0f6c7dba94ae34c625fb25380cf08f240818436546cd"
+    },
+    {
+      "name": "edited",
+      "address": "HqNLkTjvaXVBaoKCdvgVomr5Da9fC4yAPopDhwxmU2J2",
+      "executableSha256": "ac325108ecafb3ed77a58ed53f12b53a7fcd6f19c24d0b01f7de1c4f4aace631"
+    },
+    {
+      "name": "not-conserving",
+      "address": "87gtaJu3pRw1FoCkrSTHd543WvFvwUisLqyMGtKCETAX",
+      "executableSha256": "8ec9cfe6ce6f8125b629148c3eee4b25e0e345a5a23dd4096f81c1abd2513ee1"
+    }
+  ],
+  "wallets": {
+    "creator": "4Hx8zo7MJXZEYW7hpvFrdvYDViduedjSA2i2kRFrMAwk",
+    "community": "4RBpQtZPwewmhvfPSvoDxCyvdvMLDMQXqb5csbvHyfgZ",
+    "buyer": "Fy7nUfEGcbqP39czv7saUikTmsCHfL4GKDMGXSecwGxi",
+    "attacker": "EgY4mCf8SbvdfNRPNcrWnQVq8DHuEiYzEwS2mq9Qyr3p"
+  },
+  "shareMints": [
+    "EfXrPTvn8vGWt5nnQxEXGomrMdCM9Ji3mUfK4Ny9UujD",
+    "GvkmQ6DQ2Lx8dT2qrkur5AXUgEXZeBWGo5eAMWPZNXGc"
+  ],
+  "steps": [
+    {
+      "label": "fund wallets",
+      "signature": "teHNj5Y331F2zYkGYp4b7Ef9tAhVAytmdwtjRLQ5BXCEtTa8kr1BNwjbczkDFze31hxWiCNUe94rUxZHBpP1ejJ",
+      "slot": 2,
+      "err": null,
+      "fault": null,
+      "fee": 5001,
+      "computeUnits": 750,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-8000005001",
+        "4Hx8zo7MJXZEYW7hpvFrdvYDViduedjSA2i2kRFrMAwk": "2000000000",
+        "4RBpQtZPwewmhvfPSvoDxCyvdvMLDMQXqb5csbvHyfgZ": "2000000000",
+        "Fy7nUfEGcbqP39czv7saUikTmsCHfL4GKDMGXSecwGxi": "2000000000",
+        "EgY4mCf8SbvdfNRPNcrWnQVq8DHuEiYzEwS2mq9Qyr3p": "2000000000"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "mint share 0",
+      "signature": "4Qbga3U6NJ6AS3gJxKdmAwr26KdB2nbP5YuS8hH1dqrMtyayLuGK1Js1nz4dKPaMGcaeUqd35pC5NtzqQ4FcYjhF",
+      "slot": 3,
+      "err": null,
+      "fault": null,
+      "fee": 20002,
+      "computeUnits": 1120,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-3520882",
+        "EfXrPTvn8vGWt5nnQxEXGomrMdCM9Ji3mUfK4Ny9UujD": "1461600",
+        "HVqi2xPy69UCAbDuWViqT9MPZC33hbSMZgFx9tk3dzeJ": "2039280"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "mint share 1",
+      "signature": "4gvTdbidsgHNyqvXakD5x2Lb4y6waeTZdYkbfZgqffVyGLAouQ4B6MMbLcecMc32Bogut4KiBVAEZEQRiNdgkyfZ",
+      "slot": 4,
+      "err": null,
+      "fault": null,
+      "fee": 20003,
+      "computeUnits": 1120,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-3520883",
+        "GvkmQ6DQ2Lx8dT2qrkur5AXUgEXZeBWGo5eAMWPZNXGc": "1461600",
+        "85xunA3k3R7NuCcYHJN16DFXWTupJYsKR8j2aLSmNfs7": "2039280"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "create + init vault",
+      "signature": "4nWEcmAj1mfgQPW6ujkHMWXXaqEJegEqT6Dx3ks32eN8MnktXAjXAAkTzELH7bQ7vjWAiZvVCUdpE4vsvnBeWrnS",
+      "slot": 5,
+      "err": null,
+      "fault": null,
+      "fee": 10001,
+      "computeUnits": 1295,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-1680401",
+        "B2DeLfTBvGFY2XYjhgpSZr1FMgv4sxz9wDAN8LGGorfw": "1670400"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "re-init vault",
+      "signature": "4uNsvpKYMUcVeMQELkT8LDU2LbGMpFzC1JPte19EtvqRsRknxVhn7TGCTEZbFP9fXH6ZbABWmP3qEuX3PMy2uCZB",
+      "slot": 6,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 25
+          }
+        ]
+      },
+      "fault": "AlreadyInitialized",
+      "fee": 10002,
+      "computeUnits": 455,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-10002"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "pay 1000000101 lamports into vault",
+      "signature": "26DEjQVnJnBm2t6a85i5zvnY7a63oEVgRhJtBtneGTRZuVtexzzNfTgVZecWapbYUjMv5Vfn8BjZVb8UDZZJ81g8",
+      "slot": 7,
+      "err": null,
+      "fault": null,
+      "fee": 5001,
+      "computeUnits": 300,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-1000005102",
+        "B2DeLfTBvGFY2XYjhgpSZr1FMgv4sxz9wDAN8LGGorfw": "1000000101"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "distribute 1000000101",
+      "signature": "Yf4rPjrDCuBYzSE33raTYUHcNkR8MJGJpg7TPedY3g35M8mpHDsFvzMTHTtpHoaKBufTPBThxgHiGBP4owgy4Mb",
+      "slot": 8,
+      "err": null,
+      "fault": null,
+      "fee": 5002,
+      "computeUnits": 1617,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5002",
+        "B2DeLfTBvGFY2XYjhgpSZr1FMgv4sxz9wDAN8LGGorfw": "-1000000101",
+        "4RBpQtZPwewmhvfPSvoDxCyvdvMLDMQXqb5csbvHyfgZ": "200000020",
+        "4Hx8zo7MJXZEYW7hpvFrdvYDViduedjSA2i2kRFrMAwk": "800000081"
+      },
+      "returnDataHex": "65ca9a3b0000000014c2eb0b000000005108af2f0000000014c2eb0b000000005108af2f00000000"
+    },
+    {
+      "label": "pay 101 lamports into vault",
+      "signature": "28cLZ9ieHMKJzXpGpefyQWPqpktb6DTwjd8STMMEroQznFT9eZ97C9iiWneTvTfH8arTn7mvntcGdRhwSymsUpYJ",
+      "slot": 9,
+      "err": null,
+      "fault": null,
+      "fee": 5001,
+      "computeUnits": 300,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5102",
+        "B2DeLfTBvGFY2XYjhgpSZr1FMgv4sxz9wDAN8LGGorfw": "101"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "distribute 101",
+      "signature": "47UtqKKk8MoHVaiRTa4rnimFvhq6Zh4JP9qT2rdzfkKo6Py6hTFyaybpWMFBY9GUapDjS7y8NovTEfdHX7popps2",
+      "slot": 10,
+      "err": null,
+      "fault": null,
+      "fee": 5002,
+      "computeUnits": 1617,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5002",
+        "B2DeLfTBvGFY2XYjhgpSZr1FMgv4sxz9wDAN8LGGorfw": "-101",
+        "4RBpQtZPwewmhvfPSvoDxCyvdvMLDMQXqb5csbvHyfgZ": "20",
+        "4Hx8zo7MJXZEYW7hpvFrdvYDViduedjSA2i2kRFrMAwk": "81"
+      },
+      "returnDataHex": "65000000000000001400000000000000510000000000000014000000000000005100000000000000"
+    },
+    {
+      "label": "pay 7 lamports into vault",
+      "signature": "4gf6oGUTQzzEEKhsTCtQguZTrRB4fWh18FvTLVWjz2uLLBF67XKVZdgBRbBvWFQ8gcdwLCwhnLFpnWfNZziCxiYG",
+      "slot": 11,
+      "err": null,
+      "fault": null,
+      "fee": 5001,
+      "computeUnits": 300,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5008",
+        "B2DeLfTBvGFY2XYjhgpSZr1FMgv4sxz9wDAN8LGGorfw": "7"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "distribute 7",
+      "signature": "2EJXtLjwTmaBhumQtzxnm4fc7kEccU5EAMoLGNENboeKhQFTDwGhg1hUsTG7CVQHnK4SQ8yCNL9HQp4WMGbhTeAx",
+      "slot": 12,
+      "err": null,
+      "fault": null,
+      "fee": 5003,
+      "computeUnits": 1617,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5003",
+        "B2DeLfTBvGFY2XYjhgpSZr1FMgv4sxz9wDAN8LGGorfw": "-7",
+        "4RBpQtZPwewmhvfPSvoDxCyvdvMLDMQXqb5csbvHyfgZ": "1",
+        "4Hx8zo7MJXZEYW7hpvFrdvYDViduedjSA2i2kRFrMAwk": "6"
+      },
+      "returnDataHex": "07000000000000000100000000000000060000000000000001000000000000000600000000000000"
+    },
+    {
+      "label": "distribute with nothing new",
+      "signature": "113DBYuH7VbkutnP2ixSP4ta1ggosVYbhPv2kVDDNq8vA2znYjcuwNPK1HY94bkhd5vPBRakVtu21GEqfvuXMtV",
+      "slot": 13,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 10
+          }
+        ]
+      },
+      "fault": "NothingToDistribute",
+      "fee": 5003,
+      "computeUnits": 1417,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5003"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "transfer share 1 to buyer",
+      "signature": "4KHngmQ1tiWjXhZiF81NSiLN4S7Pf1z2p1jQwcH8AGpGzWTxRVN362DjjVmntNo1taqTXnfACas8Fct64oSUyLB3",
+      "slot": 14,
+      "err": null,
+      "fault": null,
+      "fee": 15006,
+      "computeUnits": 609,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-2054286",
+        "6i3LK7CSh3scr3kTJRVJXaDeG1RWywnFHHw47WF8xUeV": "2039280"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "pay 1000000000 lamports into vault",
+      "signature": "63HFRCSMATG4Hj1JKwZAhMTg3Lm4m2hcPydYUoAaA2t6eThfTZEAsiCeRXRpqWMhxBWsikUt7tNLp1sVJMap48xC",
+      "slot": 15,
+      "err": null,
+      "fault": null,
+      "fee": 5001,
+      "computeUnits": 300,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-1000005001",
+        "B2DeLfTBvGFY2XYjhgpSZr1FMgv4sxz9wDAN8LGGorfw": "1000000000"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "distribute after sale (built from on-chain holders)",
+      "signature": "2bHZUf59LbZUPwL2mMQ2gAZzgcekhTJLd6eSKfiPZHoGX2Z3ZkDgsUw25iM1F8PryeD22NFMyc6LCqjqsuuQSA58",
+      "slot": 16,
+      "err": null,
+      "fault": null,
+      "fee": 5004,
+      "computeUnits": 1617,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5004",
+        "B2DeLfTBvGFY2XYjhgpSZr1FMgv4sxz9wDAN8LGGorfw": "-1000000000",
+        "4RBpQtZPwewmhvfPSvoDxCyvdvMLDMQXqb5csbvHyfgZ": "200000000",
+        "Fy7nUfEGcbqP39czv7saUikTmsCHfL4GKDMGXSecwGxi": "800000000"
+      },
+      "returnDataHex": "00ca9a3b0000000000c2eb0b000000000008af2f0000000000c2eb0b000000000008af2f00000000"
+    },
+    {
+      "label": "pay 5000 lamports into vault",
+      "signature": "36bSosYqDs317TgWdBvwJQMLrJ6Neu6L4sEyvATdzRMbbNM7mXcc37BGnLD7DtC6d6cFJwSBShKuZj1HETo21Yyh",
+      "slot": 17,
+      "err": null,
+      "fault": null,
+      "fee": 5001,
+      "computeUnits": 300,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-10001",
+        "B2DeLfTBvGFY2XYjhgpSZr1FMgv4sxz9wDAN8LGGorfw": "5000"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "stale token account",
+      "signature": "37PhyknHkEcBfLFf2zfzWh4byVsvLGWZxeACWfFJCorHe1iwVtvUoxpMNp27kv2gQkFdyAxRhpuAbyBpZJVSBT3G",
+      "slot": 18,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 22
+          }
+        ]
+      },
+      "fault": "NotHolder",
+      "fee": 5004,
+      "computeUnits": 825,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5004"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "wrong holder wallet",
+      "signature": "S4FR8fok8BwQuw2pfYRPfcLVhcZSgVid5YsvVarBtmzoXbtkjmtpY6yU5GXEsKsqJ6LtFsWkr8FrtCTpk57qHKP",
+      "slot": 19,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 23
+          }
+        ]
+      },
+      "fault": "WrongHolder",
+      "fee": 5004,
+      "computeUnits": 844,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5004"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "attacker mints a look-alike share",
+      "signature": "4L2XcpezRrurztEFQSn32pdUiafMCeiXXwCkVgnWwMHCWPgBdwYL1RsdqmpEixVfY88JaTvq268EpNQ5ryCBcU8r",
+      "slot": 20,
+      "err": null,
+      "fault": null,
+      "fee": 20016,
+      "computeUnits": 1120,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-3520896",
+        "9WX5oNXycjp5rm7uN35gsYxKJ6VbaUQ6eFgXTf4qK6bG": "1461600",
+        "3MMykEdMge5CHfJ8KX6gEcvCDMU3H5dgibEJE6rPzgXT": "2039280"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "wrong mint",
+      "signature": "5Y4cDYHt717eZPpzAmRj7oksddfppnWZLZdW6CTJ6ydFPq4obgb9tD7umLcXpXQaA3FBX9gYBKvoRsUtT2yx527q",
+      "slot": 21,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 21
+          }
+        ]
+      },
+      "fault": "WrongMint",
+      "fee": 5005,
+      "computeUnits": 811,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5005"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "counterfeit (Token-2022 owner)",
+      "signature": "4T9X46kwPbH2Dn8sZBM2fE3pEZJ7Hy78KsmUrh3mCi4oj6dvWACUxwEP57S9mf66T8ToiYCVvyLMUHmtbGk1TXTw",
+      "slot": 22,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 20
+          }
+        ]
+      },
+      "fault": "WrongTokenProgram",
+      "fee": 5005,
+      "computeUnits": 597,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5005"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "counterfeit (fake program owner)",
+      "signature": "2TK1Rf1xQXoqmQmeof73Ssfg73WP9Y43VtoGruJEpjTHxWYWSNBLi6nuz9kJY4Qin3xEFXYKGYrYpcug31TQS9iC",
+      "slot": 23,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 20
+          }
+        ]
+      },
+      "fault": "WrongTokenProgram",
+      "fee": 5005,
+      "computeUnits": 597,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5005"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "mint as token account",
+      "signature": "3B9fZuAYcGWV7QXV7A4VRmtLC3ePHsrpN7UNEm1AnxB5BT29z98b6inTpMPak4fR8bRcBH2tUDbKkN5k2Pe2kiZU",
+      "slot": 24,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 22
+          }
+        ]
+      },
+      "fault": "NotHolder",
+      "fee": 5005,
+      "computeUnits": 607,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5005"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "duplicate token account",
+      "signature": "4RMaNgwhzqv98iCSprZE7K3wFkBUQ7S4PbT3sTMAUHxueBMUjCbUFHrjN6DRVjRhwNF4VHGgWherJVzvqZbLDjkB",
+      "slot": 25,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 7
+          }
+        ]
+      },
+      "fault": "InvalidAccounts",
+      "fee": 5005,
+      "computeUnits": 668,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5005"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "vault as holder",
+      "signature": "2NN5wznygssbSSwnob44pro1TfAYfikGo8V7sjeHV7pCtY6AMX1FjBVnfyE8oUxvL4HM98eG8u8oWGP27g1uT2kN",
+      "slot": 26,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 7
+          }
+        ]
+      },
+      "fault": "InvalidAccounts",
+      "fee": 5006,
+      "computeUnits": 693,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5006"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "token account as holder",
+      "signature": "64RtuEhVkonBPgMor2ZsmnjGKzeaQrioTEJh64a7xWpzHt4BZ1N5cYusSUVBVHFQYnwSqYMr7reiGPhN3EHcZ7D3",
+      "slot": 27,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 7
+          }
+        ]
+      },
+      "fault": "InvalidAccounts",
+      "fee": 5006,
+      "computeUnits": 692,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5006"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "read-only holders",
+      "signature": "3vxb7ip2Cscz6WpGytbtGUKidjqGshhfQPre1La3EodRSgu68GhBjLL7MY9ZqHMZR3oomaUkm82ZJFGdcqdnppFU",
+      "slot": 28,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 7
+          }
+        ]
+      },
+      "fault": "InvalidAccounts",
+      "fee": 5006,
+      "computeUnits": 500,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5006"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "missing share accounts",
+      "signature": "3vRH1JcJa9Dfxvkhnv34JiiHCywgjnzSyL78TDQ2LBqkyxLFXdVUJEunizB3kG7bznUJ9H1bDdJYqvZomQx196zJ",
+      "slot": 29,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 7
+          }
+        ]
+      },
+      "fault": "InvalidAccounts",
+      "fee": 5006,
+      "computeUnits": 338,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5006"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "swapped shares",
+      "signature": "5cjSkLCAAwSmYwdoJzLDicLL1dbHSpFpEEAsjtbD5CBdJafZtsE8sr4BHjpEE82H8HGLRyUUTncWcopMt61acZQ9",
+      "slot": 30,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 21
+          }
+        ]
+      },
+      "fault": "WrongMint",
+      "fee": 5006,
+      "computeUnits": 609,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5006"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "bad skip mask",
+      "signature": "2w4fLzoGBWhxmErchNcbZtLYY2GPNbPCe2pafheuKA5TbneqUegUTXuxZWHs5DnABZNwgKaqp8Uj4Z4VdGvTMDb6",
+      "slot": 31,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 26
+          }
+        ]
+      },
+      "fault": "InvalidSkip",
+      "fee": 5007,
+      "computeUnits": 413,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5007"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "system-owned vault",
+      "signature": "577MPCmgyYezFMojzqwAJRoj4xbpiSmYuNBM6oYFmNDjh3JMJtznpQx2ZyxVBerkKMqCZqywBiBY8hHWgH7gds3z",
+      "slot": 32,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 8
+          }
+        ]
+      },
+      "fault": "InvalidVault",
+      "fee": 5007,
+      "computeUnits": 426,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5007"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "create a vault but never init it",
+      "signature": "axQd5xkEPu6qhRawUgaZ4Q5KvZZc6JJ4TVWgjWUDs38bvWCAKi61vbgsafrBFYGxKYfPTSwDhe2Uf5D44Z4REcF",
+      "slot": 33,
+      "err": null,
+      "fault": null,
+      "fee": 10001,
+      "computeUnits": 300,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-1681401",
+        "6gvWNwihofDoFLrBh5FXmFiBmhxhLpRvSm8UyDpcN6w2": "1671400"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "distribute uninitialised vault",
+      "signature": "4KbjXURNZejVvR8YdSq5YEgMZuf2Lxeat51FhHsjBUaUQ9bbcvWcpdxLTcW2hhDpw238uxEAPKGfLBKmENSguLQu",
+      "slot": 34,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 8
+          }
+        ]
+      },
+      "fault": "InvalidVault",
+      "fee": 5007,
+      "computeUnits": 441,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5007"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "distribute after all attacks",
+      "signature": "5SZQLWQe85DV7JaHe1FcrKavgWmoNP3Au3LNyoKGUkZjmoodikPcy4MBXoSQqtqNjfkauvSP2Kq4hYgQwvSqrZmB",
+      "slot": 35,
+      "err": null,
+      "fault": null,
+      "fee": 5007,
+      "computeUnits": 1617,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5007",
+        "B2DeLfTBvGFY2XYjhgpSZr1FMgv4sxz9wDAN8LGGorfw": "-5000",
+        "4RBpQtZPwewmhvfPSvoDxCyvdvMLDMQXqb5csbvHyfgZ": "1000",
+        "Fy7nUfEGcbqP39czv7saUikTmsCHfL4GKDMGXSecwGxi": "4000"
+      },
+      "returnDataHex": "8813000000000000e803000000000000a00f000000000000e803000000000000a00f000000000000"
+    },
+    {
+      "label": "mint keeping its authority",
+      "signature": "4EteuidqQJvyoULd9pHPonfftUwmLWP4s2kBqdTJmwLMxjXvWm78nBSqoZzPMNnM1M3kyw31cLiLxd9nGGzNHTWU",
+      "slot": 36,
+      "err": null,
+      "fault": null,
+      "fee": 20022,
+      "computeUnits": 1005,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-3520902",
+        "6ypjB3NzHkNL3btEY1fLWibiRrdbpRENT9Rt5GW4Dvja": "1461600",
+        "D8oYqYooDPvhtwonV1qCbAfyuSke97GRKnXxbznVpYAq": "2039280"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "mint with supply 2",
+      "signature": "5EAWpXb5HHNa8ryih4GAMomTea6MY4LgxbCF5Z5Bw8TnodZH7QpeLZPzPLXBbS6FxJ9B4mC63osQtJoD2bJas2Qk",
+      "slot": 37,
+      "err": null,
+      "fault": null,
+      "fee": 20030,
+      "computeUnits": 1120,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-3520910",
+        "9maMbBRhkkBZSXF352rMiPREkqSSrhfHu8k9pQndWi3U": "1461600",
+        "6u2M1spWuUgZAoMTD16k1qkKbGXyWrSkskKKcATArfmC": "2039280"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "mint with a freeze authority",
+      "signature": "2uB1K8UAPRYzHqaabvWYDDtvV6QBbbJjJ7MsqGNX5UwUxDgM2JsoYzcGphMHXyAZg5M51ACwxDK8hZRJbxipxdEb",
+      "slot": 38,
+      "err": null,
+      "fault": null,
+      "fee": 20030,
+      "computeUnits": 1132,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-3520910",
+        "3y34QpNX7ByHyRYE39y6MF6vHiVweYU6tCJUASyZL58V": "1461600",
+        "DY5djcK3LVKaAjixQYG1jkk7tWzpGVk5ZX5Xw9tNedh6": "2039280"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "mint fresh share 0",
+      "signature": "HCeHjeYzwfjvZ9341fHhqCUiFZos221uXNQXG2ghX4qnwbJuf4J6YmY8ZHM17UYyyKmfi5F3gNSSYBG4ADCxAUQ",
+      "slot": 39,
+      "err": null,
+      "fault": null,
+      "fee": 20031,
+      "computeUnits": 1120,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-3520911",
+        "GjDgkJTn9CQz6kHhy5S9Dx6KbVj3YDGPSmd47gGE4hu2": "1461600",
+        "5u7qZRncopT2r3kw5z4aBVrUs8GmJHDAhf49hc7u28SR": "2039280"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "mint fresh share 1",
+      "signature": "cbaykjr7f46Du8KStFX3WKBHbEa6ExubD9FUjC3vPLjRzcUxnhoCK3cfL5Gy2MaS4kTZ2oxBNh8tJ3eTNGdKwD6",
+      "slot": 40,
+      "err": null,
+      "fault": null,
+      "fee": 20032,
+      "computeUnits": 1120,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-3520912",
+        "22PBVNQJNAKSLq6ph7njHnSnd4i3v5GLbNfoQ3qpdvFV": "1461600",
+        "HhBBYanf2wwiWHiW2V99gb7pCZvqnYRDQ4ozaKne8P6b": "2039280"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "a mint that still has a mint authority (could print a second share)",
+      "signature": "4AVvMHo8PQZAVnJ9bpvQfYWTDFCnkFut8Jy4QEaoWqEkEjP2mmgZuvDRuE8ucyxuZhZqtkNRzYmcRCJtEuLmHt1u",
+      "slot": 41,
+      "err": {
+        "InstructionError": [
+          2,
+          {
+            "Custom": 24
+          }
+        ]
+      },
+      "fault": "InvalidShareMint",
+      "fee": 10009,
+      "computeUnits": 526,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-10009"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "a mint with supply 2",
+      "signature": "2Q5nnGEJT7c8dWEwSwnYqo2oCW2EVKCf8eptb6ivT2dLRacRXJ1KT7vjeBBpbG5LfU4HNpvKPmHrim3emvaLQURk",
+      "slot": 42,
+      "err": {
+        "InstructionError": [
+          2,
+          {
+            "Custom": 24
+          }
+        ]
+      },
+      "fault": "InvalidShareMint",
+      "fee": 10009,
+      "computeUnits": 528,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-10009"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "a mint with a freeze authority (could freeze the holder)",
+      "signature": "H3wetibcw2maKTHznoDLN8m3HoaGzMx5KFk5mMZkcCPKmQL3NHvSeGKw9qvCUSXiXTp7p65gnp3hNa2F5oaPHaL",
+      "slot": 43,
+      "err": {
+        "InstructionError": [
+          2,
+          {
+            "Custom": 24
+          }
+        ]
+      },
+      "fault": "InvalidShareMint",
+      "fee": 10009,
+      "computeUnits": 534,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-10009"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "a perfect-looking mint owned by a made-up program",
+      "signature": "3mkc9vJHpibiK96sZGVWD9zA9qKX4rpQD4XLc8Q9hkxgnEgPQ5WV3KEjZsxEh5SaTxEFAdHQ2EURtU7ZV1D8q5qg",
+      "slot": 44,
+      "err": {
+        "InstructionError": [
+          2,
+          {
+            "Custom": 20
+          }
+        ]
+      },
+      "fault": "WrongTokenProgram",
+      "fee": 10009,
+      "computeUnits": 513,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-10009"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "the same mint for both shares",
+      "signature": "mVZhGqC8DDy9ZbnrTM4DeM8vaSuDAEUb6VSav94JzKrFWH94uhNWQPWVbCTLUCVPwAf5F3gzvd734NVw7KSw9UH",
+      "slot": 45,
+      "err": {
+        "InstructionError": [
+          2,
+          {
+            "Custom": 7
+          }
+        ]
+      },
+      "fault": "InvalidAccounts",
+      "fee": 10010,
+      "computeUnits": 475,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-10010"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "create vault (separately)",
+      "signature": "4KnUzUW1uAsXvRbjfg2Y27sCpEUDd2Cj4bCK2wQREwPX5buTPyGaRWiTYBeja9ouAUsn3tzXbAvLKxt8Ewhty3Hu",
+      "slot": 46,
+      "err": null,
+      "fault": null,
+      "fee": 10001,
+      "computeUnits": 300,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-1680401",
+        "4hVDDpmW1SCLSp78zXoiASKcLYTaiEpCBr6cxVMH8LAJ": "1670400"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "init without the vault signing",
+      "signature": "4syqE9fTKq6ggLS78mQpkS9LNBwxjmodDB9bA7uZHGUNm6nLmbJXTfPWQrGKjm4pPUzK3YgnszoDhMFFCz22FC2",
+      "slot": 47,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 7
+          }
+        ]
+      },
+      "fault": "InvalidAccounts",
+      "fee": 5010,
+      "computeUnits": 338,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5010"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "create + init non-conserving vault",
+      "signature": "5Mgzkhtep2DMbbKVs9JUCwdUZ9U33J3Hj7Rp97ERBqF5QRTeBiU2au1yqZtWBmydrqUK1vn2xRsA3pVqHbFHNeFg",
+      "slot": 48,
+      "err": null,
+      "fault": null,
+      "fee": 10010,
+      "computeUnits": 1295,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-1680410",
+        "EmHrxe1GCMGyJ9jnhKYw2JNRXcRW1NsrBCVa4G6AQLLE": "1670400"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "pay 1000 lamports into vault",
+      "signature": "4bxJfbqXkD31TpRngciAMzLDNCBsGauY574RFR5ZtyBs6S7TJFzFbLntm91ifUFf2F7kVzvo5TGSHfwThd2oHAyP",
+      "slot": 49,
+      "err": null,
+      "fault": null,
+      "fee": 5001,
+      "computeUnits": 300,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-6001",
+        "EmHrxe1GCMGyJ9jnhKYw2JNRXcRW1NsrBCVa4G6AQLLE": "1000"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "distribute non-conserving",
+      "signature": "5GgnykeazHZ849wTN9ktD8vR74ZNNEP2tPHLvcywgyTh6jgDc9R4SeZjXtSekcE2QVPLPtrtRDUqYvALLvARrS9s",
+      "slot": 50,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6
+          }
+        ]
+      },
+      "fault": "NotConserved",
+      "fee": 5010,
+      "computeUnits": 1339,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5010"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "pay 1000 lamports into vault",
+      "signature": "GHGExFcBwLu6fYTtqDYrz7KwmCUBUxBR4bLwYDsnKHiuS6C7y97qRjjGkqLCi4hypJSfg3Dpk5Rgq9CfTL324Dv",
+      "slot": 51,
+      "err": null,
+      "fault": null,
+      "fee": 5001,
+      "computeUnits": 300,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-6001",
+        "B2DeLfTBvGFY2XYjhgpSZr1FMgv4sxz9wDAN8LGGorfw": "1000"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "distribute skipping share 1",
+      "signature": "3NnvNdVo8p7Y9MjMvP7g7w8Qgo5GcDJyRb5HrYs2XnCqKpmN5gdFjkwtGwi5pKetEoBoZQcSj9iz41F3kseyLv9e",
+      "slot": 52,
+      "err": null,
+      "fault": null,
+      "fee": 5011,
+      "computeUnits": 1334,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5011",
+        "B2DeLfTBvGFY2XYjhgpSZr1FMgv4sxz9wDAN8LGGorfw": "-200",
+        "4RBpQtZPwewmhvfPSvoDxCyvdvMLDMQXqb5csbvHyfgZ": "200"
+      },
+      "returnDataHex": "e803000000000000c8000000000000002003000000000000c8000000000000000000000000000000"
+    },
+    {
+      "label": "pay 500 lamports into vault",
+      "signature": "5xPvT8An87VE3VepaByiwLFBxweivGms8PJutAVHtcdADH6kCHp4mjnhZm4ftLy4N1xDJ3WLWJW5doeU5KPi6vcF",
+      "slot": 53,
+      "err": null,
+      "fault": null,
+      "fee": 5001,
+      "computeUnits": 300,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5501",
+        "B2DeLfTBvGFY2XYjhgpSZr1FMgv4sxz9wDAN8LGGorfw": "500"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "distribute skipping share 1 again",
+      "signature": "4ZR9ZAFZoc5noQg1mzMNu5tHX7G5w8aVjM9SeqJubzTKMXSzpYHJpePK6sGKRZodLgkGQPDm73QEQaZJPrXNJoGj",
+      "slot": 54,
+      "err": null,
+      "fault": null,
+      "fee": 5011,
+      "computeUnits": 1334,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5011",
+        "B2DeLfTBvGFY2XYjhgpSZr1FMgv4sxz9wDAN8LGGorfw": "-100",
+        "4RBpQtZPwewmhvfPSvoDxCyvdvMLDMQXqb5csbvHyfgZ": "100"
+      },
+      "returnDataHex": "f4010000000000006400000000000000900100000000000064000000000000000000000000000000"
+    },
+    {
+      "label": "community sells share 0 to buyer too",
+      "signature": "GDwRozbwSpXivLpwYaiVpCbfJkq6extKsXuVxhRTMr5LVKvTCjXZTmgsmpX5wGbc8E7MehbQwuaPKtSMKerKTyx",
+      "slot": 55,
+      "err": null,
+      "fault": null,
+      "fee": 15022,
+      "computeUnits": 609,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-2054302",
+        "8bVxuTfeuA1rQ3Sd7d2xjZxCGeHurcs7cqhtFqYuGJ3E": "2039280"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "pay 500 lamports into vault",
+      "signature": "H86Liz1rKFPUJetRsHPchPKhebEMhdnRFobEHGB9BiS4KW77qWnau4tXdY4rEgSgLg1JzNZMHKGZGvaXtaUEpnc",
+      "slot": 56,
+      "err": null,
+      "fault": null,
+      "fee": 5001,
+      "computeUnits": 300,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5501",
+        "B2DeLfTBvGFY2XYjhgpSZr1FMgv4sxz9wDAN8LGGorfw": "500"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "distribute to one wallet holding both shares",
+      "signature": "3bNTBSPjZBg4bY1tWSrQcr43rfHEAX82ApS9mK3tsx5W5KfuNCx2vt8mYaEsdNtx6dy9pK5JmoB9YUTNTgTnJ6fy",
+      "slot": 57,
+      "err": null,
+      "fault": null,
+      "fee": 5012,
+      "computeUnits": 1614,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5012",
+        "B2DeLfTBvGFY2XYjhgpSZr1FMgv4sxz9wDAN8LGGorfw": "-1700",
+        "Fy7nUfEGcbqP39czv7saUikTmsCHfL4GKDMGXSecwGxi": "1700"
+      },
+      "returnDataHex": "f4010000000000006400000000000000900100000000000064000000000000004006000000000000"
+    },
+    {
+      "label": "pay 10 lamports into vault",
+      "signature": "tnhxteV98RH91vT3h9sMWFQ3CpW248A93VsNbx7i3gxB6A5pdWEuqL8g11mnLEAvKmkohEWN5uASNrVQrM3EXeC",
+      "slot": 58,
+      "err": null,
+      "fault": null,
+      "fee": 5001,
+      "computeUnits": 300,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5011",
+        "B2DeLfTBvGFY2XYjhgpSZr1FMgv4sxz9wDAN8LGGorfw": "10"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "ex-holder claims (funded)",
+      "signature": "3DXg8u7oahRCcMjaN7FsaRMLYPrcN94dvCCifhAHc73Xe3KRA9kZKGLmvfiR52jCS4ADfWYqNFNV3Z8McfJ6G8tp",
+      "slot": 59,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 22
+          }
+        ]
+      },
+      "fault": "NotHolder",
+      "fee": 5012,
+      "computeUnits": 623,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5012"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "create + init edited vault",
+      "signature": "5mJSxxnJHfg9SN1WtKWEQsjhmHhFqhbtYhPJ6VWgt8Egg26vb9PyfPQQnHPEooapE2QPgEvkE2ZA2GCHLK4r79A5",
+      "slot": 60,
+      "err": null,
+      "fault": null,
+      "fee": 10013,
+      "computeUnits": 1295,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-1680413",
+        "8F2vy2UEhFM81jfj8rtbDqxHsqc5rr59o47566a7uuzv": "1670400"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "pay 100 lamports into vault",
+      "signature": "5ZWKTjkjmwoweKZovtzx22titBe7g1rzejC2DjzX2cKaEKao1BR6kmsBYkWe21S24w1pUjVuJ8Yype3rnJLF8XKg",
+      "slot": 61,
+      "err": null,
+      "fault": null,
+      "fee": 5001,
+      "computeUnits": 300,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5101",
+        "8F2vy2UEhFM81jfj8rtbDqxHsqc5rr59o47566a7uuzv": "100"
+      },
+      "returnDataHex": null
+    },
+    {
+      "label": "distribute edited 100",
+      "signature": "5AvSG5ULW4eTnobQuTJfvu9K6Vr56skzuXB2NvFgpiVar35T85Rri11hPw118ywkqzRxRjEv9ipVP7iLV9CEUN1m",
+      "slot": 62,
+      "err": null,
+      "fault": null,
+      "fee": 5013,
+      "computeUnits": 1619,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5013",
+        "8F2vy2UEhFM81jfj8rtbDqxHsqc5rr59o47566a7uuzv": "-100",
+        "4Hx8zo7MJXZEYW7hpvFrdvYDViduedjSA2i2kRFrMAwk": "100"
+      },
+      "returnDataHex": "640000000000000019000000000000004b0000000000000019000000000000004b00000000000000"
+    },
+    {
+      "label": "calculate 101",
+      "signature": "4wzZtQ5yZuz3RALVgE3qJuuRCmHTr95bEvaJiiFtA9bgxSi5CoyfRTnSe6mD1jaKEgdZFzgZHXvYVVmtyWRDA7Wu",
+      "slot": 63,
+      "err": null,
+      "fault": null,
+      "fee": 5013,
+      "computeUnits": 324,
+      "delta": {
+        "7WSJ8XHs9ybBHcBXDvA5XxTuqNc2eATAxRsPZqURAa5P": "-5013"
+      },
+      "returnDataHex": "14000000000000005100000000000000"
+    }
+  ],
+  "passed": 48,
+  "failures": []
+}

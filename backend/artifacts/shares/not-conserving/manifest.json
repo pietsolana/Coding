@@ -1,0 +1,174 @@
+{
+  "compiler": {
+    "name": "piet-solana-compiler",
+    "version": "0.2.0",
+    "ir": "piet-ir-1",
+    "machineIr": "piet-machine-1",
+    "pixels": "PIETPX1"
+  },
+  "limits": {
+    "png": {
+      "maxFileBytes": 1048576,
+      "maxWidth": 256,
+      "maxHeight": 256,
+      "maxChunks": 4096
+    },
+    "trace": {
+      "maxSteps": 1024,
+      "maxWhiteTravel": 100000
+    },
+    "lower": {
+      "maxStack": 64,
+      "maxOutputs": 32,
+      "maxReads": 1
+    }
+  },
+  "source": {
+    "pngSha256": "3a1f4641ff9b2ed501aab225f7a027f2518c7285d4b0a4ce78e071096e48d6ee",
+    "width": 5,
+    "height": 2,
+    "canonicalPixelsSha256": "0807af55d8c6ab61ac497f0144c6a24fd66267859e4d7122770579c330c5498f"
+  },
+  "interface": {
+    "calculate": "data [0, u64 LE amount], no accounts; return data: outputs as u64 LE",
+    "init": "data [2]; accounts: vault (writable, signer, owned by the program, 112 zero bytes), then 2 share mint(s): classic SPL Token, supply 1, 0 decimals, no mint or freeze authority",
+    "distribute": "data [1] or [1, skip u16 LE]; accounts: vault (writable), then for each share not skipped, in share order: its token account, its holder wallet (writable); return data: amount, 2 outputs, 2 paid, as u64 LE",
+    "amount": "vault lamports above its rent-exempt minimum and above lamports already earmarked for skipped shares",
+    "conservation": "outputs must add up to exactly the amount, or the transaction fails; skipped shares keep their part in the vault until paid",
+    "holder": "the owner of the one token account holding amount 1 of the share mint"
+  },
+  "trace": {
+    "ending": "blocked",
+    "actions": [
+      "Read number",
+      "Duplicate",
+      "Write number",
+      "Write number"
+    ],
+    "steps": [
+      {
+        "kind": "op",
+        "op": 14,
+        "name": "Read number",
+        "block": {
+          "colour": 0,
+          "colourName": "light red",
+          "size": 1
+        },
+        "exit": {
+          "x": 0,
+          "y": 0
+        },
+        "entry": {
+          "x": 1,
+          "y": 0
+        },
+        "dp": 0,
+        "cc": 0
+      },
+      {
+        "kind": "op",
+        "op": 12,
+        "name": "Duplicate",
+        "block": {
+          "colour": 14,
+          "colourName": "dark blue",
+          "size": 1
+        },
+        "exit": {
+          "x": 1,
+          "y": 0
+        },
+        "entry": {
+          "x": 2,
+          "y": 0
+        },
+        "dp": 0,
+        "cc": 0
+      },
+      {
+        "kind": "op",
+        "op": 16,
+        "name": "Write number",
+        "block": {
+          "colour": 8,
+          "colourName": "dark green",
+          "size": 1
+        },
+        "exit": {
+          "x": 2,
+          "y": 0
+        },
+        "entry": {
+          "x": 3,
+          "y": 0
+        },
+        "dp": 0,
+        "cc": 0
+      },
+      {
+        "kind": "op",
+        "op": 16,
+        "name": "Write number",
+        "block": {
+          "colour": 3,
+          "colourName": "light yellow",
+          "size": 1
+        },
+        "exit": {
+          "x": 3,
+          "y": 0
+        },
+        "entry": {
+          "x": 4,
+          "y": 0
+        },
+        "dp": 0,
+        "cc": 0
+      }
+    ]
+  },
+  "ir": {
+    "values": [
+      {
+        "kind": "input",
+        "at": {
+          "x": 0,
+          "y": 0
+        },
+        "id": 0
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "number",
+        "value": 0,
+        "at": {
+          "x": 2,
+          "y": 0
+        }
+      },
+      {
+        "kind": "number",
+        "value": 0,
+        "at": {
+          "x": 3,
+          "y": 0
+        }
+      }
+    ]
+  },
+  "textTemplate": [
+    {
+      "number": 0
+    },
+    {
+      "number": 1
+    }
+  ],
+  "generatedRsSha256": "596e9e68b6aaab1677c8839316579b90d09d7cd0b12a551cd76ce7b729d0957a",
+  "crateSha256": "672ac7e6b0afc66b7a8c589f45afea656d4b5873ec867c61ddb59492ea1facea",
+  "kind": "shares",
+  "shares": 2,
+  "vaultBytes": 112
+}
