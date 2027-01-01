@@ -6,9 +6,9 @@
   "rustc": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
   "command": "cargo-build-sbf --tools-version v1.57 --arch v3 -- --locked --offline",
   "generatedRsSha256": "4447fd081b25481630f6585e26397d551a1ef151d3f6855307158aff47963b2c",
-  "executableSha256": "19857b66cfc4c6a4abad51e6e9c81f599c4c2ade16f9bce39c11986e6c7ab21a",
-  "executableBytes": 26184,
+  "executableSha256": "0e788f9eb1160badd9867ecd1271a43bbdbd47e492972b6066d1df36c32524b3",
+  "executableBytes": 26328,
   "reproducible": true,
-  "rebuildExecutableSha256": "19857b66cfc4c6a4abad51e6e9c81f599c4c2ade16f9bce39c11986e6c7ab21a",
+  "rebuildExecutableSha256": "0e788f9eb1160badd9867ecd1271a43bbdbd47e492972b6066d1df36c32524b3",
   "nativeRustTests": 6
 }

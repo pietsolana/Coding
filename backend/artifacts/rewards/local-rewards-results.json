@@ -1,42 +1,42 @@
 {
   "network": "local",
-  "genesis": "GKFiWRJvUU1Go1MifQwS5rU7rwE4y7FhRykdxzR2Qpgr",
+  "genesis": "CW81VXZ3gQtSm8P33s3n2DBVeyUwFL6R6mtqDMAwiJpM",
   "rpc": "http://127.0.0.1:18899",
-  "day": "2026-12-27",
-  "tokenMint": "3qiRmZb3B5CVKBSwShAEt3RM12fwHGA4cwiUaHomLpHY",
+  "day": "2026-12-30",
+  "tokenMint": "9EvFRkhEjJpFvvStz1HMoxMrxGvB2eU9vahAJaXGFCnG",
   "supply": "1000000000",
   "minHoldBps": 30,
   "poolLamports": "50000000",
-  "payoutSignature": "5p4zD7F9feQTj23mozYDvuRcJpHqA6QyGbmGLPXYbjuJcRX84ANyQJcc1aadJEw1YG7LcHfRCW955ZHw4C6ArPQV",
-  "slot": 40,
+  "payoutSignature": "3mGwpQgNwBqPDCDensh9XKeYDJo7886qizyG8fA2D7Udab69sNprjWvW7yzJhkKy5jX94bFeNmeeS4vXzJhMDDR",
+  "slot": 41,
   "vault": {
-    "program": "7QVRD8FW1n8zojqZzunjxpWZ3oVdUcJDMsYntPKodaRn",
+    "program": "AzgNc3hombqdWwr4KEgPvkrjqWo1n9pA2fhBPsvb6oR6",
     "executableSha256": "90aaad09a38d8c9827b0aced4e65fd6a6bf9dfa43d4c86b866488feb07ce80e2",
     "executableBytes": 18048,
-    "vault": "2sJgDSdAWbbTv4ymCvF7Tm1VQAczw9XhDmVpdhRaNfRK",
-    "owner": "9VQMPKEudeE6saGhue2xdYMn4KeLBfGAPBFjbVShuu24",
-    "operator": "2n5Bc1YXNThaSMv1xntnLawa4dXQLavxUwXxPCxXba4P",
-    "day": "2026-12-26",
-    "payoutSignature": "3dHmmXXTehVBQNuCDqxbFk6BSWr65yhiG19AtrT2TtrYvHxoS63wXL8yDQYJLZwDLkTAA5RUCUE3wj61Ke4bD2bP"
+    "vault": "6zbQjjhxpVFhqdxbA5TsBQ7nPJJ5ci26LbiEE8T53jJX",
+    "owner": "GALPXcQtJnrToYuVo6K9mRTK4Eo6h3mKt7N6pJCSnuMh",
+    "operator": "9kZTrBqG4jimdVFeAqwNkiheX3d4WPgGXLbKAFKZ2rG9",
+    "day": "2026-12-29",
+    "payoutSignature": "3LG4uyj8Vwxdwp9BVc7kgGPwdQFzWj5mmPwWreLH8jKC753yW7Ec958m3JJGn2foaUymvun81e8nUspw93dWvJRb"
   },
   "painters": {
     "exactly": {
-      "wallet": "9isyjB5WV1hWBPJm5A3YJbtjuM9qXu4LdfUJkgFd2cJd",
+      "wallet": "HmUgyHkr4RHX4LxKw5Ez9qkRakCZ44MQizYxeFUpr7Ep",
       "held": "3000000",
       "paidLamports": "25000000"
     },
     "whale": {
-      "wallet": "DtQr6yjBisSaegJ8jtGhxrqt5zRV4QVcffBdQGybmw6z",
+      "wallet": "93B3UFb2V64RsjrWYiopj9AtLw2n2tHMccY9fxAsQBc9",
       "held": "50000000",
       "paidLamports": "25000000"
     },
     "justUnder": {
-      "wallet": "7EW9gxfcW82Xk5NP6tzf1dpxKD48RFSkFtS1yU3QDe3y",
+      "wallet": "9njHAxs5uRVVUF4PufyaJjCRjoW8avrEzCc62u9fWXMk",
       "held": "2999999",
       "paidLamports": "0"
     },
     "copycat": {
-      "wallet": "BVErzqQWTbTx3VFM6uPiP844ZWDvZGRbTptEdzV7wi1T",
+      "wallet": "CMyzKYZBquvhECosKRbMZMYHnvyCKNVgfMQU2Vh4tvCC",
       "held": "5000000",
       "paidLamports": "0"
     }
@@ -44,7 +44,7 @@
   "checks": [
     {
       "pass": true,
-      "what": "Token 3qiRmZb3B5CVKBSwShAEt3RM12fwHGA4cwiUaHomLpHY supply 1000000000",
+      "what": "Token 9EvFRkhEjJpFvvStz1HMoxMrxGvB2eU9vahAJaXGFCnG supply 1000000000",
       "detail": ""
     },
     {
@@ -79,7 +79,7 @@
     },
     {
       "pass": true,
-      "what": "One transaction paid the day: 5p4zD7F9feQTj23mozYDvuRcJpHqA6QyGbmGLPXYbjuJcRX84ANyQJcc1aadJEw1YG7LcHfRCW955ZHw4C6ArPQV",
+      "what": "One transaction paid the day: 3mGwpQgNwBqPDCDensh9XKeYDJo7886qizyG8fA2D7Udab69sNprjWvW7yzJhkKy5jX94bFeNmeeS4vXzJhMDDR",
       "detail": ""
     },
     {
@@ -104,7 +104,7 @@
     },
     {
       "pass": true,
-      "what": "Transaction read back from the chain at slot 40",
+      "what": "Transaction read back from the chain at slot 41",
       "detail": ""
     },
     {
@@ -124,7 +124,7 @@
     },
     {
       "pass": true,
-      "what": "Vault program 7QVRD8FW1n8zojqZzunjxpWZ3oVdUcJDMsYntPKodaRn deployed and matches the pinned build (18048 bytes, sha256 90aaad09a38d8c98…)",
+      "what": "Vault program AzgNc3hombqdWwr4KEgPvkrjqWo1n9pA2fhBPsvb6oR6 deployed and matches the pinned build (18048 bytes, sha256 90aaad09a38d8c98…)",
       "detail": ""
     },
     {
@@ -154,7 +154,7 @@
     },
     {
       "pass": true,
-      "what": "Day 2026-12-26 paid from the vault: 0.025 SOL each (3dHmmXXTehVBQNuC…)",
+      "what": "Day 2026-12-29 paid from the vault: 0.025 SOL each (3LG4uyj8Vwxdwp9B…)",
       "detail": ""
     },
     {
@@ -164,7 +164,7 @@
     },
     {
       "pass": true,
-      "what": "The program recorded 0.05 SOL spent today (day 20815)",
+      "what": "The program recorded 0.05 SOL spent today (day 20818)",
       "detail": ""
     },
     {

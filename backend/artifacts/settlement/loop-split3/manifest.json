@@ -5302,22 +5302,22 @@
   },
   "textTemplate": "numbers",
   "generatedRsSha256": "7722b6dde5a2fbc6da0aa260e7fab6c8148d468a4640906ec8beb57fb2c7fe61",
-  "crateSha256": "1a5b70effb84f9c55e9904674b468262bc3a2ba1fd6a30898ae0f647dc173bea",
+  "crateSha256": "b0c0c741935ff7d57016d4763682f112d2ce2d3472b2562f8a5c894690cd4c03",
   "kind": "settlement",
   "recipients": [
     {
       "output": 0,
-      "address": "CdRjbrTTX1z8yoHwYn8VoHSkMfx8ZRH6a122sEaDKnFc"
+      "address": "sAWHX4v7jMeQwrTc6tHo4dr5sYWyiEAd2cekPhfqctC"
     },
     {
       "output": 1,
-      "address": "EUQMF9anYyrfxtJSWFMXwWKmcaGfFow9yc2U1XP82Mo8"
+      "address": "GPWAyRcYPVBRaypSBUzjQt1tNwwfgchxbujt7vhb8pEr"
     },
     {
       "output": 2,
-      "address": "25KedMMPRqtM3dtUprpMmFqfKgouS9DeJp3Qtf8qiBEk"
+      "address": "C1PuaQ2xmRw1zQ5dYp1NvDc2EhMUHQKZfjAte4cM8trZ"
     }
   ],
-  "recipientsRsSha256": "f4230c25c08bfe904a7429b829fcca38d41c0f8438081f58ca9983fd44b4665d",
+  "recipientsRsSha256": "fcd7d4451d35eb266c9614a12b2278dda3627f928c8ff18dd467ad71403d3e4e",
   "note": "Recipients are throwaway keys from a local test run."
 }

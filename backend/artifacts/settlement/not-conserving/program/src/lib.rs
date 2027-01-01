@@ -65,6 +65,9 @@ pub fn floor_mod(a: i128, b: i128) -> Result<i128, Fault> {
     if b == 0 {
         return Err(Fault::DivisionByZero);
     }
+    if b == -1 {
+        return Ok(0); // x mod -1 is always 0, even for i128::MIN (matches the browser)
+    }
     let r = a.checked_rem(b).ok_or(Fault::Overflow)?;
     if r != 0 && ((r < 0) != (b < 0)) {
         r.checked_add(b).ok_or(Fault::Overflow)
@@ -133,6 +136,7 @@ mod tests {
     fn helpers_match_browser_semantics() {
         assert_eq!(floor_div(-7, 3), Ok(-3));
         assert_eq!(floor_mod(-7, 3), Ok(2));
+        assert_eq!(floor_mod(i128::MIN, -1), Ok(0));
         assert_eq!(add(i128::MAX, 1), Err(Fault::Overflow));
         assert_eq!(output(-1), Err(Fault::OutputOutOfRange));
     }

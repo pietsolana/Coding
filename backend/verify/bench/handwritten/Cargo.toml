@@ -1,0 +1,24 @@
+[package]
+name = "piet-program"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Benchmark baseline: the 80/20 fee split written by hand in Rust, no Piet involved"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+# Same build settings and syscall shim as backend/program, so the comparison
+# measures only the calculation code.
+[dependencies]
+
+[profile.release]
+opt-level = 3
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = false
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

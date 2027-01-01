@@ -1,0 +1,212 @@
+{
+  "network": "local solana-test-validator (private, 127.0.0.1, throwaway ledger)",
+  "validator": "4.1.2",
+  "measuredAt": "2026-12-31T09:31:22.540Z",
+  "piet": {
+    "source": "dist/art/piet.png compiled by backend/compiler",
+    "bytes": 720,
+    "sha256": "1c060601fbf6bec33c123f2b7601b874706e07c6fe54dc2c763a4f69f8b733d6",
+    "computeUnits": {
+      "min": 124,
+      "max": 124
+    }
+  },
+  "handwritten": {
+    "source": "backend/verify/bench/handwritten (Rust, no Piet)",
+    "bytes": 672,
+    "sha256": "14f2f59304ddebd8756860637bfcf116a0d9890de4fdba4d6a913b7ab2aa8cf1",
+    "computeUnits": {
+      "min": 118,
+      "max": 118
+    },
+    "build": {
+      "solanaCli": "4.1.2",
+      "cargoBuildSbf": "4.1.0",
+      "platformTools": "v1.57",
+      "sbfArch": "v3",
+      "rustc": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "command": "cargo-build-sbf --tools-version v1.57 --arch v3 -- --locked --offline",
+      "generatedRsSha256": "none",
+      "executableSha256": "14f2f59304ddebd8756860637bfcf116a0d9890de4fdba4d6a913b7ab2aa8cf1",
+      "executableBytes": 672
+    }
+  },
+  "amounts": [
+    {
+      "amount": "0",
+      "piet": {
+        "signature": "5Phrg4vpRXKFz9adcRg6ZyZJDn6LrMf4qSsRH7hVNWAVLbgcA631HMzEPXheQfSNNghqJbbRG4uGjvKGXa3DdHug",
+        "err": null,
+        "computeUnits": 124,
+        "returned": [
+          "0",
+          "0"
+        ]
+      },
+      "handwritten": {
+        "signature": "5gBgLDfSy5PCPeE6ZkEHdwmKmFHUGXujZFYqbvK8T1Th6CuJHQFR27cZXgwjDHprihq527BnhHtSwWM3Fts2sbe4",
+        "err": null,
+        "computeUnits": 118,
+        "returned": [
+          "0",
+          "0"
+        ]
+      },
+      "same": true
+    },
+    {
+      "amount": "1",
+      "piet": {
+        "signature": "ym4ZwvvLYyMcWGGcajoG3nZjce9Zrni16MH9BDJqMwgRKvgg1X7Rrs3Fe3KUHS4GM2Kr1r4NHNGhJ6cjbAmhRGf",
+        "err": null,
+        "computeUnits": 124,
+        "returned": [
+          "0",
+          "1"
+        ]
+      },
+      "handwritten": {
+        "signature": "3dEaUFJQf4UR4aMoyxMv3vWu7TbEQ36zy9XqMzaF4B5J4hweh4WUaFK4pw7wCc214qdG6fJSnoQPtr7kVinBGZ6F",
+        "err": null,
+        "computeUnits": 118,
+        "returned": [
+          "0",
+          "1"
+        ]
+      },
+      "same": true
+    },
+    {
+      "amount": "7",
+      "piet": {
+        "signature": "3MZE1pcB2V4DMTMMvp5Est5KysHwnfeNDxzceSLa2rtFMouYs78xSknNDEin8NWeGvA6QaExiwSGkaXD2SjvV4ku",
+        "err": null,
+        "computeUnits": 124,
+        "returned": [
+          "1",
+          "6"
+        ]
+      },
+      "handwritten": {
+        "signature": "423oipoWB5uexLpQZ2EGsAWDPZFcQnVkghssVomXSYoJZEYJ5zsDcfmZFM596Mdm9sx5CVg1fZDB2Q1n7ffVAPM5",
+        "err": null,
+        "computeUnits": 118,
+        "returned": [
+          "1",
+          "6"
+        ]
+      },
+      "same": true
+    },
+    {
+      "amount": "100",
+      "piet": {
+        "signature": "2C9kjQ7HwruwZh64zBHtPUZ1UctYvJZCcqjQJFfyduH4oBy4HcZ6n9NEXsQTuz48FGEz1gfpUkxUS3nPTzJEAHHQ",
+        "err": null,
+        "computeUnits": 124,
+        "returned": [
+          "20",
+          "80"
+        ]
+      },
+      "handwritten": {
+        "signature": "5SXCbPZaQsVUiECNgnSvS4e32jvc9uhDbn61V3CHz2h7TmYEcZDxFPWxcs3soAFRMdMn7B1K3YwrfJ9Ya2wLSmUi",
+        "err": null,
+        "computeUnits": 118,
+        "returned": [
+          "20",
+          "80"
+        ]
+      },
+      "same": true
+    },
+    {
+      "amount": "101",
+      "piet": {
+        "signature": "3guhWHZ75XpmWDAYiRokPkz1xhCZLgYpQP2EuYoBrTHnwsWZ2kkzpZgXvt5SXSDXEWwuZSnPyaUpv4ETNoNup9KN",
+        "err": null,
+        "computeUnits": 124,
+        "returned": [
+          "20",
+          "81"
+        ]
+      },
+      "handwritten": {
+        "signature": "5vRTdyfPNvu652CD2rDujxDQbEch6zorcvy4cZXbaqT7Uw8UqTCt8Bj2E1CP49eokEe1mQ18dVwYx1LNhRVHHUnF",
+        "err": null,
+        "computeUnits": 118,
+        "returned": [
+          "20",
+          "81"
+        ]
+      },
+      "same": true
+    },
+    {
+      "amount": "999999",
+      "piet": {
+        "signature": "67XzKd93BKbk6oMKqNXmNXgo5oqWFzFdjSZF147GrfkH3AMT5ywQpNgUn46CVRnLkpsD3C51x4rHabDx2FXTFdVF",
+        "err": null,
+        "computeUnits": 124,
+        "returned": [
+          "199999",
+          "800000"
+        ]
+      },
+      "handwritten": {
+        "signature": "2Qg17Ng9h7JD8ine1ZJTJmTTmvSntoiV6euZA7UHbD6cdkvNAvJ7c5ZLYhfPF7aWXkYmesoMSp2ZLPnZ2npmTc1h",
+        "err": null,
+        "computeUnits": 118,
+        "returned": [
+          "199999",
+          "800000"
+        ]
+      },
+      "same": true
+    },
+    {
+      "amount": "1000000007",
+      "piet": {
+        "signature": "FH665bsgy4MbDNF6pwnyHqSdRxDsHykXJQthUbixuNDZ5vhYhVSGgUkPvzWqSeca55tw1YWpN8cGAyfSvNcLLLD",
+        "err": null,
+        "computeUnits": 124,
+        "returned": [
+          "200000001",
+          "800000006"
+        ]
+      },
+      "handwritten": {
+        "signature": "27MSiAtYiwDFqfSMgjsop6LM2C65iTfwEbMe4NBN9AvitAi7wekwpxjEm8m15mPsZsJYtD2wZzmLqHEsbPByr4y9",
+        "err": null,
+        "computeUnits": 118,
+        "returned": [
+          "200000001",
+          "800000006"
+        ]
+      },
+      "same": true
+    },
+    {
+      "amount": "18446744073709551615",
+      "piet": {
+        "signature": "QnBjvykNUdudFp9PYZ3q4oKxtqR3xLZXkp4SGSzyxQGBuYjFZ5JJvrYg49FcKAh6mZGEqM55skRXUKyWzFcoqwp",
+        "err": null,
+        "computeUnits": 124,
+        "returned": [
+          "3689348814741910323",
+          "14757395258967641292"
+        ]
+      },
+      "handwritten": {
+        "signature": "UEbigzLFujp5CEY8vMGpsUBnSbPQczDLFcoqhbrvoWwMn6aUtYphgz9uPEzyGzTFNHTNxfkfDx18nVUrPLXXCJs",
+        "err": null,
+        "computeUnits": 118,
+        "returned": [
+          "3689348814741910323",
+          "14757395258967641292"
+        ]
+      },
+      "same": true
+    }
+  ]
+}
