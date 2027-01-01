@@ -1,0 +1,125 @@
+{
+  "what": "Piet Index badge check on a private local validator (solana-test-validator, rpc 127.0.0.1:58899). Four programs were deployed for the check: the logo calculator left upgradeable, the same made final, the settlement executable deployed where the logo calculator is expected, and a calculator closed after deploy. The two older records in backend/deployments/local come from an earlier ledger and show as gone.",
+  "command": "PIET_INDEX_CONFIG=<config with A-D> node backend/index/scan.mjs --network local --build --json",
+  "checkedAt": "2026-12-31T09:37:49.828Z",
+  "rpc": "http://127.0.0.1:58899",
+  "genesis": "HCUjJ2oiMDVQGB2UqkNRtZJZdfUmorxfK5WEDeTwpZQX",
+  "slot": 60,
+  "deployed": {
+    "genesis": "HCUjJ2oiMDVQGB2UqkNRtZJZdfUmorxfK5WEDeTwpZQX",
+    "A": "HHLnYLwTdFt2wr7i2kYXuQ8No6m6Aprj9Rpp7Ke5Xe6J",
+    "B": "9egKCFRDKxUyixKbxid2Mmtvrv8YFDRuk51isp6HUYGP",
+    "C": "C12mEMioGjTNytjW8n8EPbUwz2n4zatbkafT3cg6GNA4",
+    "D": "6Dk9M8cYLr2BzKYA4ao9X6qgbFsyJRVui2dQunv4ZJUq"
+  },
+  "entries": [
+    {
+      "programId": "7rPqBMpMAAr35bo8MftVfG616cZbN4zo3t3YtsERQfKH",
+      "title": null,
+      "badge": "gone",
+      "reason": "This local validator was reset since the program was deployed; that ledger no longer exists.",
+      "compared": null,
+      "rebuiltExecutableSha256": null,
+      "deployedSha256": null,
+      "deployedBytes": null,
+      "upgradeAuthority": null,
+      "lastDeploySlot": null,
+      "png": {
+        "sha256": "f3ac5bbe48ffcdfa42897d1d3f4c2b561d60f0d3354c6aa51a204a76219eeea7",
+        "path": "dist/art/piet.png"
+      },
+      "kind": "calculator",
+      "from": "backend/deployments/local/calculator-original.json"
+    },
+    {
+      "programId": "52GRY692tzhX94kxhvCewmcRMCYG3HejBcQD5zQUTpf5",
+      "title": null,
+      "badge": "gone",
+      "reason": "This local validator was reset since the program was deployed; that ledger no longer exists.",
+      "compared": null,
+      "rebuiltExecutableSha256": null,
+      "deployedSha256": null,
+      "deployedBytes": null,
+      "upgradeAuthority": null,
+      "lastDeploySlot": null,
+      "png": {
+        "sha256": "f3ac5bbe48ffcdfa42897d1d3f4c2b561d60f0d3354c6aa51a204a76219eeea7",
+        "path": "dist/art/piet.png"
+      },
+      "kind": "settlement",
+      "from": "backend/deployments/local/settlement-original.json"
+    },
+    {
+      "programId": "HHLnYLwTdFt2wr7i2kYXuQ8No6m6Aprj9Rpp7Ke5Xe6J",
+      "title": "Logo calculator, left upgradeable",
+      "badge": "match-but-upgradeable",
+      "reason": "Byte-for-byte the fresh pinned build of this picture, but 7qiYa59J7ojkgp9mU8pTQkyUBGXwTfRcKcqMEnWupQyW can replace it at any time.",
+      "compared": "fresh pinned build",
+      "rebuiltExecutableSha256": "1c060601fbf6bec33c123f2b7601b874706e07c6fe54dc2c763a4f69f8b733d6",
+      "deployedSha256": "1c060601fbf6bec33c123f2b7601b874706e07c6fe54dc2c763a4f69f8b733d6",
+      "deployedBytes": 720,
+      "upgradeAuthority": "7qiYa59J7ojkgp9mU8pTQkyUBGXwTfRcKcqMEnWupQyW",
+      "lastDeploySlot": 6,
+      "png": {
+        "sha256": "f3ac5bbe48ffcdfa42897d1d3f4c2b561d60f0d3354c6aa51a204a76219eeea7",
+        "path": "dist/art/piet.png"
+      },
+      "kind": "calculator",
+      "from": "backend/index/programs.json"
+    },
+    {
+      "programId": "9egKCFRDKxUyixKbxid2Mmtvrv8YFDRuk51isp6HUYGP",
+      "title": "Logo calculator, made final",
+      "badge": "match",
+      "reason": "Byte-for-byte the fresh pinned build of this picture, and permanent: nobody can change it.",
+      "compared": "fresh pinned build",
+      "rebuiltExecutableSha256": "1c060601fbf6bec33c123f2b7601b874706e07c6fe54dc2c763a4f69f8b733d6",
+      "deployedSha256": "1c060601fbf6bec33c123f2b7601b874706e07c6fe54dc2c763a4f69f8b733d6",
+      "deployedBytes": 720,
+      "upgradeAuthority": null,
+      "lastDeploySlot": 11,
+      "png": {
+        "sha256": "f3ac5bbe48ffcdfa42897d1d3f4c2b561d60f0d3354c6aa51a204a76219eeea7",
+        "path": "dist/art/piet.png"
+      },
+      "kind": "calculator",
+      "from": "backend/index/programs.json"
+    },
+    {
+      "programId": "C12mEMioGjTNytjW8n8EPbUwz2n4zatbkafT3cg6GNA4",
+      "title": "Different bytes under the logo (deliberate mismatch)",
+      "badge": "differs",
+      "reason": "The deployed executable is not the fresh pinned build of this picture.",
+      "compared": "fresh pinned build",
+      "rebuiltExecutableSha256": "1c060601fbf6bec33c123f2b7601b874706e07c6fe54dc2c763a4f69f8b733d6",
+      "deployedSha256": "c9bf749d46e570c2c3d6ba9faf5f5f9ee993c6cd810ce6b5996c8971abf7b9da",
+      "deployedBytes": 7272,
+      "upgradeAuthority": "7qiYa59J7ojkgp9mU8pTQkyUBGXwTfRcKcqMEnWupQyW",
+      "lastDeploySlot": 18,
+      "png": {
+        "sha256": "f3ac5bbe48ffcdfa42897d1d3f4c2b561d60f0d3354c6aa51a204a76219eeea7",
+        "path": "dist/art/piet.png"
+      },
+      "kind": "calculator",
+      "from": "backend/index/programs.json"
+    },
+    {
+      "programId": "6Dk9M8cYLr2BzKYA4ao9X6qgbFsyJRVui2dQunv4ZJUq",
+      "title": "Logo calculator, closed after deploy",
+      "badge": "gone",
+      "reason": "The program was closed: its program data account is gone.",
+      "compared": null,
+      "rebuiltExecutableSha256": null,
+      "deployedSha256": null,
+      "deployedBytes": null,
+      "upgradeAuthority": null,
+      "lastDeploySlot": null,
+      "png": {
+        "sha256": "f3ac5bbe48ffcdfa42897d1d3f4c2b561d60f0d3354c6aa51a204a76219eeea7",
+        "path": "dist/art/piet.png"
+      },
+      "kind": "calculator",
+      "from": "backend/index/programs.json"
+    }
+  ]
+}

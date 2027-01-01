@@ -1,0 +1,7 @@
+{
+  "note": "Programs the Piet Index watches, besides every record in backend/deployments/<network>/. Each entry: programId, png (repository path), recipients (settlement only, in output order), expectedExecutableSha256 (from the pinned build's build-info.json). Read-only: the index never signs or sends.",
+  "networks": {
+    "mainnet-beta": {"label": "Mainnet", "rpc": "https://solana-rpc.publicnode.com", "programs": []},
+    "local": {"label": "Local validator", "rpc": "http://127.0.0.1:18899", "programs": []}
+  }
+}

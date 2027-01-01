@@ -11,6 +11,8 @@ import {loadConfig} from '../rewards/config.mjs'
 import {programKey, dayOf} from '../rewards/rules.mjs'
 import {ReadOnlyRpc} from './rpc.mjs'
 import {explainText, summarise} from './explain.mjs'
+import {paintTools, PAINT_PROMPTS, RESOURCES} from './paint-tools.mjs'
+export {RESOURCES}
 
 const {PNG} = createRequire(import.meta.url)('pngjs')
 const SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
@@ -343,6 +345,7 @@ export const TOOLS = [
       signature: {type: 'string', description: 'Transaction signature to look up instead of log.'}, rpc: {type: 'string', description: 'RPC URL or cluster name, with signature.'}},
     additionalProperties: false},
     annotations: {readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true}, run: explainError},
+  ...paintTools({loadPng, decodeRgba, ToolError}),
 ]
 
 export const PROMPTS = [
@@ -354,6 +357,7 @@ export const PROMPTS = [
     description: 'Verify a program address against its picture before trusting it with funds.',
     arguments: [{name: 'address', description: 'Program address', required: true}, {name: 'rpc', description: 'RPC URL or cluster name', required: true}, {name: 'png', description: 'Path to the source .png', required: false}],
     render: a => `Call verify_program with address ${a.address} and rpc ${a.rpc}${a.png ? ` and png ${a.png}` : ''}. Report whether the program is permanent or who can upgrade it, its size and SHA-256${a.png ? ', and whether it matches a fresh build of the picture' : ''}. Do not send or sign anything.`},
+  ...PAINT_PROMPTS,
 ]
 
 export const toolJson = json

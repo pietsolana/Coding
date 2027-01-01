@@ -14,6 +14,8 @@
 //   /api/rewards/...                 Daily Paint Pay (backend/rewards/api.mjs): submissions
 //                                    and the public paid list. Payouts run separately.
 //   /api/wall                        the public wall of paintings (backend/wall/wall.mjs)
+//   GET  /api/index[/:id]            Piet Index: deployed programs, rebuilt from their PNG, with badges (backend/index)
+//   GET  /api/live                   heartbeat: proof numbers, wall count, next Daily pay (backend/service/live.mjs)
 import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
@@ -27,6 +29,8 @@ import {loadConfig} from '../rewards/config.mjs'
 import {openStore} from '../rewards/store.mjs'
 import {rewardsApi} from '../rewards/api.mjs'
 import {wallApi} from '../wall/wall.mjs'
+import {liveBody} from './live.mjs'
+import {indexRoute} from '../index/api.mjs'
 
 let rewards = null
 /** Daily Paint Pay routes; settings from PIET_REWARDS_CONFIG. Tests may install their own. */
@@ -87,6 +91,8 @@ export async function api(req) {
     return {status: 200, body: {ok: true, compiler: COMPILER, toolchain, clusters: Object.keys(CLUSTERS), signing: false, rewards: true, wall: true, note: 'This service compiles, builds and verifies. It never holds keys or signs.'}}
   if (path.startsWith('/api/rewards/')) return rewardsHandler()(req, () => readBody(req, LIMITS.jsonBytes))
   if (path === '/api/wall') return wallHandler()(req, () => readBody(req, LIMITS.jsonBytes))
+  if (path === '/api/index' || path.startsWith('/api/index/')) return indexRoute(path, req.method)
+  if (path === '/api/live' && req.method === 'GET') return {status: 200, body: await liveBody({wall: wallHandler, config: loadConfig, store: dataStore})}
   if (req.method !== 'POST') return {status: 405, body: {error: 'Use POST.'}}
   if (path === '/api/compile' || path === '/api/build') {
     const asJson = /json/.test(req.headers['content-type'] ?? '')

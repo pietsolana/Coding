@@ -117,9 +117,9 @@ test('Handshake: version negotiation, capabilities, ping', async () => {
   assert.deepEqual(s.stray, [], 'notifications must not get a response')
 })
 
-test('tools/list has exactly the six read-only tools with schemas', async () => {
+test('tools/list has exactly the eight read-only tools with schemas', async () => {
   const {tools} = (await mcp.request('tools/list')).result
-  assert.deepEqual(tools.map(t => t.name).sort(), ['compile_png', 'explain_error', 'inspect_png', 'is_new', 'run_png', 'verify_program'])
+  assert.deepEqual(tools.map(t => t.name).sort(), ['compile_png', 'explain_error', 'explain_failure', 'inspect_png', 'is_new', 'paint_program', 'run_png', 'verify_program'])
   for (const t of tools) {
     assert.equal(t.inputSchema.type, 'object')
     assert.equal(t.annotations.readOnlyHint, true)

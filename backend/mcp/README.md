@@ -38,7 +38,7 @@ Other MCP clients (Claude Desktop, Cursor, VS Code and others) use a JSON config
 
 Run it by hand with `npm run mcp`. It writes protocol messages to stdout and a single "ready" line to stderr.
 
-Supported protocol versions are `2025-11-25`, `2025-06-18`, `2025-03-26` and `2024-11-05`. If the client asks for one of these, the server uses it. Otherwise it answers with `2025-06-18`. Methods: `initialize`, `ping`, `tools/list`, `tools/call`, `prompts/list` and `prompts/get`.
+Supported protocol versions are `2025-11-25`, `2025-06-18`, `2025-03-26` and `2024-11-05`. If the client asks for one of these, the server uses it. Otherwise it answers with `2025-06-18`. Methods: `initialize`, `ping`, `tools/list`, `tools/call`, `prompts/list`, `prompts/get`, `resources/list` and `resources/read`.
 
 ## Tools
 
@@ -52,6 +52,8 @@ Every `png` argument takes base64 PNG bytes (a `data:image/png;base64,` prefix i
 | `is_new` | `png` | The program key (the calculation, not colours or pixel positions). It also says whether the key has been submitted to Daily Paint Pay before: `true`, `false`, or `"unknown"` if there is no rewards data folder (set `PIET_REWARDS_CONFIG`, see `backend/rewards/config.mjs`). |
 | `verify_program` | `address`, `rpc`, `png?`, `recipients?` | Reads the program account. Returns the loader, the upgrade authority or `permanent: true`, the size, and the SHA-256 (raw and with trailing zero padding removed). With `png`, it builds the picture with the pinned toolchain and reports `match` or `mismatch` (the logic in `backend/deploy/piet-deploy.mjs verify`). `rpc` is an http(s) URL or `mainnet-beta`, `devnet`, `testnet` or `localnet`. |
 | `explain_error` | `log` (text or error JSON), or `signature` + `rpc` | Maps custom error codes to fault names for the calculator, settlement and Daily Paint Pay vault programs. The codes overlap, so it lists every program a code could belong to. It also recognises common Solana errors (blockhash, funds, compute budget, signatures, ...). With a signature, it fetches the transaction with `getTransaction`. |
+| `paint_program` | `spec` (sentence or `{kind, ...}`), `recipients?`, `start?` | Paints a Piet PNG from a plain request (splits of 2-8 shares, text, countdowns, sums with `x` as the input) and proves it: the reference interpreter must print the expected output on every proof input, and the compiler must compile the PNG and agree. Returns the PNG as base64 and the proof. With `recipients`, a split is compiled as a settlement program. Shared painter: `dist/paintcore.js`. |
+| `explain_failure` | `png`, `input?`, `log?` or `signature` + `rpc`, `recipients?` | Replays the picture with the on-chain rules (128-bit checked values, 64-value stack, u64 outputs, shares that add up) and names the colour block behind the failure: colour, size, position, step and what to repaint. Reads the amount from the transaction when it can. Transaction-only faults (wrong accounts, empty vault) are reported as such. |
 
 Fault names are read from `backend/program/src/lib.rs`, `backend/settlement/src/lib.rs` and `backend/rewards/paypool.mjs`, so they stay in step with the programs.
 
@@ -59,6 +61,13 @@ Fault names are read from `backend/program/src/lib.rs`, `backend/settlement/src/
 
 - `explain_picture` (`png`, `input?`): inspect, run and compile a picture, then explain it in plain English.
 - `check_deployment` (`address`, `rpc`, `png?`): check who can change a program and whether it matches its picture.
+- `write_program` (`request`, `recipients?`): paint, prove and explain a program.
+- `verify_deployment` (`address`, `rpc`, `png`, `recipients?`): match, authority, rule and a one-line verdict.
+- `review_program` (`png`): outputs, rounding, edge amounts and every guilty block.
+
+## Resources
+
+`piet://guide/language`, `piet://guide/solana`, `piet://prompts/agents` (ready-to-paste prompts for Claude, ChatGPT and other MCP clients) and `piet://examples/logo` (PNG).
 
 ## Tests
 

@@ -10,7 +10,7 @@
 // to stderr; stdout carries protocol messages only.
 import {createInterface} from 'node:readline'
 import {fileURLToPath} from 'node:url'
-import {TOOLS, PROMPTS, ToolError, toolJson} from './tools.mjs'
+import {TOOLS, PROMPTS, RESOURCES, ToolError, toolJson} from './tools.mjs'
 
 export const SERVER_INFO = Object.freeze({name: 'piet', title: 'Piet', version: '0.1.0'})
 export const SUPPORTED_VERSIONS = Object.freeze(['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'])
@@ -18,6 +18,7 @@ export const DEFAULT_VERSION = '2025-06-18'
 
 const INSTRUCTIONS = 'Piet makes pictures executable. Use inspect_png, run_png and compile_png on a Piet PNG (base64 or a .png path). ' +
   'is_new checks Daily Paint Pay novelty, verify_program reads a deployed program read-only, explain_error decodes failed transactions. ' +
+  'paint_program paints a proven picture from a plain request (splits, text, countdowns, sums); explain_failure names the colour block behind a failure. ' +
   'Nothing here signs or sends transactions, and nothing asks for keys.'
 
 const ERR = {parse: -32700, invalidRequest: -32600, methodNotFound: -32601, invalidParams: -32602, internal: -32603}
@@ -32,7 +33,7 @@ export function createServer({log = m => process.stderr.write(m + '\n')} = {}) {
     initialize(params) {
       const asked = params?.protocolVersion
       protocolVersion = SUPPORTED_VERSIONS.includes(asked) ? asked : DEFAULT_VERSION
-      return {protocolVersion, capabilities: {tools: {listChanged: false}, prompts: {listChanged: false}}, serverInfo: SERVER_INFO, instructions: INSTRUCTIONS}
+      return {protocolVersion, capabilities: {tools: {listChanged: false}, prompts: {listChanged: false}, resources: {listChanged: false, subscribe: false}}, serverInfo: SERVER_INFO, instructions: INSTRUCTIONS}
     },
     ping: () => ({}),
     'tools/list': () => ({tools: TOOLS.map(({run, ...t}) => t)}),
@@ -60,6 +61,13 @@ export function createServer({log = m => process.stderr.write(m + '\n')} = {}) {
       const a = params.arguments ?? {}
       for (const arg of p.arguments) if (arg.required && !a[arg.name]) fail(ERR.invalidParams, `Missing prompt argument: ${arg.name}`)
       return {description: p.description, messages: [{role: 'user', content: {type: 'text', text: p.render(a)}}]}
+    },
+    'resources/list': () => ({resources: RESOURCES.map(({text, blob, ...r}) => r)}),
+    'resources/templates/list': () => ({resourceTemplates: []}),
+    'resources/read'(params) {
+      const r = RESOURCES.find(x => x.uri === params?.uri)
+      if (!r) fail(-32002, `Resource not found: ${params?.uri}`)
+      return {contents: [{uri: r.uri, mimeType: r.mimeType, ...(r.blob ? {blob: r.blob()} : {text: r.text()})}]}
     },
   }
 
