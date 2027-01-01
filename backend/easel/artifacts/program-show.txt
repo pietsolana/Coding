@@ -1,0 +1,10 @@
+
+Program Id: 2MPnVpHdyzFfAqEgqJFUMfdWNzUwYV3bTgkCbiro5iR4
+Owner: BPFLoaderUpgradeab1e11111111111111111111111
+ProgramData Address: HgTHMLu2kJS9QKNisSMViNGEVVmcQWgrKmC1fzqYtQyi
+Authority: 2M42jp51kvC4NwLV273s8xvgnAwiu2Vc4xypLBcqCZG7
+Last Deployed In Slot: 6
+Data Length: 52848 (0xce70) bytes
+Balance: 0.36902616 SOL
+
+deployed bytes sha256 9096d6ef762d059314e4b89826c29ace672840d71b582cd12b340e1c78337f98 (build 9096d6ef762d059314e4b89826c29ace672840d71b582cd12b340e1c78337f98)
