@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="additions.css">
   <link rel="stylesheet" href="rewards.css">
   <link rel="stylesheet" href="wow.css">
+  <link rel="stylesheet" href="wave3.css">
   <script type="module" src="main.js"></script>
 </head>
 <body>
@@ -37,7 +38,7 @@
   <div class="wrap head-row">
     <a class="brand" href="#home" aria-label="Piet home"><img src="art/logo.svg" width="32" height="36" alt="">Piet</a>
     <nav id="nav" aria-label="Main navigation">
-      <a href="#how">How it works</a><a href="#gallery">Gallery</a><a href="#paid">Daily pay</a><a href="#solana">Solana</a><a href="#verify">Verify</a><a href="#docs">Docs</a>
+      <a href="#how">How it works</a><a href="#gallery">Gallery</a><a href="#paid">Daily pay</a><a href="#solana">Solana</a><a href="#index">Index</a><a href="#verify">Verify</a><a href="#docs">Docs</a>
     </nav>
     <div class="head-tools">
       <button class="audio-btn" id="sound" type="button" title="Turn sound on" aria-label="Turn sound on" aria-pressed="false"><svg class="icon"><use href="#i-audio"/></svg></button>
@@ -58,6 +59,7 @@
             <a class="btn primary" href="#studio" id="paint"><svg class="icon"><use href="#i-pen"/></svg>Start painting</a>
             <a class="btn outline" href="#how"><svg class="icon"><use href="#i-playline"/></svg>How it works</a>
           </div>
+          <div class="heartbeat" id="live-beat" data-module="live.js" aria-label="Piet’s heartbeat"></div>
         </div>
         <div class="hero-art" id="exhibit">
           <div class="scene">
@@ -145,6 +147,17 @@
         </div>
       </div>
     </section>
+    <section class="w3 w3-machine section" id="machine" aria-labelledby="machine-title">
+      <div class="wrap">
+        <div class="kicker"><svg class="icon"><use href="#i-code"/></svg>Pixels to machine code <span class="w3-state" data-status-for="bytes" data-module-probe="bytes.js">Planned</span></div>
+        <h2 id="machine-title" class="w3-big">Paint a pixel.<br> <em>Watch the bytes change.</em></h2>
+        <div class="w3-cols">
+          <p>Most chains ask you to trust a language, then a compiler, then a binary. Piet has one step: colours become Solana machine code. Open the studio and every brush stroke rewrites the program beside the canvas, byte by byte, as you paint.</p>
+          <p>Each instruction lights up the colour block it came from. Point at a byte and the block that made it glows. Nothing in between to hide in.</p>
+        </div>
+        <div class="w3-actions"><a class="btn dark" href="#studio/p"><svg class="icon"><use href="#i-grid"/></svg>Open the byte view</a><a class="btn outline" href="#numbers"><svg class="icon"><use href="#i-playline"/></svg>See the numbers</a></div>
+      </div>
+    </section>
     <div class="proof-band" aria-label="What is proven">
       <div class="proof-track">
         <span>Byte-for-byte verified</span><span>Reproducible builds</span><span>Fee splits permanent by default</span><span>17 of 17 commands</span><span>Loops on Solana</span><span>Your wallet deploys, not ours</span><span>Read-only AI tool</span><span>No keys on our servers</span>
@@ -179,6 +192,17 @@
         </div>
       </div>
     </section>
+    <section class="w3 section" id="ai" aria-labelledby="ai-title">
+      <div class="wrap feature">
+        <div class="feature-intro reveal">
+          <div class="kicker"><svg class="icon"><use href="#i-brush"/></svg>AI paints programs <span class="w3-state" data-status-for="paint-ai">Planned</span></div>
+          <h2 id="ai-title">Say it.<br> It paints it.</h2>
+          <p>“Split 70/30.” “Count down from ten.” Describe what a program should do and watch a painter lay down the colours, block by block. Every stroke is run through the same interpreter as the studio, and only a picture that does what you asked reaches you.</p>
+          <p class="note">You get a PNG that works, not a guess. Open it, step through it, change a pixel.</p>
+        </div>
+        <div class="w3-mount" id="paint-ai" data-module="paintai.js"></div>
+      </div>
+    </section>
     <section class="wall section" id="wall" aria-labelledby="wall-title">
       <div class="wrap">
         <div class="kicker"><svg class="icon"><use href="#i-grid"/></svg>The wall</div>
@@ -196,6 +220,17 @@
         <div id="paid-stats" class="paid-stats"></div>
         <div id="paid-list" class="paid-list"></div>
         <a class="btn dark compact paid-cta" href="#studio/blank"><svg class="icon"><use href="#i-brush"/></svg>Paint today’s entry</a>
+      </div>
+    </section>
+    <section class="w3 section" id="earning" aria-labelledby="earn-title">
+      <div class="wrap feature">
+        <div class="feature-intro reveal">
+          <div class="kicker"><svg class="icon"><use href="#i-sol"/></svg>Pictures that earn <span class="w3-state" data-status-for="earn">Planned</span></div>
+          <h2 id="earn-title">The art is<br> the contract.</h2>
+          <p>Every share of the split is a 1-of-1 token. Sell it and the income follows. Payments that reach the picture are shared exactly as its pixels say, to whoever holds each share right now, and anyone can rebuild the program from the PNG to check it. The art is the contract; the shares are the deal.</p>
+          <p class="note">Built on a private local validator, where the share vault passed 48 of 48 checks and refused 24 attacks. Planned for mainnet after the outside review. No real funds move yet.</p>
+        </div>
+        <div class="w3-mount" id="earn" data-module="earn.js"></div>
       </div>
     </section>
     <section class="live section" id="live" aria-labelledby="live-title">
@@ -221,6 +256,31 @@
         </div>
       </div>
     </section>
+    <section class="w3 section" id="anypicture" aria-labelledby="onchain-title">
+      <div class="wrap feature">
+        <div class="feature-intro reveal">
+          <div class="kicker"><svg class="icon"><use href="#i-sol"/></svg>One program, any picture <span class="w3-state" data-status-for="onchain">Planned</span></div>
+          <h2 id="onchain-title">Ship the<br> painting, not<br> the program.</h2>
+          <p>One Piet machine on Solana that reads pictures. Upload a PNG’s pixels once and seal them: the painting can never change again. Then send an input and the machine walks the colours itself, step by step, and answers. No compiler in the loop, no new deploy per drawing.</p>
+          <p class="note">The answer is checked against this site’s interpreter, pixel for pixel.</p>
+        </div>
+        <div class="w3-mount" id="onchain" data-module="onchain.js"></div>
+      </div>
+    </section>
+    <section class="w3 w3-numbers section" id="numbers" aria-labelledby="numbers-title">
+      <div class="wrap">
+        <div class="kicker"><svg class="icon"><use href="#i-grid"/></svg>Measured, not promised</div>
+        <div class="gallery-heading"><h2 id="numbers-title">Small enough<br> to read.</h2><p>Every number here comes from a build or a transaction we ran. Click one to see where it came from.</p></div>
+        <div class="bignums" id="bignums">
+          <a class="bignum" href="#docs/proof" data-proof="splitBytes"><b>720</b><span>bytes</span><small>The whole 80/20 fee splitter as a Solana program, built from the PNG.</small></a>
+          <a class="bignum" href="#docs/proof" data-proof="splitCu"><b>124</b><span>compute units</span><small>To split one payment on a local validator.</small></a>
+          <a class="bignum" href="#docs/proof" data-proof="vectors"><b>174</b><span>of 174 matched</span><small>Test transactions whose answer equalled this site’s interpreter.</small></a>
+          <a class="bignum" href="#docs/proof" data-proof="programs"><b>9</b><span>programs</span><small>Deployed locally and read back byte for byte.</small></a>
+        </div>
+        <div class="bench" id="bench" hidden></div>
+        <p class="roadmap-note" id="numbers-note">Built (local): measured on a private local validator. Nothing here has run on a public network.</p>
+      </div>
+    </section>
     <section class="wrap solana section" id="solana">
       <div class="sol-picture"><img src="art/sol.webp" width="816" height="816" loading="lazy" alt="Solana symbol in turquoise, blue and violet blocks"></div>
       <div class="sol-copy">
@@ -235,16 +295,23 @@
         <div class="roadmap">
           <h3>Roadmap</h3>
           <div class="stages">
-            <details><summary>Compiler and local verification <span data-state="done">Done</span></summary><p>Piet programs compile to reproducible Solana programs. Each build is checked byte for byte against the PNG on a private local validator.</p></details>
-            <details><summary>Deploy from this page with your wallet <span data-state="done">Done</span></summary><p>Your own wallet uploads and creates the program. Tested on a private local validator. Nothing has been deployed to a public network.</p></details>
-            <details><summary>Daily pay vault with an onchain daily cap <span data-state="done">Done locally</span></summary><p>The vault program refuses any payout above its daily cap. Tested on a private local validator only.</p></details>
-            <details><summary>Loops and all 17 Piet commands <span data-state="done">Done locally</span></summary><p>Loops, Pointer, Switch, Roll, several inputs and characters compile and run on a private local validator, checked against this site’s interpreter.</p></details>
+            <details><summary>Compiler and local verification <i class="proof" data-live="programs"><b>9</b> programs, byte for byte</i><span data-state="done">Done</span></summary><p>Piet programs compile to reproducible Solana programs. Each build is checked byte for byte against the PNG on a private local validator.</p></details>
+            <details><summary>Deploy from this page with your wallet <i class="proof" data-live="walletFlow"><b>16/16</b> wallet checks</i><span data-state="done">Done</span></summary><p>Your own wallet uploads and creates the program. Tested on a private local validator. Nothing has been deployed to a public network.</p></details>
+            <details><summary>Daily pay vault with an onchain daily cap <i class="proof" data-live="dailyPay"><b>36/36</b> payout checks</i><span data-state="done">Done locally</span></summary><p>The vault program refuses any payout above its daily cap. Tested on a private local validator only.</p></details>
+            <details><summary>Loops and all 17 Piet commands <i class="proof" data-live="vectors"><b>174/174</b> transactions matched</i><span data-state="done">Done locally</span></summary><p>Loops, Pointer, Switch, Roll, several inputs and characters compile and run on a private local validator, checked against this site’s interpreter.</p></details>
+            <details><summary>Fee splits that refuse to lose a lamport <i class="proof" data-live="refused"><b>2</b> bad splits refused onchain</i><span data-state="done">Done locally</span></summary><p>The studio will not build or deploy a fee split whose shares don’t add up to what it receives. It shows the amount that breaks it and lights up the blocks to blame. On the local validator, the settlement program refused both pictures that would have lost lamports.</p></details>
+            <details><summary>As lean as hand-written Rust <i class="proof" data-live="bench"><b>124</b> vs 118 compute units</i><span data-state="done">Measured locally</span></summary><p>The 80/20 split compiled from the PNG and the same split written by hand in Rust, built with the same pinned toolchain and sent the same 8 amounts on a private local validator. Same answers every time. <a href="#numbers">See the numbers</a></p></details>
+            <details><summary>Pixels straight to machine code <i class="proof"><b>694/694</b> transactions matched</i><span data-state="done">Done locally</span></summary><p>A second compiler writes the Solana program directly from the pixels, with no Rust and no LLVM. Every program it built was deployed to a private local validator and matched this site’s interpreter. Loop programs come out about 4× smaller and 2× cheaper to run.</p></details>
+            <details><summary>One program runs any picture <i class="proof"><b>152</b> onchain checks, 0 failures</i><span data-state="done">Done locally</span></summary><p>Upload a painting once, seal it, and a single Piet machine on Solana runs it. Checked against this site’s interpreter on a private local validator. Not on mainnet.</p></details>
+            <details><summary>Pictures that earn <i class="proof"><b>48/48</b> share vault checks</i><span data-state="done">Done locally</span></summary><p>Each share of a painted split is a one-of-one token; the vault pays whoever holds it. 24 attacks refused on a private local validator. Mainnet only after the outside review.</p></details>
             <details><summary>Independent review of the vault programs <span data-state="active">In progress</span></summary><p>An internal review by a separate reviewer is done and its fixes are in. An outside review of the settlement and Daily pay vault programs comes before they handle real funds.</p></details>
-            <details><summary>Devnet examples <span>Next</span></summary><p>Deploy the example programs to devnet so anyone can rebuild them from the PNG and check them on the <a href="#verify">Verify</a> page.</p></details>
-            <details><summary>Mainnet <span>Planned</span></summary><p>Only after the review and the devnet examples. No Piet program is live on mainnet.</p></details>
+            <details><summary>Local validator, then mainnet <span>Next</span></summary><p>There is no devnet stage. Every example program is proven on a private local validator first, then deployed to mainnet so anyone can rebuild it from the PNG and check it on the <a href="#verify">Verify</a> page.</p></details>
+            <details><summary>Mainnet <span>Planned</span></summary><p>Only after the outside review. No Piet program is live on mainnet.</p></details>
             <details><summary>Token <span>Planned</span></summary><p>No Piet token exists yet. Treat any token that claims to be Piet’s as unofficial.</p></details>
           </div>
-          <p class="roadmap-note">Last verified 28 December 2026 on a private local validator. <a href="https://github.com/pietsolana/Coding" target="_blank" rel="noopener">Evidence on GitHub</a></p>
+          <div class="roadmap-legend"><span class="w3-state" data-state="live">Live</span><span class="w3-state" data-state="built">Built (local)</span><span class="w3-state" data-state="planned">Planned</span></div>
+          <p class="roadmap-note">Live means running on a public network now. Built (local) means working and tested on a private local validator. Planned means not built yet. Each number above comes from that evidence.</p>
+          <p class="roadmap-note">Last verified 31 December 2026 on a private local validator. <a href="https://github.com/pietsolana/Coding" target="_blank" rel="noopener">Evidence on GitHub</a></p>
         </div>
       </div>
     </section>
@@ -252,6 +319,7 @@
   <div hidden id="studio"></div>
   <div hidden id="docs"></div>
   <div hidden id="verify"></div>
+  <div hidden id="index" class="index-page" data-module="indexer.js"></div>
 </main>
 <footer class="site-foot">
   <div class="wrap footer-row">

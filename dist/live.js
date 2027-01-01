@@ -9,6 +9,7 @@
 // getSlot, getBlocks and getSlotLeaders. Nothing is filled in or guessed.
 import {Machine,PALETTE,BLACK} from './piet.js'
 import {$,reduced} from './common.js'
+import {badges,clock} from './heartbeat.js'
 
 const RPC = 'https://solana-rpc.publicnode.com'
 const N = 128, COLS = 16, ROWS = 8, EMPTY = -1
@@ -152,4 +153,88 @@ export function mountLive(count, helpers){
   new IntersectionObserver(es=>{ on = es[0].isIntersecting; if(on)tick(); else clearTimeout(timer) },{rootMargin:'200px 0px'}).observe(box)
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden && on)tick() })
   new ResizeObserver(()=>{ if(cur)paint(now,pixelsOf(cur,cur.upto),null) }).observe(now)
+}
+
+// Heartbeat: badges under the hero and every proof number on the page.
+// GET /api/live when the compiler service is running; otherwise proof.json,
+// the same facts written from committed evidence by backend/verify/bench.mjs.
+// Nothing is shown that neither source provides.
+export const status = 'built'
+let beat = null, data = null
+async function getJson(url, ms = 4000){
+  const ctl = new AbortController(), t = setTimeout(()=>ctl.abort(), ms)
+  try{ const r = await fetch(url,{cache:'no-store',signal:ctl.signal}); if(!r.ok)throw Error(r.status); return await r.json() }finally{ clearTimeout(t) }
+}
+/** {proof, live (backend extras or null), source: 'backend' | 'static'} or null. */
+export async function loadProof(){
+  try{ const b = await getJson('/api/live'); if(b?.proof)return {proof:b.proof, live:b, source:'backend'} }catch{}
+  try{ const p = await getJson('proof.json'); if(p?.vectors)return {proof:p, live:null, source:'static'} }catch{}
+  return null
+}
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])
+function fill(d){
+  const p = d.proof
+  const set = (sel, v) => { const el = document.querySelector(sel); if(el && v != null && el.textContent !== String(v))el.textContent = v }
+  set('[data-proof=splitBytes] b', p.split?.bytes != null ? fmt(p.split.bytes) : null)
+  set('[data-proof=splitCu] b', p.split?.computeUnits != null ? fmt(p.split.computeUnits) : null)
+  set('[data-proof=vectors] b', fmt(p.vectors.matched)); set('[data-proof=vectors] span', 'of '+fmt(p.vectors.total)+' matched')
+  set('[data-proof=programs] b', fmt(p.programs))
+  const live = {
+    programs: p.programs ? `<b>${fmt(p.programs)}</b> programs, byte for byte` : null,
+    walletFlow: p.walletFlow ? `<b>${p.walletFlow.passed}/${p.walletFlow.checks}</b> wallet checks` : null,
+    dailyPay: p.dailyPay ? `<b>${p.dailyPay.passed}/${p.dailyPay.checks}</b> payout checks` : null,
+    vectors: `<b>${fmt(p.vectors.matched)}/${fmt(p.vectors.total)}</b> transactions matched`,
+    refused: p.settlement ? `<b>${p.settlement.refusedBadSplits}</b> bad splits refused onchain` : null,
+    bench: p.bench ? `<b>${p.bench.piet.computeUnits.max}</b> vs ${p.bench.handwritten.computeUnits.max} compute units` : null,
+  }
+  for(const el of document.querySelectorAll('[data-live]')){ const h = live[el.dataset.live]; if(h && el.innerHTML !== h)el.innerHTML = h }
+  const bench = document.getElementById('bench')
+  if(bench && p.bench && !bench.dataset.done){
+    const b = p.bench, rows = [
+      ['Size', 'Piet, compiled from the PNG', b.piet.bytes, 'bytes', '#2852ff', Math.max(b.piet.bytes,b.handwritten.bytes)],
+      ['Size', 'Hand-written Rust', b.handwritten.bytes, 'bytes', '#9aa3bd', Math.max(b.piet.bytes,b.handwritten.bytes)],
+      ['Compute', 'Piet, compiled from the PNG', b.piet.computeUnits.max, 'CU', '#d98a00', Math.max(b.piet.computeUnits.max,b.handwritten.computeUnits.max)],
+      ['Compute', 'Hand-written Rust', b.handwritten.computeUnits.max, 'CU', '#c9b28a', Math.max(b.piet.computeUnits.max,b.handwritten.computeUnits.max)],
+    ]
+    const gap = b.piet.computeUnits.max - b.handwritten.computeUnits.max
+    bench.innerHTML = `<h3>${gap > 0 ? `Within ${gap} compute units of hand-written Rust` : 'As lean as hand-written Rust'}</h3>`
+      + rows.map(([k,who,v,unit,c,max])=>`<div class="bench-row"><span>${esc(who)}<small>${k}</small></span><i class="bench-bar" style="--c:${c};width:${(v/max*100).toFixed(1)}%"></i><b>${fmt(v)} ${unit}</b></div>`).join('')
+      + `<p class="bench-note">The 80/20 split, both ways, built with the same pinned toolchain and sent the same ${b.amounts} amounts on a private local validator (solana-core ${esc(b.validator)}). ${b.sameAnswers ? 'Same answers every time.' : 'The answers differed.'} The hand-written program is in backend/verify/bench/handwritten.</p>`
+    bench.hidden = false; bench.dataset.done = '1'
+  }
+}
+
+function render(el, d){
+  const list = badges(d)
+  if(!list.length){ el.replaceChildren(); return }
+  const before = new Map([...el.querySelectorAll('a[data-key]')].map(a=>[a.dataset.key, a.querySelector('b').textContent]))
+  const pulse = d.source === 'backend' ? '<span class="beat-pulse"><i></i>Piet service, now</span>' : '<span class="beat-pulse static"><i></i>From committed evidence</span>'
+  el.innerHTML = '<div class="beat">'+pulse+list.map(b=>`<a href="${b.href}" data-key="${b.key}"><b>${esc(b.value)}</b>${esc(b.text)}</a>`).join('')+'</div>'
+  if(!reduced.matches)for(const a of el.querySelectorAll('a[data-key]'))if(before.has(a.dataset.key) && before.get(a.dataset.key) !== a.querySelector('b').textContent && a.dataset.key !== 'payout')a.classList.add('bump')
+}
+
+let first = null
+const once = () => first ??= loadProof()
+/** Fill the numbers section and roadmap without the hero (when the page opens further down). */
+export async function fillPage(){ const d = await once(); if(d)fill(d) }
+/** Mount point: the hero heartbeat (#live-beat). */
+export async function mount(el){
+  beat = el
+  data = await once()
+  if(!data)return
+  render(el, data); fill(data)
+  if(data.source !== 'backend')return
+  let left = data.live.dailyPay?.secondsToPayout ?? null, since = Date.now()
+  setInterval(()=>{
+    if(left == null || document.hidden)return
+    const s = Math.max(0, left - Math.round((Date.now()-since)/1000)), a = el.querySelector('a[data-key=payout] b')
+    if(a)a.textContent = clock(s)
+  }, 1000)
+  setInterval(async()=>{
+    if(document.hidden)return
+    const next = await loadProof()
+    if(next?.source !== 'backend')return
+    data = next; left = next.live.dailyPay?.secondsToPayout ?? null; since = Date.now()
+    render(el, data); fill(data)
+  }, 30000)
 }

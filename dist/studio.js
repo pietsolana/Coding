@@ -5,6 +5,7 @@ import {check} from './compiler/core.mjs'
 import * as deploy from './deploy.js'
 import * as rewards from './rewards.js'
 import {programDigest} from './inspect.js'
+import {audit,guilty} from './refuse.js'
 
 const paths={
   undo:'M9 5 3 11l6 6M4 11h11a6 6 0 0 1 0 12',
@@ -82,8 +83,10 @@ const page=`<div class="wrap studio-wrap">
         <pre id="stdout" aria-live="polite"></pre>
         <div id="debug"><div><span>Instruction</span><strong id="action"></strong></div><div><span>Stack</span><strong id="stack"></strong></div></div>
         <div id="build" class="build-readout" aria-live="polite"><span id="build-ok"></span><span id="build-meta" class="micro"></span></div>
+        <div id="refuse" class="refuse" hidden aria-live="polite"></div>
         <p id="explain" aria-live="polite"></p>
-      </section>`+rewards.markup+`
+      </section>
+      <section class="side-card bytes-panel" id="bytes" data-module="bytes.js" hidden></section>`+rewards.markup+`
       <details class="side-card solana-panel" id="sol-card">
         <summary class="studio-row"><h2 id="sol-title">Solana</h2><span id="sol-net" class="micro">No network</span></summary>
         <dl class="checks">
@@ -119,6 +122,7 @@ function renderMarks(){
     for(const i of guided.rule?.block??[])marks.push('<i class="mark-block" style="'+cellStyle(i)+'"></i>')
     for(const o of guided.options)marks.push('<i class="mark-option" style="'+cellStyle(o.cell)+'"></i>')
   }
+  for(const i of blame)marks.push('<i class="mark-guilty" style="'+cellStyle(i)+'"></i>')
   trail.forEach((i,k)=>marks.push('<i class="mark-trail" style="'+cellStyle(i)+'"><b>'+(k+1)+'</b></i>'))
   $('#marks').innerHTML=marks.join('')
 }
@@ -150,8 +154,48 @@ function analyse(){
 // The digest matches the program key Daily pay uses (calculation and output order).
 let buildTimer=0,buildTicket=0
 function scheduleBuild(){clearTimeout(buildTimer);buildTimer=setTimeout(readout,140)}
+// Refuse to build: a picture that pays out must pay out exactly what it reads.
+// If any amount loses or overdraws lamports, Build and Deploy are blocked and
+// the blocks to blame glow on the canvas. Saving the PNG always stays possible.
+let verdict={payout:false},blame=[]
+const conserving=new WeakMap()
+function conserves(m){if(!conserving.has(m)){const v=audit(m);conserving.set(m,!!(v.payout&&v.ok))}return conserving.get(m)}
+function reference(){for(let k=history.length-1;k>=0;k--)if(conserves(history[k]))return history[k];return start&&conserves(start)?start:null}
+const refused=()=>verdict.ok===false?verdict.message:''
+function gateBuild(){
+  const b=$('#sol-build');b.disabled=!service||!!refused();b.title=refused()?'Refused to build. '+refused():''
+  deploy.refresh()
+}
+const big=n=>BigInt(n).toLocaleString('en-GB')
+function refuseCheck(){
+  const box=$('#refuse'),was=verdict.ok===false
+  try{verdict=model?audit(model,input.value):{payout:false}}catch{verdict={payout:false}}
+  try{blame=verdict.ok===false?guilty(model,verdict,reference()):[]}catch{blame=[]}
+  renderMarks();gateBuild()
+  if(verdict.ok!==false){
+    if(was&&verdict.payout){box.hidden=false;box.className='refuse fixed';box.innerHTML='<p class="refuse-title">'+pic('play')+'Every lamport accounted for again</p>';setTimeout(()=>{if(verdict.ok!==false)box.hidden=true},2600)}
+    else box.hidden=true
+    return
+  }
+  const v=verdict,n=BigInt(v.input),total=v.sum>n?v.sum:n
+  const seg=(w,cls,label,style='')=>'<i class="'+cls+'" style="flex-grow:'+w+';'+style+'" title="'+label+'"></i>'
+  const colours=blame.length?[...new Set(blame.map(i=>model.pixels[i]))].filter(c=>PALETTE[c]):[]
+  const parts=total>0n&&v.shares.every(x=>x>=0n)?v.shares.map((x,k)=>seg(Number(x*1000n/total),'refuse-share','Share '+(k+1)+': '+big(x),'--c:'+(k%2?'#2852ff':'#00a86b'))).join('')+(v.lost>0n?seg(Number(v.lost*1000n/total),'refuse-leak',big(v.lost)+' lost'):''):''
+  const over=v.lost<0n&&total>0n?'<b class="refuse-line" style="left:'+Number(n*1000n/total)/10+'%"><span>'+big(n)+' paid in</span></b>':''
+  box.className='refuse '+v.reason;box.hidden=false
+  box.innerHTML='<p class="refuse-title"><span class="refuse-stop" aria-hidden="true"></span>Refused to build</p>'
+    +'<p class="refuse-msg"></p>'
+    +(parts?'<div class="refuse-bar" aria-hidden="true">'+parts+over+'</div>':'')
+    +'<div class="refuse-foot">'+(colours.length?'<span class="refuse-blame">'+colours.map(c=>'<i style="--c:'+PALETTE[c]+'" title="'+NAMES[c]+'"></i>').join('')+(blame.length===1?'This pixel':'These blocks')+' to blame</span>':'<span></span>')
+    +(input.value.trim()===v.input?'':'<button type="button" class="refuse-try">Try '+big(v.input)+'</button>')+'</div>'
+  $('.refuse-msg',box).textContent=v.message+' A fee split must pay out exactly what it receives, so Build and Deploy stay locked until it does. You can still save the PNG.'
+  const t=$('.refuse-try',box);if(t)t.onclick=()=>{input.value=v.input;run();refuseCheck()}
+  if(!was)chime(0)
+}
 async function readout(){
   if(!model)return
+  refuseCheck()
+  window.dispatchEvent(new CustomEvent('piet:paint',{detail:{model}}))
   const mine=++buildTicket,ok=$('#build-ok'),meta=$('#build-meta')
   let c
   try{c=check(model)}catch{ok.textContent='Works on Solana: unknown (the compiler check failed)';ok.className='build-no';meta.textContent='';return}
@@ -161,7 +205,7 @@ async function readout(){
     meta.textContent=c.actions.length?c.actions.length+(c.actions.length===1?' step':' steps')+' before it stops':''
     return
   }
-  ok.textContent='Works on Solana: yes ('+c.outputs+(c.outputs===1?' output':' outputs')+')';ok.className='build-yes'
+  ok.textContent='Works on Solana: '+(refused()?'refused as a fee split':'yes')+' ('+c.outputs+(c.outputs===1?' output':' outputs')+')';ok.className=refused()?'build-no':'build-yes'
   let digest=''
   try{digest=await programDigest(c.ir)}catch{}
   if(mine!==buildTicket)return
@@ -182,6 +226,7 @@ async function callService(path,body,type){
 function showOut(text){const o=$('#sol-out');o.hidden=false;o.textContent=text}
 async function compileNow(build){
   const mine=edition,btn=$(build?'#sol-build':'#sol-compile')
+  if(build&&refused()){showOut('Refused to build. '+refused());return}
   btn.disabled=true;showOut(build?'Building with the pinned Solana toolchain…':'Compiling the exact pixels on the canvas…')
   try{
     const r=await callService(build?'/api/build':'/api/compile',pngBytes(),'image/png')
@@ -198,7 +243,7 @@ async function compileNow(build){
     if(mine!==edition)return
     showOut((build?'Build':'Compile')+' failed: '+e.message)
     if(e.at)position($('#bad-cell'),e.at.y*model.width+e.at.x)
-  }finally{btn.disabled=!service}
+  }finally{btn.disabled=!service||(build&&!!refused())}
 }
 async function verifyNow(){
   const mine=edition,out=$('#v-result'),program=$('#v-program').value.trim(),cluster=$('#v-cluster').value
@@ -227,6 +272,7 @@ async function detectService(){
     service=r.ok?await r.json():null
   }catch{service=null}
   for(const id of ['#sol-compile','#sol-build','#v-run'])$(id).disabled=!service
+  gateBuild()
   $('#hang').hidden=!service?.wall
   deploy.refresh()
   $('#sol-service').textContent=service?'Compiler service connected (compiler '+service.compiler.version+', sBPF '+service.toolchain.SBF_ARCH+'). It compiles, builds and verifies. It never holds keys.':'Compiler service offline. The check above runs in your browser. To compile, build or verify, run npm run backend:serve and open that address.'
@@ -457,7 +503,17 @@ function init(){
   $('#sol-compile').onclick=()=>compileNow(false)
   $('#sol-build').onclick=()=>compileNow(true)
   $('#v-run').onclick=verifyNow
-  deploy.mount({model:()=>model,pngBytes,service:()=>service,call:callService})
+  deploy.mount({model:()=>model,pngBytes,service:()=>service,call:callService,refused})
+  // Live machine code panel (dist/bytes.js, optional). It gets the picture on
+  // the canvas now and a 'piet:paint' window event after every change.
+  import('./bytes.js').then(m=>{
+    if(typeof m?.mount!=='function')return
+    const el=$('#bytes')
+    try{
+      const panel=m.mount(el,{model:()=>model,pngBytes});el.hidden=false
+      if(panel?.update){panel.update(model);addEventListener('piet:paint',e=>panel.update(e.detail?.model||model))}
+    }catch{el.replaceChildren();el.hidden=true}
+  }).catch(()=>{})
   rewards.mountStudio({pngBytes})
   detectService()
   $('#upload').onchange=e=>{handleFile(e.target.files[0]);e.target.value=''}
@@ -493,7 +549,7 @@ function init(){
   $('#grid').onclick=e=>{grid=!grid;board.classList.toggle('grid',grid);e.currentTarget.setAttribute('aria-pressed',String(grid))}
   $$('[data-tool]').forEach(b=>b.onclick=()=>toolMode(b.dataset.tool))
   $$('.paint-chip').forEach(b=>b.onclick=()=>{setColour(+b.dataset.index);chime(Math.floor(brush/3))})
-  input.oninput=()=>fresh(false)
+  input.oninput=()=>{fresh(false);if(verdict.payout)scheduleBuild()}
   input.onkeydown=e=>{if(e.key==='Enter'&&!e.metaKey&&!e.ctrlKey)run()}
   $('#run').onclick=()=>run()
   $('#step').onclick=()=>run(true)

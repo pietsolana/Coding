@@ -1,0 +1,56 @@
+{
+  "network": "local",
+  "source": "backend/artifacts (private local solana-test-validator)",
+  "validator": "4.1.2",
+  "programs": 9,
+  "vectors": {
+    "matched": 174,
+    "total": 174,
+    "failed": 0
+  },
+  "machineVectors": 45,
+  "split": {
+    "bytes": 720,
+    "computeUnits": 124,
+    "calls": 31,
+    "sha256": "1c060601fbf6bec33c123f2b7601b874706e07c6fe54dc2c763a4f69f8b733d6"
+  },
+  "reproducibleBuilds": 12,
+  "builds": 15,
+  "settlement": {
+    "payouts": 13,
+    "refusedBadSplits": 2,
+    "rejected": 12,
+    "steps": 49
+  },
+  "walletFlow": {
+    "checks": 16,
+    "passed": 16
+  },
+  "dailyPay": {
+    "checks": 36,
+    "passed": 36,
+    "poolLamports": "50000000",
+    "painters": 4
+  },
+  "bench": {
+    "measuredOn": "local solana-test-validator (private, 127.0.0.1, throwaway ledger)",
+    "validator": "4.1.2",
+    "piet": {
+      "bytes": 720,
+      "computeUnits": {
+        "min": 124,
+        "max": 124
+      }
+    },
+    "handwritten": {
+      "bytes": 672,
+      "computeUnits": {
+        "min": 118,
+        "max": 118
+      }
+    },
+    "amounts": 8,
+    "sameAnswers": true
+  }
+}

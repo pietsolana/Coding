@@ -111,7 +111,7 @@ test('Site keeps its routes and adds Verify, the roadmap and the GitHub links',(
   for(const id of ['how','gallery','paid','solana','studio','docs','verify'])assert.match(html,new RegExp('id="'+id+'"'))
   assert.match(html,/<nav id="nav"[^]*?<a href="#verify">Verify<\/a>/)
   assert.match(html,/<footer[^]*https:\/\/github\.com\/pietsolana\/Coding/)
-  for(const row of ['Compiler and local verification','Deploy from this page with your wallet','Daily pay vault','Loops and all 17 Piet commands','Devnet examples','Independent review','Mainnet <span>Planned','Token <span>Planned'])assert.ok(html.includes(row),row)
+  for(const row of ['Compiler and local verification','Deploy from this page with your wallet','Daily pay vault','Loops and all 17 Piet commands','Local validator, then mainnet','Independent review','Mainnet <span>Planned','Token <span>Planned'])assert.ok(html.includes(row),row)
   assert.match(html,/Last verified \d+ \w+ 20\d\d/)
   const docs=readFileSync(new URL('./dist/docs.js',import.meta.url),'utf8')
   for(const s of ['How we verify','AI assistants','claude mcp add piet -- node backend/mcp/server.mjs','inspect_png','run_png','compile_png','is_new','verify_program','explain_error','developer preview','never signs','npm test','piet-deploy.mjs verify'])assert.ok(docs.includes(s),s)

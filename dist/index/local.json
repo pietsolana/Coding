@@ -1,0 +1,237 @@
+{
+ "generatedBy": "node backend/index/snapshot.mjs",
+ "readOnly": true,
+ "networks": {
+  "mainnet-beta": {
+   "label": "Mainnet",
+   "entries": [],
+   "note": "No Piet programs on mainnet yet."
+  },
+  "local": {
+   "label": "Local validator",
+   "note": "A private test network on one machine. Nothing here is on mainnet.",
+   "recorded": [
+    {
+     "programId": "7rPqBMpMAAr35bo8MftVfG616cZbN4zo3t3YtsERQfKH",
+     "kind": "calculator",
+     "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAVUlEQVR42s3QQQrAIBBD0X//U+VmKbTSasSq0EVDwMXMQxTsurZKr7OaUbIM7CnIGacZgXbvbgK67APi6Z8DUNt5ArzeIDma4BlISN02G2D4z7P8DhxESFO1ewNKaQAAAABJRU5ErkJggg==",
+     "pngPath": "dist/art/piet.png",
+     "pngSha256": "f3ac5bbe48ffcdfa42897d1d3f4c2b561d60f0d3354c6aa51a204a76219eeea7",
+     "rule": [
+      "Read number",
+      "Duplicate",
+      "Push 5",
+      "Divide",
+      "Duplicate",
+      "Write number",
+      "Push 10",
+      "Write character",
+      "Subtract",
+      "Write number"
+     ],
+     "recipients": [],
+     "preview": {
+      "amount": "100",
+      "numbers": [
+       "20",
+       "80"
+      ],
+      "output": "20\n80"
+     },
+     "title": "Logo calculator",
+     "badge": "match-but-upgradeable",
+     "source": "recorded",
+     "reason": "Matched the pinned build when deployed (slot 11). Upgradeable by AYaUMAc7RtNieNpVufebUpDF4DAnTzufDQsp5EykLsbk.",
+     "upgradeAuthority": "AYaUMAc7RtNieNpVufebUpDF4DAnTzufDQsp5EykLsbk",
+     "from": "backend/deployments/local/calculator-original.json"
+    },
+    {
+     "programId": "52GRY692tzhX94kxhvCewmcRMCYG3HejBcQD5zQUTpf5",
+     "kind": "settlement",
+     "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAVUlEQVR42s3QQQrAIBBD0X//U+VmKbTSasSq0EVDwMXMQxTsurZKr7OaUbIM7CnIGacZgXbvbgK67APi6Z8DUNt5ArzeIDma4BlISN02G2D4z7P8DhxESFO1ewNKaQAAAABJRU5ErkJggg==",
+     "pngPath": "dist/art/piet.png",
+     "pngSha256": "f3ac5bbe48ffcdfa42897d1d3f4c2b561d60f0d3354c6aa51a204a76219eeea7",
+     "rule": [
+      "Read number",
+      "Duplicate",
+      "Push 5",
+      "Divide",
+      "Duplicate",
+      "Write number",
+      "Push 10",
+      "Write character",
+      "Subtract",
+      "Write number"
+     ],
+     "recipients": [
+      "9eiTnQEz9p2k4ZQioF9Y5waCzHxVZmv21zQEhRjBEvXz",
+      "BRei7LSHnosaf92HuEKGC5V2vJk68NYW32QgwWWdmFfp"
+     ],
+     "preview": {
+      "amount": "100",
+      "numbers": [
+       "20",
+       "80"
+      ],
+      "output": "20\n80"
+     },
+     "title": "Logo fee split (settlement)",
+     "badge": "match",
+     "source": "recorded",
+     "reason": "Matched the pinned build when deployed (slot 36). Permanent.",
+     "upgradeAuthority": null,
+     "from": "backend/deployments/local/settlement-original.json"
+    }
+   ],
+   "scan": {
+    "checkedAt": "2026-12-31T09:37:49.828Z",
+    "rpc": "http://127.0.0.1:58899",
+    "genesis": "HCUjJ2oiMDVQGB2UqkNRtZJZdfUmorxfK5WEDeTwpZQX",
+    "command": "PIET_INDEX_CONFIG=<config with A-D> node backend/index/scan.mjs --network local --build --json",
+    "what": "Piet Index badge check on a private local validator (solana-test-validator, rpc 127.0.0.1:58899). Four programs were deployed for the check: the logo calculator left upgradeable, the same made final, the settlement executable deployed where the logo calculator is expected, and a calculator closed after deploy. The two older records in backend/deployments/local come from an earlier ledger and show as gone.",
+    "entries": [
+     {
+      "programId": "HHLnYLwTdFt2wr7i2kYXuQ8No6m6Aprj9Rpp7Ke5Xe6J",
+      "kind": "calculator",
+      "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAVUlEQVR42s3QQQrAIBBD0X//U+VmKbTSasSq0EVDwMXMQxTsurZKr7OaUbIM7CnIGacZgXbvbgK67APi6Z8DUNt5ArzeIDma4BlISN02G2D4z7P8DhxESFO1ewNKaQAAAABJRU5ErkJggg==",
+      "pngPath": "dist/art/piet.png",
+      "pngSha256": "f3ac5bbe48ffcdfa42897d1d3f4c2b561d60f0d3354c6aa51a204a76219eeea7",
+      "rule": [
+       "Read number",
+       "Duplicate",
+       "Push 5",
+       "Divide",
+       "Duplicate",
+       "Write number",
+       "Push 10",
+       "Write character",
+       "Subtract",
+       "Write number"
+      ],
+      "recipients": [],
+      "preview": {
+       "amount": "100",
+       "numbers": [
+        "20",
+        "80"
+       ],
+       "output": "20\n80"
+      },
+      "title": "Logo calculator, left upgradeable",
+      "badge": "match-but-upgradeable",
+      "source": "scanned",
+      "reason": "Byte-for-byte the fresh pinned build of this picture, but 7qiYa59J7ojkgp9mU8pTQkyUBGXwTfRcKcqMEnWupQyW can replace it at any time.",
+      "compared": "fresh pinned build",
+      "upgradeAuthority": "7qiYa59J7ojkgp9mU8pTQkyUBGXwTfRcKcqMEnWupQyW",
+      "deployedSha256": "1c060601fbf6bec33c123f2b7601b874706e07c6fe54dc2c763a4f69f8b733d6"
+     },
+     {
+      "programId": "9egKCFRDKxUyixKbxid2Mmtvrv8YFDRuk51isp6HUYGP",
+      "kind": "calculator",
+      "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAVUlEQVR42s3QQQrAIBBD0X//U+VmKbTSasSq0EVDwMXMQxTsurZKr7OaUbIM7CnIGacZgXbvbgK67APi6Z8DUNt5ArzeIDma4BlISN02G2D4z7P8DhxESFO1ewNKaQAAAABJRU5ErkJggg==",
+      "pngPath": "dist/art/piet.png",
+      "pngSha256": "f3ac5bbe48ffcdfa42897d1d3f4c2b561d60f0d3354c6aa51a204a76219eeea7",
+      "rule": [
+       "Read number",
+       "Duplicate",
+       "Push 5",
+       "Divide",
+       "Duplicate",
+       "Write number",
+       "Push 10",
+       "Write character",
+       "Subtract",
+       "Write number"
+      ],
+      "recipients": [],
+      "preview": {
+       "amount": "100",
+       "numbers": [
+        "20",
+        "80"
+       ],
+       "output": "20\n80"
+      },
+      "title": "Logo calculator, made final",
+      "badge": "match",
+      "source": "scanned",
+      "reason": "Byte-for-byte the fresh pinned build of this picture, and permanent: nobody can change it.",
+      "compared": "fresh pinned build",
+      "upgradeAuthority": null,
+      "deployedSha256": "1c060601fbf6bec33c123f2b7601b874706e07c6fe54dc2c763a4f69f8b733d6"
+     },
+     {
+      "programId": "C12mEMioGjTNytjW8n8EPbUwz2n4zatbkafT3cg6GNA4",
+      "kind": "calculator",
+      "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAVUlEQVR42s3QQQrAIBBD0X//U+VmKbTSasSq0EVDwMXMQxTsurZKr7OaUbIM7CnIGacZgXbvbgK67APi6Z8DUNt5ArzeIDma4BlISN02G2D4z7P8DhxESFO1ewNKaQAAAABJRU5ErkJggg==",
+      "pngPath": "dist/art/piet.png",
+      "pngSha256": "f3ac5bbe48ffcdfa42897d1d3f4c2b561d60f0d3354c6aa51a204a76219eeea7",
+      "rule": [
+       "Read number",
+       "Duplicate",
+       "Push 5",
+       "Divide",
+       "Duplicate",
+       "Write number",
+       "Push 10",
+       "Write character",
+       "Subtract",
+       "Write number"
+      ],
+      "recipients": [],
+      "preview": {
+       "amount": "100",
+       "numbers": [
+        "20",
+        "80"
+       ],
+       "output": "20\n80"
+      },
+      "title": "Different bytes under the logo (deliberate mismatch)",
+      "badge": "differs",
+      "source": "scanned",
+      "reason": "The deployed executable is not the fresh pinned build of this picture.",
+      "compared": "fresh pinned build",
+      "upgradeAuthority": "7qiYa59J7ojkgp9mU8pTQkyUBGXwTfRcKcqMEnWupQyW",
+      "deployedSha256": "c9bf749d46e570c2c3d6ba9faf5f5f9ee993c6cd810ce6b5996c8971abf7b9da"
+     },
+     {
+      "programId": "6Dk9M8cYLr2BzKYA4ao9X6qgbFsyJRVui2dQunv4ZJUq",
+      "kind": "calculator",
+      "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAVUlEQVR42s3QQQrAIBBD0X//U+VmKbTSasSq0EVDwMXMQxTsurZKr7OaUbIM7CnIGacZgXbvbgK67APi6Z8DUNt5ArzeIDma4BlISN02G2D4z7P8DhxESFO1ewNKaQAAAABJRU5ErkJggg==",
+      "pngPath": "dist/art/piet.png",
+      "pngSha256": "f3ac5bbe48ffcdfa42897d1d3f4c2b561d60f0d3354c6aa51a204a76219eeea7",
+      "rule": [
+       "Read number",
+       "Duplicate",
+       "Push 5",
+       "Divide",
+       "Duplicate",
+       "Write number",
+       "Push 10",
+       "Write character",
+       "Subtract",
+       "Write number"
+      ],
+      "recipients": [],
+      "preview": {
+       "amount": "100",
+       "numbers": [
+        "20",
+        "80"
+       ],
+       "output": "20\n80"
+      },
+      "title": "Logo calculator, closed after deploy",
+      "badge": "gone",
+      "source": "scanned",
+      "reason": "The program was closed: its program data account is gone.",
+      "compared": null,
+      "upgradeAuthority": null,
+      "deployedSha256": null
+     }
+    ]
+   }
+  }
+ }
+}

@@ -84,8 +84,11 @@ export function refresh() {
 }
 function updateGo() {
   const model = ctx.model(), p = model && plan(model)
-  const ready = !!(ctx.service() && wallet && p?.ok && (kind() === 'calculator' || p.conserves) && ($('#d-network').value !== 'mainnet-beta' || $('#d-confirm').checked))
+  // Refuse to build (dist/refuse.js): a payout picture that loses or overdraws lamports is never deployed, in either kind.
+  const refused = ctx.refused?.()
+  const ready = !!(!refused && ctx.service() && wallet && p?.ok && (kind() === 'calculator' || p.conserves) && ($('#d-network').value !== 'mainnet-beta' || $('#d-confirm').checked))
   $('#d-go').disabled = !ready
+  if (refused) { $('#d-cost').textContent = 'Refused to build: ' + refused; return }
   if (!ctx.service() || !wallet) $('#d-cost').textContent = !ctx.service() ? 'Deploying needs the compiler service to build the program. It is offline.' : 'Connect a Solana wallet to deploy.'
 }
 
@@ -125,6 +128,7 @@ async function deployNow() {
   const model = ctx.model(), p = plan(model), net = $('#d-network').value, rpc = rpcFor('#d-network', '#d-rpc'), chain = chainFor('#d-network')
   const settlement = kind() === 'settlement', final = $('input[name=d-final]:checked').value === 'yes'
   clear('#d-log'); $('#d-result').innerHTML = ''
+  if (ctx.refused?.()) { log('#d-log', 'Refused to build: ' + ctx.refused(), 'd-fail'); return }
   const recipients = settlement ? [...document.querySelectorAll('.d-recipient')].map(i => i.value.trim()) : null
   if (settlement) {
     const bad = recipients.findIndex(r => !S.isAddress(r))

@@ -112,13 +112,45 @@ amount.oninput=refresh
 saveFallback($('#example-save'))
 $$('.flip').forEach(b=>b.onclick=()=>{edit=!edit;chime(edit?4:2);refresh()})
 
+// Feature mounts. Each element with data-module loads dist/<module> when it
+// comes near the screen and calls its mount(el). A missing or failing module
+// leaves the mount empty and its label at "Planned": nothing is shown that
+// did not load. A module may export status = 'live' | 'built' | 'planned'.
+const STATES={live:['Live','live'],built:['Built (local)','built'],planned:['Planned','planned']}
+const modules=new Map()
+const loadModule=file=>{if(!modules.has(file))modules.set(file,import('./'+file).catch(()=>null));return modules.get(file)}
+function label(id,m){
+  const [text,state]=STATES[m?.status]??STATES[m?'built':'planned']
+  for(const tag of $$('[data-status-for="'+id+'"]')){tag.textContent=text;tag.dataset.state=state}
+}
+function mountFeature(el){
+  if(!el||el.dataset.mounted)return
+  el.dataset.mounted='1'
+  loadModule(el.dataset.module).then(m=>{
+    if(typeof m?.mount!=='function')return
+    try{m.mount(el)}catch{el.replaceChildren();return}
+    label(el.id,m)
+  })
+}
+// Empty mounts are display:none, which never intersects, so watch the section around each one.
+const watched=new Map()
+const nearby=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){nearby.unobserve(e.target);mountFeature(watched.get(e.target))}},{rootMargin:'700px 0px'})
+for(const el of $$('#home [data-module]')){const box=el.closest('section')||el.parentElement;watched.set(box,el);nearby.observe(box)}
+// Proof numbers (numbers section, roadmap) fill from live.js even if the hero was never near.
+const proofs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){proofs.disconnect();loadModule('live.js').then(m=>m?.fillPage?.())}},{rootMargin:'700px 0px'})
+for(const el of $$('#numbers,#solana'))proofs.observe(el)
+// Labels for features that live elsewhere (the byte view is inside the studio).
+for(const tag of $$('[data-module-probe]'))loadModule(tag.dataset.moduleProbe).then(m=>{if(typeof m?.mount==='function')label(tag.dataset.statusFor,m)})
+
+const PAGES=['studio','docs','verify','index']
 let routeId=0,paidLoaded=false
 async function route(initial=false){
   const v=++routeId,[page,sub,arg]=location.hash.slice(1).split('/')
-  const top=page==='studio'||page==='docs'||page==='verify'
+  const top=PAGES.includes(page)
   const previous=document.body.dataset.page
   document.body.dataset.page=page||'home'
-  $('#home').hidden=top;$('#studio').hidden=page!=='studio';$('#docs').hidden=page!=='docs';$('#verify').hidden=page!=='verify'
+  $('#home').hidden=top
+  for(const p of PAGES)$('#'+p).hidden=page!==p
   $('.site-foot').hidden=page==='studio'
   $('.head-tools .btn').hidden=page==='studio'
   openMenu(false)
@@ -141,6 +173,17 @@ async function route(initial=false){
     const {openVerify}=await import('./verify.js')
     if(v!==routeId)return
     openVerify(sub,arg)
+  }else if(page==='index'){
+    document.title='Piet Index — Piet'
+    const el=$('#index')
+    if(!el.dataset.mounted&&!el.childElementCount)el.innerHTML='<div class="wrap index-wait"><p class="micro">Loading the Piet Index…</p></div>'
+    const m=await loadModule(el.dataset.module)
+    if(v!==routeId)return
+    if(typeof m?.mount!=='function')el.innerHTML='<div class="wrap index-wait"><h1>Piet Index</h1><p>The index is not available in this copy of the site.</p></div>'
+    else{
+      if(!el.dataset.mounted){el.replaceChildren();el.dataset.mounted='1';try{m.mount(el)}catch{}}
+      if(typeof m.open==='function')try{m.open(sub,arg)}catch{}
+    }
   }else{
     document.title='Piet — Code with pixels'
     import('./wow.js').then(m=>m.mountHome()).catch(()=>{})
@@ -148,8 +191,8 @@ async function route(initial=false){
     import('./rewards.js').then(m=>m.showCard(page==='paid'?sub:null)).catch(()=>{})
   }
   if(v!==routeId)return
-  const el=['how','gallery','paid','solana','content'].includes(page)?document.getElementById(page):null
-  const behavior=(initial||top||previous==='studio'||previous==='docs'||previous==='verify'||reduced.matches)?'instant':'smooth'
+  const el=['how','gallery','paid','solana','content','loops','machine','yours','ai','wall','earning','live','anypicture','numbers'].includes(page)?document.getElementById(page):null
+  const behavior=(initial||top||PAGES.includes(previous)||reduced.matches)?'instant':'smooth'
   if(el)el.scrollIntoView({block:'start',behavior})
   else window.scrollTo({top:0,behavior})
 }

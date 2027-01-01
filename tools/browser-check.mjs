@@ -234,9 +234,9 @@ try {
   await p.shot('desktop-studio-readout')
 
   await p.go(BASE + '/#solana')
-  ok(await p.eval(`document.querySelectorAll('.roadmap details').length`) === 8, 'Roadmap: eight rows')
-  ok(await p.eval(`[...document.querySelectorAll('.roadmap summary span')].map(s=>s.textContent).join()`) === 'Done,Done,Done locally,Done locally,In progress,Next,Planned,Planned', 'Roadmap: Done / In progress / Next / Planned labels')
-  ok(/Last verified \d+ \w+ 20\d\d/.test(await p.eval(text('.roadmap-note'))) && await p.eval(`document.querySelector('.roadmap-note a').href`) === 'https://github.com/pietsolana/Coding', 'Roadmap: last verified date and evidence link')
+  ok(await p.eval(`document.querySelectorAll('.roadmap details').length`) === 13, 'Roadmap: thirteen rows')
+  ok(await p.eval(`[...document.querySelectorAll('.roadmap summary span')].map(s=>s.textContent).join()`) === 'Done,Done,Done locally,Done locally,Done locally,Measured locally,Done locally,Done locally,Done locally,In progress,Next,Planned,Planned', 'Roadmap: Done / In progress / Next / Planned labels')
+  ok(/Last verified \d+ \w+ 20\d\d/.test(await p.eval(`[...document.querySelectorAll('.roadmap .roadmap-note')].map(n=>n.textContent).join(' ')`)) && await p.eval(`document.querySelector('.roadmap .roadmap-note a').href`) === 'https://github.com/pietsolana/Coding', 'Roadmap: last verified date and evidence link')
   await p.eval(`document.querySelector('.roadmap').scrollIntoView({block:'center',behavior:'instant'});1`); await sleep(200)
   await p.shot('desktop-roadmap')
   ok(await p.eval(`(()=>{const a=document.querySelector('.site-foot a[href="https://github.com/pietsolana/Coding"]');return !!a&&a.offsetParent!==null})()`), 'Footer: GitHub link visible')
