@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {SHARED} from '../scripts/sync-browser-compiler.mjs'
 import {check} from '../../dist/compiler/core.mjs'
-import {read, browserImage, browser} from './helpers.mjs'
+import {read, has, browserImage, browser} from './helpers.mjs'
 
 test('dist/compiler is a byte-identical copy of the backend compiler modules', () => {
   for (const f of SHARED) assert.equal(read('dist/compiler/' + f).toString(), read('backend/compiler/' + f).toString(), f)
@@ -13,7 +13,7 @@ test('The browser compiler copy has no Node-only imports', () => {
   for (const f of SHARED) assert.doesNotMatch(read('dist/compiler/' + f).toString(), /from 'node:|require\(/, f)
 })
 
-test('Count.png: the PIET-NEXT acceptance program prints 3 in the browser and compiles', () => {
+test('Count.png: the PIET-NEXT acceptance program prints 3 in the browser and compiles', {skip: !has('Count.png') && 'Count.png is a local file, not in the repository'}, () => {
   const image = browserImage(read('Count.png'))
   assert.equal(browser(image, '').output, '3')
   const r = check(image)

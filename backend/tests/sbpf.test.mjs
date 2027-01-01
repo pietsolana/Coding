@@ -15,7 +15,7 @@ import {analyse} from '../compiler/core.mjs'
 import {emitSbpf, sbpfListing, readElf, disassemble, murmur3, SBPF_BACKEND} from '../compiler/sbpf/index.mjs'
 import {compileSbpf} from '../compiler/sbpf-build.mjs'
 import {execute, words, numbers} from '../compiler/sbpf/vm.mjs'
-import {read, browser, browserImage, rng, linePicture, toPng} from './helpers.mjs'
+import {read, COUNT, browser, browserImage, rng, linePicture, toPng} from './helpers.mjs'
 import {randomMachines, inputText} from './machine-helpers.mjs'
 import {expected, chainMachine, edgyU64, U64_MAX} from './sbpf-helpers.mjs'
 import {runMachine} from '../compiler/machine.mjs'
@@ -264,7 +264,7 @@ test('CLI: compile --backend sbpf writes the executable, manifest (pinned backen
 
 test('Every picture the existing suites use compiles directly (straight-line and looping)', () => {
   const files = ['dist/art/piet.png', 'tests/fixtures/piet-edited.png', 'backend/tests/fixtures/piet-push3.png', 'backend/tests/fixtures/piet-rgba.png',
-    'backend/tests/fixtures/piet-paletted.png', 'backend/tests/fixtures/loop-sum.png', 'backend/tests/fixtures/loop-countdown.png', 'backend/tests/fixtures/loop-split3.png', 'Count.png']
+    'backend/tests/fixtures/piet-paletted.png', 'backend/tests/fixtures/loop-sum.png', 'backend/tests/fixtures/loop-countdown.png', 'backend/tests/fixtures/loop-split3.png', ...COUNT]
   for (const f of files) {
     const {so, manifest} = compileSbpf(read(f))
     assert.equal(readElf(so).version, 3, f)

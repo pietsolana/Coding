@@ -4,7 +4,7 @@ import {test, before, after} from 'node:test'
 import assert from 'node:assert/strict'
 import {createServer} from 'node:http'
 import {handler} from '../service/server.mjs'
-import {read} from './helpers.mjs'
+import {read, COUNT} from './helpers.mjs'
 
 let server, base
 before(() => new Promise(ok => { server = createServer(handler).listen(0, '127.0.0.1', () => { base = `http://127.0.0.1:${server.address().port}`; ok() }) }))
@@ -30,7 +30,7 @@ test('Health reports capabilities and that it never signs', async () => {
 })
 
 test('Compile returns the rule for the exact PNG sent', async () => {
-  for (const [file, push] of [['dist/art/piet.png', 'Push 5'], ['tests/fixtures/piet-edited.png', 'Push 4'], ['Count.png', 'Push 3']]) {
+  for (const [file, push] of [['dist/art/piet.png', 'Push 5'], ['tests/fixtures/piet-edited.png', 'Push 4'], ...COUNT.map(f => [f, 'Push 3'])]) {
     const r = await post('/api/compile', read(file))
     assert.equal(r.status, 200)
     const body = await r.json()

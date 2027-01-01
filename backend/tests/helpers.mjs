@@ -1,10 +1,13 @@
-import {readFileSync} from 'node:fs'
+import {readFileSync, existsSync} from 'node:fs'
 import {createRequire} from 'node:module'
 import {Machine, decode, BLACK} from '../../dist/piet.js'
 
 const {PNG} = createRequire(import.meta.url)('pngjs')
 export const root = new URL('../../', import.meta.url)
 export const read = path => readFileSync(new URL(path, root))
+/** Count.png is a local acceptance picture that is not published; tests that use it skip when it is absent. */
+export const has = path => existsSync(new URL(path, root))
+export const COUNT = has('Count.png') ? ['Count.png'] : []
 export const browserImage = bytes => decode(PNG.sync.read(bytes))
 export {PNG, BLACK}
 
